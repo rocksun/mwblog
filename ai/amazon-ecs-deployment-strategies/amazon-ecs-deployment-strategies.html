@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head><title>How Amazon ECS handles blue/green, canary, and linear deployments</title>
+<meta name="author" content="Simon Gao"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/87fffaf2-point-normal-5vjupgpqxj4-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/amazon-ecs-deployment-strategies/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/87fffaf2-point-normal-5vjupgpqxj4-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract signal wave narrowing and expanding in neon colors, representing Amazon ECS blue/green and canary deployments" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/87fffaf2-point-normal-5vjupgpqxj4-unsplash.jpg" /><p class="wp-block-paragraph"><strong>Deploying containers safely at scale</strong> can mean assembling your own system: traffic-splitting logic, alarm evaluation, rollback automation, approval gates. It’s infrastructure that exists solely to protect the deployment itself. AWS has built all of those capabilities directly into <a href="https://thenewstack.io/amazon-ecs-express-mode/" data-type="link" data-id="https://thenewstack.io/amazon-ecs-express-mode/" class="local-link">Amazon Elastic Container Service</a> (ECS), so you don’t have to.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Deploying containers safely at scale can mean assembling your own system: traffic-splitting logic, alarm evaluation, rollback automation, approval gates. It’s infrastructure that exists solely to protect the deployment itself.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">You can access all these tools through a single API endpoint. AWS built them to work out of the box when you use Amazon ECS as your <a href="https://thenewstack.io/kubernetes-teams-ai-automation/" data-type="link" data-id="https://thenewstack.io/kubernetes-teams-ai-automation/" class="local-link">container orchestration platform</a> with the Amazon ECS deployment controller. As a result, you don’t have to build your own abstractions or learn a new framework to get the deployment behavior you want. Instead, you pick and choose the features you want through a service deployment configuration and update it as your needs change.</p>
+
+
+
+<h2 id="h-how-the-building-blocks-map-to-ecs" class="wp-block-heading">How the building blocks map to ECS</h2>
+
+
+
+<p class="wp-block-paragraph">If you’ve run progressive delivery on Kubernetes with <a href="https://thenewstack.io/how-to-scale-gitops-without-hitting-the-argo-ceiling/" data-type="link" data-id="https://thenewstack.io/how-to-scale-gitops-without-hitting-the-argo-ceiling/" class="local-link">Argo Rollouts or Flagger</a>, you know the shape of the stack: a controller you install and keep current, analysis wired to your metrics backend, and a traffic provider for weighted canaries. Argo Rollouts approximates canary weights with replica counts and uses an ingress controller, service mesh, or Gateway API for precise percentages. Flagger uses a service mesh or ingress controller for weighted canaries, and plain Kubernetes Services for blue/green. Both are mature open-source projects and a great fit when you want to own and tune every layer. ECS takes a different approach and builds the same capabilities into the service. Here’s a comparison of the different deployment controllers:</p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>What you need</strong></td><td><strong>With Argo Rollouts or Flagger (Kubernetes)</strong></td><td><strong>Built into ECS</strong></td></tr><tr><td>Deployment strategies</td><td>Rolling updates come with Kubernetes Deployments; blue/green and canary come from a controller you install and keep current</td><td>Rolling, blue/green, linear, and canary, set in the service’s deployment configuration</td></tr><tr><td>Traffic shifting</td><td>Argo Rollouts: replica-count weighting by default, or an ingress controller, service mesh, or Gateway API for precise percentages.<br>Flagger: a service mesh or ingress controller for weighted canaries</td><td>ECS shifts traffic through your ALB, NLB, ECS Service Connect, or VPC Lattice, or calls your own logic through lifecycle hooks</td></tr><tr><td>Health and metric analysis</td><td>Analysis templates or built-in checks against your metrics provider (Prometheus, Datadog, CloudWatch, and others)</td><td>Deployment circuit breaker plus CloudWatch alarm monitoring</td></tr><tr><td>Automatic rollback</td><td>The controller aborts and shifts traffic back to the stable version when analysis fails</td><td>ECS rolls back on circuit breaker or alarm, and you can pull the cord yourself with the StopServiceDeployment API</td></tr><tr><td>Custom checks and approval gates</td><td>Webhooks, custom analysis steps, or manual promotion</td><td>Lifecycle hooks with Lambda or pause targets, resumed with the ContinueServiceDeployment API</td></tr></tbody></table></div></figure>
+
+
+
+<h2 class="wp-block-heading">When are rolling deployments not enough?</h2>
+
+
+
+<p class="wp-block-paragraph">Rolling deployments are where ECS started, and they’re still the right default for most customers. In a rolling deployment, ECS replaces tasks running the old version with tasks running the new one, a batch at a time. New tasks start receiving production traffic as soon as they pass health checks, and ECS stops old tasks as the new ones take over. Two settings, minimumHealthyPercent and maximumPercent, control how many tasks can be replaced at once and how much extra capacity the deployment can use. Rolling deployments work with both the deployment circuit breaker and CloudWatch alarm-based automatic rollback, which we’ll cover below.</p>
+
+
+
+<p class="wp-block-paragraph">So, where’s the gap? Let’s say you have an API service running on ECS behind an ALB. You ship a large refactor. A bug surfaces, but it takes time because of metric emission and alarm-processing delays. By the time your alarm fires, a large share of your tasks (maybe all of them) are already running the new version and serving production traffic. ECS rolls back for you, but in a rolling deployment, rollback means another rollout of the previous task definition: ECS must launch new tasks, pass health checks, and replace the bad ones. Your application’s availability will be exposed for some time.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“There’s a limit to how fast a rolling deployment can roll back, which increases customer impact (measured by failed requests per unit of time) from the new, bad application version.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">So, there’s a limit to how fast a rolling deployment can roll back, which increases customer impact (measured by failed requests per unit of time) from the new, bad application version. Blue/green deployments can shorten the duration of the impact. With <a href="https://aws.amazon.com/about-aws/whats-new/2025/07/amazon-ecs-built-in-blue-green-deployments/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ECS’s built-in blue/green strategy</a>, the old version stays running alongside the new one for a configurable bake period (up to 24 hours). All production traffic routes to the new version, but the old version’s tasks remain registered and ready to take traffic with a flip of a switch. If something goes wrong, rollback is a simple traffic shift, and not a complete redeploy.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="613" src="https://cdn.thenewstack.io/media/2026/11/9d8a2e2a-image1-1024x613.png" alt="Diagram showing ECS routing all production traffic to the green service revision while the blue revision stays running." class="wp-image-22844174"><figcaption class="wp-element-caption"><em>Figure 1: During the bake time, ECS routes all production traffic to the green service revision while the blue revision stays running, so rollback is just a traffic shift.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">The tradeoff is that you’re doubling compute capacity during the deployment window. For services where a bad release serving 100% of traffic for even a few minutes is costly, that tradeoff is worth it.</p>
+
+
+
+<h2 class="wp-block-heading">How does ECS know something went wrong?</h2>
+
+
+
+<p class="wp-block-paragraph">How would Amazon ECS know when to flip traffic back? There are several ways to perform a service deployment rollback, and they’re all configurable through an ECS service’s deployment configuration:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Task launch and health state monitoring during a deployment through circuit breaker</li>
+
+
+
+<li>Amazon CloudWatch alarm(s) monitoring and auto-rollback</li>
+
+
+
+<li>Controls to roll back an ongoing service deployment through the StopServiceDeployment API</li>
+
+
+
+<li>Service deployment lifecycle hooks (Lambda or pause target type)</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">For API server failures, you can set up <a href="https://thenewstack.io/cloudwatch-accelerated-compute-insights/" data-type="link" data-id="https://thenewstack.io/cloudwatch-accelerated-compute-insights/" class="local-link">Amazon CloudWatch alarms</a> to monitor server response codes and trigger a rollback when a high volume of 4xx or 5xx codes is detected. But what if your application monitoring constructs are outside of Amazon CloudWatch and stored on another service like Datadog, Splunk, or Grafana? With service deployment lifecycle hooks, you can implement your own automation that polls these data sources for alarm data by implementing that logic in a Lambda function and configuring a Lambda target type. The primary consideration is configuring the lifecycle hook for the POST_PRODUCTION_TRAFFIC_SHIFT stage.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="672" src="https://cdn.thenewstack.io/media/2026/11/e2cd8baf-image2-1024x672.png" alt="Diagram showing the lifecycle stages for blue/green, linear, and canary service deployments, with lifecycle hook integration points." class="wp-image-22844176"><figcaption class="wp-element-caption"><em>Figure 2: Lifecycle stages for blue/green, linear, and canary service deployments, with lifecycle hook integration points.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">If you can’t use Lambda functions, then implement an Amazon EventBridge trigger with a pause hook target type instead. Amazon ECS will send an Amazon EventBridge event when the service deployment reaches the lifecycle stage configured for the lifecycle hook. The trigger should fire a process you own that runs the same polling loop to monitor an alarm or metric. Once the monitoring condition succeeds, call the ContinueServiceDeployment API to allow the service deployment to progress.</p>
+
+
+
+<p class="wp-block-paragraph">In addition to alarms and lifecycle hooks, the service deployment circuit breaker monitor can stop a bad deployment from progressing. This deployment monitor looks for failed or unhealthy tasks during a service deployment and compares the sum against a threshold. With <a href="https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-ecs-circuit-breaker-settings/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">configurable circuit breaker settings</a>, you can customize the counter algorithm to ignore intermittent task launch or health failures. You can also customize the failure threshold based on your application’s needs.</p>
+
+
+
+<h2 class="wp-block-heading">Advanced deployment strategies</h2>
+
+
+
+<p class="wp-block-paragraph">The example above is just one way to use built-in ECS features to customize your service deployment. If a one-step traffic shift isn’t suitable for your application, <a href="https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-ecs-built-in-linear-canary-deployments/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">linear and canary deployments</a> are also alternatives.</p>
+
+
+
+<p class="wp-block-paragraph">Linear and canary deployments are like blue/green deployments in that they use well-defined traffic-shift steps to isolate application traffic between versions. Linear deployments move traffic in equal increments based on your configuration. Canaries are a little different in that there is a two-step migration in application traffic as opposed to n number of incremental shifts.</p>
+
+
+
+<h2 class="wp-block-heading">Not advanced enough? There’s more!</h2>
+
+
+
+<p class="wp-block-paragraph">All the deployment tools we talked about today apply to all deployment strategies that ECS supports. Similarly, all deployment strategies are compatible with ECS Service Connect and VPC Lattice network integrations. The only caveat is that lifecycle hooks can be applied to only two stages for a rolling deployment, since that lifecycle is inherently simpler than blue/green, linear, or canary deployments.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“All deployment strategies also work without a load balancer, ECS Service Connect, or VPC Lattice integration! That’s right, even blue/green, linear, and canary deployments.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">All deployment strategies also work without a load balancer, ECS Service Connect, or VPC Lattice integration! That’s right, even blue/green, linear, and canary deployments. We developed these service deployment lifecycle hooks with customization in mind, so we created specific integration points to shift your application traffic. You can control the behavior by writing your own logic, and Amazon ECS invokes a lifecycle hook at the production traffic-shift stage. Just note that this stage takes a Lambda target, since pause hooks can’t be configured there.</p>
+
+
+
+<h2 class="wp-block-heading">Which strategy should you pick?</h2>
+
+
+
+<p class="wp-block-paragraph">Here’s the short version of everything above:</p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>Your situation</strong></td><td><strong>Reach for</strong></td><td><strong>What you get</strong></td><td><strong>What it costs</strong></td></tr><tr><td>Most everyday changes, or cost-sensitive services</td><td><strong>Rolling</strong> with circuit breaker and alarms</td><td>Automatic rollback on failed tasks or alarms, and you can tune minimumHealthyPercent and maximumPercent so you’re not paying for a second copy of your service</td><td>Rollback is a redeploy, so the bad version serves traffic until it’s replaced</td></tr><tr><td>A bad release is expensive, and you need an instant way back</td><td><strong>Blue/green</strong></td><td>Old version stays warm through the bake period; rollback is a traffic shift</td><td>Double compute capacity during the deployment window</td></tr><tr><td>You want production signal from a small slice before full exposure</td><td><strong>Canary</strong></td><td>A small share of traffic hits the new version first, then the rest moves in a second step</td><td>Same capacity tradeoff as blue/green, and a slower rollout</td></tr><tr><td>You want exposure to grow steadily and catch load-dependent issues</td><td><strong>Linear</strong></td><td>Traffic moves in equal increments, with a chance to roll back at each step</td><td>Same capacity tradeoff, and the longest rollout</td></tr><tr><td>Your monitoring lives outside CloudWatch (Datadog, Splunk, Grafana)</td><td><strong>Blue/green, linear, or canary</strong>, plus <strong>lifecycle hooks</strong> at the post-production traffic shift stage (rolling supports hooks too, at fewer stages)</td><td>Your own checks gate the deployment through Lambda or pause targets</td><td>Code you write and own</td></tr><tr><td>You don’t use a load balancer, Service Connect, or VPC Lattice</td><td><strong>Blue/green, linear, or canary</strong>, plus a <strong>Lambda lifecycle hook</strong> at the production traffic shift stage</td><td>ECS calls your logic to shift your own traffic</td><td>Code you write and own</td></tr></tbody></table></div></figure>
+
+
+
+<h2 class="wp-block-heading">Pick a strategy</h2>
+
+
+
+<p class="wp-block-paragraph">Whichever deployment strategy you choose, the guardrails (alarms, circuit breaker, lifecycle hooks, and rollback) come with the service. Configure them once, and spend your engineering time on your product, not your pipeline.</p>
+
+
+
+<p class="wp-block-paragraph">Pick one service, turn on blue/green with a CloudWatch alarm, and see for yourself. The <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-lifecycle-hooks.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon ECS lifecycle hooks guide</a> is a good next step once you want custom checks.</p>
+<p>The post <a href="https://thenewstack.io/amazon-ecs-deployment-strategies/">How Amazon ECS handles blue/green, canary, and linear deployments</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

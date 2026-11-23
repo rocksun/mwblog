@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><title>An engineer didn’t message his AI for 22 of 44 days. It built an Android app anyway.</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/e4ef422e-milhad-yaktvxoa6gc-unsplash-1-1024x647.jpg">
+<link rel="canonical" href="https://thenewstack.io/cognition-devin-bots-management/"></head><body><article><img width="1024" height="647" src="https://cdn.thenewstack.io/media/2026/11/e4ef422e-milhad-yaktvxoa6gc-unsplash-1-1024x647.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="person texting" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/e4ef422e-milhad-yaktvxoa6gc-unsplash-1-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Cognition has spent nearly three years developing Devin</strong> as an autonomous engineer that takes a ticket and ships a pull request.</p>
+
+
+
+<p class="wp-block-paragraph">With Tuesday&rsquo;s launch of <a href="https://devin.ai/blog/introducing-devin-bots" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Devin Bots</a>, the company is moving into management, introducing persistent agents that oversee multiple Devin coding sessions, and take responsibility for engineering outcomes over days or weeks.</p>
+
+
+
+<h2 id="h-coordination-becomes-the-product" class="wp-block-heading">Coordination becomes the product</h2>
+
+
+
+<p class="wp-block-paragraph">CEO <a href="https://www.linkedin.com/in/scott-wu-8b94ab96/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Scott Wu</a> argues that eliminating even a small amount of remaining human work could produce outsized productivity gains. In a <a href="https://x.com/ScottWu46/status/2122776629995049377" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">post on X</a>, he asks how much more developers could accomplish if coding agents went from handling 98% of their work to 99%, and says Cognition had seen enormous differences among beta testers and internal teams.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The percentages are hypothetical, but Wu is making the case that coordination, not just coding, is the next opportunity for automation.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The percentages are hypothetical, but Wu is making the case that coordination, not just coding, is the next opportunity for automation.</p>
+
+
+
+<h2 id="h-from-tickets-to-targets" class="wp-block-heading">From tickets to targets</h2>
+
+
+
+<p class="wp-block-paragraph">Cognition founding team member <a href="https://www.linkedin.com/in/silasalberti/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Silas Alberti</a> described the change <a href="https://x.com/silasalberti/status/2122772443274330590" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">in a post on X</a> as a move toward assigning agents ongoing goals instead of individual tasks. He says the team has already used Devin Bots to compress weeks of research into days.</p>
+
+
+
+<p class="wp-block-paragraph">The company shares the example of keeping an Android app in sync with its iOS version. As new features are added to iOS, a Devin Bot can assign the corresponding Android work without an engineer having to create a ticket for every update.</p>
+
+
+
+<p class="wp-block-paragraph">The idea builds on a trend toward <a href="https://thenewstack.io/ai-coding-agents-level-up-from-helpers-to-team-players/" class="local-link">coding agents that function as team members</a>. Devin Bots takes that a step further by putting an agent in charge of coordinating the work.</p>
+
+
+
+<h2 id="h-an-android-app-barely-supervised" class="wp-block-heading">An Android app, barely supervised</h2>
+
+
+
+<p class="wp-block-paragraph">When the company set out to build an Android version of Devin, it had no dedicated Android engineers. Instead, the company assigned the project to a Devin Bot on September 28 and let it coordinate the coding work.</p>
+
+
+
+<p class="wp-block-paragraph">Over the next 44 days, Cognition says the Bot merged 1,134 pull requests, wrote 344,651 lines of Kotlin and closed 1,217 tickets. It also ran 2,841 screenshot tests. The engineer overseeing the project sent 183 messages during that period, including none on 22 of those days.</p>
+
+
+
+<p class="wp-block-paragraph">In its <a href="https://devin.ai/blog/introducing-devin-bots#1-building-devins-android-app" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">write-up</a>, Cognition explains that the Bot opened tickets and assigned them to individual Devin sessions, then merged changes once they passed continuous integration and Devin Review. The team could follow along through daily Slack updates that included screen recordings. The Android app is now in open testing on Google Play, though it still needs work before it matches the iOS version.</p>
+
+
+
+<p class="wp-block-paragraph">Cognition&rsquo;s <a href="https://devin.ai/blog/introducing-devin-bots#2-keeping-the-devin-app-from-jumping" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Layout Bot</a> checks the company&rsquo;s web app for visual bugs every three hours, rebuilds the latest production code, and tests the interface under different loading conditions. Engineers merged 159 of its fixes over three weeks, reducing layout lag by 70%, according to Cognition.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Cognition says the studio went from producing around 50 pull requests a week to 1,900.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A <a href="https://devin.ai/blog/introducing-devin-bots#3-running-a-game-studio-247" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">mobile game studio</a> also has roughly 20 bots reporting to another agent named Super Jenny. Four times a day, Super Jenny brings decisions to a human operator. Cognition says the studio went from producing around 50 pull requests a week to 1,900.</p>
+
+
+
+<h2 id="h-where-oversight-runs-thin" class="wp-block-heading">Where oversight runs thin</h2>
+
+
+
+<p class="wp-block-paragraph">Multiple coding agents working on the same project can introduce conflicting dependencies or bugs that affect other agents&rsquo; work. Cognition hasn&rsquo;t explained how Devin Bots handle those conflicts.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Tasks requiring approval go to a &ldquo;Needs You&rdquo; inbox for an engineer to review.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Developers can protect specific CI checks and set compute spending limits before assigning a project to a Bot. Tasks requiring approval go to a &ldquo;Needs You&rdquo; inbox for an engineer to review. The company hasn&rsquo;t disclosed how the supervising Bot decides when code is ready to merge or when repeated failures warrant human intervention.</p>
+
+
+
+<p class="wp-block-paragraph">Code verification remains another concern when agents write tests for their own implementations. Agent-generated pull requests are already putting pressure on <a href="https://thenewstack.io/ai-code-review-pipelines/" class="local-link">conventional code review pipelines</a>, and some teams are developing <a href="https://thenewstack.io/ai-coding-verification-loops/" class="local-link">independent verification loops</a> to catch errors that the original coding agent might miss.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The New Stack has asked Cognition for more information about how Devin Bots coordinate parallel agents, evaluate completed work and determine when human intervention is necessary.</em></p>
+
+
+
+<p class="wp-block-paragraph">Cognition hasn&rsquo;t disclosed how much engineering time was spent reviewing the Bots&rsquo; pull requests or fixing failed implementations.</p>
+<p>The post <a href="https://thenewstack.io/cognition-devin-bots-management/">An engineer didn&#8217;t message his AI for 22 of 44 days. It built an Android app anyway.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

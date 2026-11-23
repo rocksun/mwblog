@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><title>Why verification, not generation, is your secret to AI coding ROI</title>
+<meta name="author" content="Anirban Chatterjee"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/972aec0e-nigel-hoare-hahmt9or6z4-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-code-verification-gap/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/972aec0e-nigel-hoare-hahmt9or6z4-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark 3D geometric block structure with cyan light in the gaps, symbolizing AI code verification and trust." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/972aec0e-nigel-hoare-hahmt9or6z4-unsplash.jpg" />
+<p class="wp-block-paragraph">For two years, the question around AI coding was whether agents could write good code. Developers have largely answered it: AI now generates or significantly assists 65% of the code they commit, according to <a href="https://www.sonarsource.com/the-state-of-code/developer-survey-report/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sonar&rsquo;s 2027 State of Code Developer Survey</a>. A year ago that figure was 42%, and this year&rsquo;s number matches what respondents then expected to see a year later. Clearly, adoption is outrunning expectations.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Clearly, adoption is outrunning expectations.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">This is because AI tools are getting better at coding, as shown by the increase in effectiveness our survey respondents (1,026 developers and engineering managers) reported alongside their increased adoption. The harder question is whether teams can trust what the agents ship. For most respondents, the report suggests the answer is &ldquo;not quite yet,&rdquo; but things are moving in the right direction.</p>
+
+
+
+<h2 id="h-the-verification-gap" class="wp-block-heading">The verification gap</h2>
+
+
+
+<p class="wp-block-paragraph">Four numbers describe the problem:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>53%</strong> spend more time reviewing code than creating it, compared to 18% before adopting AI tools.</li>
+
+
+
+<li>Despite this, <strong>76%</strong> can&rsquo;t verify code as fast as AI generates it</li>
+
+
+
+<li><strong>94%</strong> don&rsquo;t fully trust that AI-generated code is functionally correct.</li>
+
+
+
+<li>However, only <strong>39%</strong> always check AI-generated code before committing it, down from 48% last year.&nbsp;</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">As adoption of coding agents continues to increase, this is now happening in systems that matter. Seventy-six percent say their team or company uses AI coding tools for business-critical or mission-critical services, a 31% increase from last year.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading">The bottleneck moves downstream.</h2>
+
+
+
+<p class="wp-block-paragraph">When code generation becomes abundant, <a href="https://thenewstack.io/review-decisions-not-code/" data-type="link" data-id="https://thenewstack.io/review-decisions-not-code/" class="local-link">review becomes the constraint</a>. Left alone, it fails in one of two ways: reviews get stuck in a queue that eats the productivity gains, or verification quietly gets skipped. The data shows signs of both.</p>
+
+
+
+<p class="wp-block-paragraph">The side effects show up in the codebase too. Half of respondents say AI has produced unnecessary or duplicative code, and 34% report code that is hard to maintain or refactor. The share who say AI-generated code has made outages more frequent doubled, from 6% to 12%. Interestingly, 36% and 35% respectively say AI reduced outage frequency and reduced outage severity.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;When code generation becomes abundant, review becomes the constraint. Left alone, it fails in one of two ways: reviews get stuck in a queue, or verification quietly gets skipped.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Security is more mixed. Concerns are shifting from vulnerabilities created in code touched by AI to vulnerabilities discovered in shipped code by bad actors with AI&#8217;s help. Respondents more often say AI-generated code reduced vulnerabilities than increased them (28% versus 15%). But 61% are very or extremely concerned that AI-powered attackers will <a href="https://thenewstack.io/machine-speed-vulnerability-discovery/" data-type="link" data-id="https://thenewstack.io/machine-speed-vulnerability-discovery/" class="local-link">find and exploit vulnerabilities</a> faster and at greater scale.</p>
+
+
+
+<h2 class="wp-block-heading">Software factories raise the stakes</h2>
+
+
+
+<p class="wp-block-paragraph">The pressure is about to increase with software factories: an environment where agents work autonomously on tasks. Thirty-four percent expect their teams to build or use <a href="https://thenewstack.io/engineers-become-process-engineers/" data-type="link" data-id="https://thenewstack.io/engineers-become-process-engineers/" class="local-link">agentic software factories</a> within a year, compared with 5% today &mdash;&nbsp;that&rsquo;s roughly a sevenfold jump.</p>
+
+
+
+<p class="wp-block-paragraph">A human reading every diff at the end of the pipeline does not scale to that model. If the volume of change grows by an order of magnitude and the review process stays the same, it&#8217;s unclear how confidence in code can realistically be established. For most organizations, this is because they don&#8217;t have the right pieces in place: 55% report AI-specific guidelines, policies, or quality gates, but only 23% describe those controls as well-defined and distinct, or automated.</p>
+
+
+
+<h2 class="wp-block-heading">Engineering confidence into the factory</h2>
+
+
+
+<p class="wp-block-paragraph">Confidence has to be built into the system from the start; the survey results point to four priorities that organizations should implement to achieve this:</p>
+
+
+
+<p class="wp-block-paragraph"><strong>1. Intent: define the outcome before the agent starts.</strong> 37% name unclear requirements as a top source of toil, and 26% cite correcting or rewriting AI-generated code. Agents should have explicit business objectives, architecture standards, quality criteria, and security requirements to deliver against. Teams then have a basis for judging the result.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>2. Guiderails: guide and govern agents as they work.</strong> Teams that give coding agents clear standards and controls are more likely to report 50%+ ROI than teams with few controls (32% versus 19%). In practice, that means supplying context and rules while the code is written, and setting limits on tool access and permissions.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>3. Verification: check every change independently.</strong> 77% say strong verification tools increase their trust in AI code. Inline checks matter too; teams using automated review as AI code is written more often report positive security impacts than those without it (61% versus 46%). Independent checks and fixes before release are what separate code that is correct from code that merely looks correct.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Independent checks and fixes before release are what separate code that is correct from code that merely looks correct.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><strong>4. Evidence: make confidence measurable and auditable.</strong> If you can&rsquo;t show what you checked, what you found, and what you fixed, you can&rsquo;t defend a release decision or prove the investment paid off. But only 36% say their team measures AI&rsquo;s productivity impact and can see the results. Forty-seven percent expect an ROI of 50% or more, but only 27% report achieving it, and 22% can&rsquo;t say what return AI coding has delivered.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading">Build confidence before scaling autonomy</h2>
+
+
+
+<p class="wp-block-paragraph">The teams leading the charge are showing the way to AI-assisted software engineering by implementing code confidence. You can start with the agents already in your workflows: make requirements explicit, enforce boundaries and standards, check changes early and independently, and retain the evidence behind every decision. Engineers remain responsible for setting those standards and exercising the judgment that AI can&#8217;t replace.</p>
+
+
+
+<p class="wp-block-paragraph">As agents become more capable, the test of progress should not be how much code they produce or how little human involvement they require. It should be whether teams can deliver useful software faster without compromising security, reliability, or maintainability. <a href="https://thenewstack.io/ai-code-confidence-gap/" class="local-link">Code confidence</a> is what connects greater autonomy to that outcome: a consistent basis for deciding what is ready to ship, even as the tools doing the work change.</p>
+<p>The post <a href="https://thenewstack.io/ai-code-verification-gap/">Why verification, not generation, is your secret to AI coding ROI</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

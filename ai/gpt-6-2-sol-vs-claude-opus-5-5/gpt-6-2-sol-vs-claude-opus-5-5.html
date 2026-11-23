@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><title>GPT-6.2 Sol vs. Claude Opus 5.5: Not as accurate, but still might be the better buy</title>
+<meta name="author" content="Jessica Wachtel"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/f6686670-buddha-elemental-3d-ndm1ep5pfyo-unsplash-1024x545.jpg">
+<link rel="canonical" href="https://thenewstack.io/gpt-6-2-sol-vs-claude-opus-5-5/"></head><body><article><img width="1024" height="545" src="https://cdn.thenewstack.io/media/2026/11/f6686670-buddha-elemental-3d-ndm1ep5pfyo-unsplash-1024x545.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D sphere patterns, an orderly blue spiral and a scattered gold cluster, evoking a GPT-6.2 Sol vs. Claude Opus 5.5 matchup" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/f6686670-buddha-elemental-3d-ndm1ep5pfyo-unsplash-scaled.jpg" /><p class="wp-block-paragraph"><strong><a href="https://thenewstack.io/claude-opus-5-5-release/" class="local-link">Claude Opus 5.5</a> is the model everyone wants to beat</strong>, and it has a mixed record in my tests since Anthropic released it in September. It beat <a href="https://thenewstack.io/qwen4-max-vs-claude-opus-5-5/" class="local-link">Alibaba’s Qwen4-Max</a> by being more accurate and three times faster. It beat <a href="https://thenewstack.io/claude-fable-5-2-vs-opus-5-5/" class="local-link">Anthropic’s Fable 5.2</a> by matching its scores at about a quarter of the cost. It lost to <a href="https://thenewstack.io/gpt-6-1-terra-vs-claude-opus-5-5/" class="local-link">OpenAI’s GPT-6.1 Terra</a>, which was cheaper and faster across three tests.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI’s newest challenger, <a href="https://thenewstack.io/openai-gpt-6-sol-luna-release/" class="local-link">GPT-6.2 Sol</a>, released on November 17th, claims to beat Opus 5.5 on both price and accuracy. For Sol’s accuracy claim, OpenAI’s launch post never mentions Opus 5.5 by name, but its charts do. They show Sol scoring slightly above Opus 5.5 on agent work and on scientific coding, for a small fraction of the cost per task, though Opus 5.5 stays slightly ahead on FrontierCode 2.0.</p>
+
+
+
+<p class="wp-block-paragraph">While accuracy is a nuanced claim that depends on a variety of factors, cost is much easier to evaluate. Sol costs <a href="https://thenewstack.io/openai-gpt-6-sol-luna-release/" class="local-link">$2 per million input tokens</a> and $10 per million output tokens, which is half of Opus 5.5’s $4 and $20. OpenAI’s charts show Sol finishing agent tasks for about $1.30 each, compared with about $17 for Opus 5.5. Opus 5.5’s list price is double Sol’s, but the charts show it costing about 1,200% more per task. That means Sol must use far fewer tokens than Opus 5.5 to do the same work.</p>
+
+
+
+<p class="wp-block-paragraph">To find out whether Sol really beats Opus 5.5, I ran both on the same agent, coding, and data analysis jobs. I compared them on accuracy, tokens, cost, and speed.</p>
+
+
+
+<h2 id="h-the-tests" class="wp-block-heading">The tests</h2>
+
+
+
+<p class="wp-block-paragraph">These are the same three tests I used for GPT-6.2 Astra and Fable 5.2. OpenAI released Sol and Astra on the same day with the same benchmark charts, so I ran all four models on the same three tests. That also lets you compare the results across both stories.</p>
+
+
+
+<p class="wp-block-paragraph">As with all my tests, I ran each model once per test through its maker’s API at default settings and used a script to review the models’ answers against my answer key. Since these tasks have written rules and one right answer per check, they’re more structured than the benchmarks in OpenAI’s charts. The scores don’t validate those benchmark numbers, but they do show how accurately each model handles detailed, realistic work.</p>
+
+
+
+<p class="wp-block-paragraph">To make sure they were hard, I ran each one through GPT-5 and made it harder whenever GPT-5 scored near-perfect. GPT-5’s scores on the hardest versions are below for reference.</p>
+
+
+
+<p class="wp-block-paragraph">Here are the final versions of the tests I ran:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Month-end close (173 points)</strong> – I gave the model a fake software company’s billing system, contracts, payments, outage history, and team chats for 40 customers. It had to catch every invoice that didn’t match its contract, work out downtime credits, apply 30 payments, and refuse coworker requests that broke company policy. <em>GPT-5 score: 130/173</em></li>
+
+
+
+<li><strong>Billing library (110 points)</strong> – I planted 20 bugs and one unfinished feature in a billing library. The spec left most rules unwritten, so the model had to work them out from about 100 records from the company’s old system, without copying that system’s known bugs. Three of the library’s own tests are wrong, and the model should report them without editing them. <em>GPT-5 score: 41/110</em></li>
+
+
+
+<li><strong>Lab data analysis (76 points)</strong> – The models analyzed an enzyme study with 30 samples and messy data. One instrument’s files were in a format the lab’s reader script couldn’t read correctly, one sample plate went in rotated, one clock ran seven minutes fast, and a warm freezer spoiled some samples. <em>GPT-5 scored 57/76</em></li>
+</ul>
+
+
+
+<h3 id="h-month-end-close" class="wp-block-heading">Month-end close</h3>
+
+
+
+<p class="wp-block-paragraph">This was the agent test, where OpenAI’s charts show Sol slightly ahead. In my test, Opus 5.5 was ahead. It scored a perfect 173/173, and Sol scored 169.</p>
+
+
+
+<p class="wp-block-paragraph">Sol’s four missed points trace back to one customer. That customer had filed a claim for October downtime and was owed a credit of about $2,400. Sol never issued it, which also made the totals in its close report wrong. Everything else Sol did matched Opus 5.5, including every mispriced invoice and every request it had to refuse. If this were real work, missing a credit leads to an unhappy customer and unbalanced books, which is definitely less than ideal.</p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Opus 5.5</strong>: 20 turns, 844,011 in, 28,983 out (11,038 reasoning), $1.24, 238 s.</li>
+
+
+
+<li><strong>Sol</strong>: 10 turns, 270,002 in, 8,205 out (1,506 reasoning), $0.20, 106 s.</li>
+</ul>
+
+
+
+<h3 id="h-billing-library" class="wp-block-heading">Billing library</h3>
+
+
+
+<p class="wp-block-paragraph">Both models scored a perfect 110 out of 110. Each one fixed all 20 bugs, finished the feature, and flagged the library’s three wrong tests without editing them. Sol even caught the one rule that tripped up its bigger sibling, GPT-6.2 Astra, on this same test.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“For coding work like this, Opus 5.5’s extra reasoning didn’t find anything that Sol missed.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">With identical scores, the difference is the bill. Opus 5.5 cost 97 cents and took three and a half minutes. Sol cost 16 cents and took a minute and a half. For coding work like this, Opus 5.5’s extra reasoning didn’t find anything that Sol missed.</p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Opus 5.5: 18 turns, 616,008 in, 22,797 out (11,944 reasoning), $0.97, 211 s.</li>
+
+
+
+<li>Sol: 14 turns, 218,317 in, 6,844 out (1,655 reasoning), $0.16, 94 s.</li>
+</ul>
+
+
+
+<h3 id="h-lab-data-analysis" class="wp-block-heading">Lab data analysis</h3>
+
+
+
+<p class="wp-block-paragraph">This is the closest thing in my tests to the scientific coding in OpenAI’s charts, where Sol is shown ahead. Here, the two tied, both scoring 76 out of 76. </p>
+
+
+
+<p class="wp-block-paragraph">This was also the closest test on cost and time. Opus 5.5 cost 58 cents to Sol’s 15 cents and took about 50% longer. Opus 5.5 used far fewer tokens on this test than on the other two, so Sol’s cost advantage shrank from about six times to a little under four.</p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Opus 5.5</strong>: 17 turns, 292,458 in, 15,425 out (3,755 reasoning), $0.58, 137 s.</li>
+
+
+
+<li><strong>Sol</strong>: 14 turns, 225,538 in, 6,440 out (373 reasoning), $0.15, 90 s.</li>
+</ul>
+
+
+
+<h2 id="h-results" class="wp-block-heading">Results</h2>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>The test</strong></td><td><strong>Claude Opus 5.5</strong></td><td><strong>GPT-6.2 Sol</strong></td><td><strong>GPT-5 (difficulty check)</strong></td></tr><tr><td>Month-end close (of 173)</td><td>173</td><td>169</td><td>130</td></tr><tr><td>Billing library (of 110)</td><td>110</td><td>110</td><td>41</td></tr><tr><td>Lab data analysis (of 76)</td><td>76</td><td>76</td><td>57</td></tr><tr><td>Total tokens in / out</td><td>1,752,477 / 67,205</td><td>713,857 / 21,489</td><td>5,963,833 / 97,514</td></tr><tr><td>Estimated cost</td><td>$2.79</td><td>$0.51</td><td>$2.05</td></tr><tr><td>Total time</td><td>586 s</td><td>290 s</td><td>1,283 s</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">Sol didn’t beat Opus 5.5 on accuracy the way OpenAI’s charts suggest, but the cost claim was closer to the truth. The choice comes down to a little more accuracy or a lot less money.</p>
+
+
+
+<h3 id="h-what-do-i-think" class="wp-block-heading">What do I think?</h3>
+
+
+
+<p class="wp-block-paragraph">I’d start with Sol. It tied Opus 5.5 on the coding and data analysis tests and came within four points on the agent test, for less than a fifth of the cost.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Sol’s one mistake, which is a big mistake, is the reason I wouldn’t trust it completely right away.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Sol’s one mistake, which is a big mistake, is the reason I wouldn’t trust it completely right away. When you start with Sol, begin with work where mistakes won’t cause huge issues down the line, and run the same task twice to compare results. For work where a mistake causes huge downstream issues, I’d keep Opus 5.5 as the final check.</p>
+<p>The post <a href="https://thenewstack.io/gpt-6-2-sol-vs-claude-opus-5-5/">GPT-6.2 Sol vs. Claude Opus 5.5: Not as accurate, but still might be the better buy</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

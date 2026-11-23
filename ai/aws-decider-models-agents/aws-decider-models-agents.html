@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><title>Does your AI agent need an LLM to decide what to do next?</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/65a3138e-for-thumbnail-20-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/aws-decider-models-agents/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/65a3138e-for-thumbnail-20-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AGNTCon + MCPCon in San Jose, Nick Lucchesi speaks with Mike Chambers, Senior AI Developer Experience Engineer at AWS, about how small decision models could make AI agents faster, more efficient, and cost-effective. Unlike large language models (LLMs) that generate responses through multiple processing steps, decider models quickly evaluate information and return probability-based decisions." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/65a3138e-for-thumbnail-20.png" />
+<p class="wp-block-paragraph"><strong>Say &ldquo;good morning&rdquo; to an AI agent</strong>, and it might search its long-term memory before saying hello back. Somewhere in that system, a service performs a semantic lookup to determine whether your greeting requires understanding your beverage preferences. Even if you take your coffee very seriously, this seems like a lot of infrastructure for two words.</p>
+
+
+
+<p class="wp-block-paragraph">Does this request need a more capable model than conventional options? Is this retrieved memory relevant? Should the workflow pause for a human?</p>
+
+
+<p><div class="youtube-embed-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/AiC47db6eEA?si=vdmU4tS2vc4bvIgC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></p>
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">This inefficiency and indecision is where <a href="https://www.linkedin.com/in/mikegchambers/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Mike Chambers</a>, a senior AI DevEx engineer at AWS, sees an opportunity. In a conversation last month at <a href="https://events.linuxfoundation.org/agntcon-mcpcon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AGNTCon + MCPCon North America 2026</a> in San Jose, California, Chambers explained to <em>The New Stack</em> Editor-in-Chief Nick Lucchesi how developers can use <a href="https://aws.amazon.com/blogs/machine-learning/use-decision-models-with-amazon-bedrock-agentcore-evaluations/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">decider models</a> to handle the small judgments that add up inside an agent.&nbsp;</p>
+
+
+<p><iframe height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/8dc4d5df-7509-4356-b4f4-b1908a24fa9f?dark=true"></iframe></p>
+
+
+<p class="wp-block-paragraph">Decider models (also called decision models or System One models) are specialized AI models that choose from a fixed set of options or rate inputs on a scale &mdash; returning calibrated probabilities without generating free-form text. Popularized by <a href="https://thenewstack.io/typesafe-jev-system-one/" class="local-link">TypeSafe AI&#8217;s Jev</a>, they give software and agentic workflows fast, low-latency judgments with explicit confidence scores. (AWS&rsquo;s Strands Labs released its own open-source decision model, the 2-billion-parameter <a href="https://thenewstack.io/aws-strands-decider-model/" class="local-link">Strands Decider 2B</a>, on October 1.)</p>
+
+
+
+<h2 id="h-an-if-statement-with-a-feel-for-language" class="wp-block-heading">An if statement with a feel for language</h2>
+
+
+
+<p class="wp-block-paragraph">Chambers describes the approach as &ldquo;a little bit like having an agentic-powered &#8216;if&#8217; statement inside of your code.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Developers have used classifiers for years. What makes this generation of decider models interesting, Chambers told <em>The New Stack</em>, is that general-purpose pretraining lets you try one on a new classification task without first training a model of your own. You supply context in natural language, ask a question about it, and get a numeric score your application can use to choose a branch.</p>
+
+
+
+<p class="wp-block-paragraph">In the models Chambers describes, that score comes back in a single forward pass. There&rsquo;s no token sequence to generate. That can make a decider attractive for a choice that sits on the critical path of every request. A model router, for example, can use a score to send routine prompts to a smaller model and reserve a more capable one for harder jobs. The potential savings come from both the routing decision itself and the downstream work it saves.</p>
+
+
+
+<h2 id="h-when-an-agent-can-skip-the-memory-search" class="wp-block-heading">When an agent can skip the memory search</h2>
+
+
+
+<p class="wp-block-paragraph">Chambers tried the idea with the open-source <a href="https://strandsagents.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Strands framework</a> and <a href="https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-memory-building-context-aware-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon Bedrock AgentCore Memory</a>. He put Strands Decider in front of the memory lookup to judge whether an incoming message called for fetching anything from past conversations. A greeting could go straight through. A request that depends on something the user said earlier could still trigger a search.</p>
+
+
+
+<p class="wp-block-paragraph">He also tried using a decider after retrieval. A memory service can return the top matches to a query, but some may have little bearing on the task at hand. A decider can score each result for relevance before the agent includes it in the context it sends to the model. One decision can save a service call. The other can give the model less extraneous material to sort through.</p>
+
+
+
+<h2 id="h-a-predictable-output-still-needs-testing" class="wp-block-heading">A predictable output still needs testing</h2>
+
+
+
+<p class="wp-block-paragraph">A number in a predictable JSON field makes a decider easy to wire into an application. Whether that number is reliable enough to act on takes testing. &ldquo;Will the number be correct? That&rsquo;s for your testing to be able to go and figure out whether that&rsquo;s the case or not,&rdquo; Chambers said.</p>
+
+
+
+<p class="wp-block-paragraph">Chambers calls his memory experiment experimental. The interview also gets into what happens when the stakes rise. A missed preference might mean a mediocre coffee recommendation. An agent about to spend money is a different matter, and Chambers argues for checks outside the agent&rsquo;s loop and human approval for decisions that are hard to reverse.</p>
+
+
+
+<p class="wp-block-paragraph">Watch the <a href="https://www.youtube.com/watch?v=AiC47db6eEA" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">full interview</a> on <a href="https://www.youtube.com/c/TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack</em>&rsquo;s YouTube channel</a> for Chambers&rsquo; walkthrough of the memory experiment and a look at where developers are taking open-source deciders next, from documents to robotics.</p>
+<p>The post <a href="https://thenewstack.io/aws-decider-models-agents/">Does your AI agent need an LLM to decide what to do next?</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

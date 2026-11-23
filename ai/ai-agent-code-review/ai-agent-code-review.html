@@ -1,0 +1,183 @@
+<!DOCTYPE html><html><head><title>If we stop reading the code, what do we read?</title>
+<meta name="author" content="Ankit Jain"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/7a7f047b-steve-a-johnson-fe-tfvxrgca-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agent-code-review/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/7a7f047b-steve-a-johnson-fe-tfvxrgca-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Motion-blurred stacks of glowing red, orange, and blue blocks, evoking the speed of AI agent code review" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7a7f047b-steve-a-johnson-fe-tfvxrgca-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>&#8220;Human beings are too slow when dealing with code.</strong> So if we&#8217;re going to move at the speed of the agents, we&#8217;re all going to have to back off a little bit and maintain the high-level supervision, but at the level of code, that&#8217;s probably out of our domain now.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s Robert &#8220;Uncle Bob&#8221; Martin, who wrote <em>Clean Code</em> almost 20 years ago, and a whole generation of engineers learned from it that code is written for other humans to read. When I had him on <a href="https://www.aviator.co/podcast/uncle-bob-martin-ai-clean-code" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The Hangar DX</em> podcast</a>, he told me he never sees 95% of the code his agents write.</p>
+
+
+
+<p class="wp-block-paragraph">I didn&#8217;t expect to hear that from him. I also don&#8217;t think he&#8217;s wrong about the speed. Agents open pull requests faster than anyone can read them, and most teams stopped reading line by line a while ago.</p>
+
+
+
+<p class="wp-block-paragraph">Next, he said, &#8220;I try to get as much intelligence about what it has done as I can without forcing myself to go all the way to code.&#8221;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Even the person who just declared code out of scope for humans is still reading something.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Even the person who just declared code out of scope for humans is still reading something.</p>
+
+
+
+<p class="wp-block-paragraph">He showed me what that something is. Partway through our conversation, he shared his screen and walked me through the tool he reviews with now.</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<div class="youtube-embed-wrapper"><iframe loading="lazy" title="Uncle Bob: Why I Stopped Reading Code and Building Harnesses" width="500" height="281" src="https://www.youtube.com/embed/5kCISBJwoZo?start=1073&amp;feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">An agent breaks his project down into something close to UML, and he can expand, collapse, and drill into any part. </p>
+
+
+
+<p class="wp-block-paragraph">Problems show up in red:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Functions with a CRAP score that&#8217;s too high. CRAP, short for Change Risk Anti-Patterns, is a 2007 metric that combines cyclomatic complexity with test coverage and spikes when code is both complex and poorly tested.</li>
+
+
+
+<li>A mutation-testing score that&#8217;s too low.</li>
+
+
+
+<li>Arrows marking dependencies that point the wrong way.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">The agent is attached to the diagram, so he can run what-if scenarios, ask it to move components into different layers, and review the proposed structure before any of it becomes source code. He can still drill down to a module, but usually he doesn&#8217;t.</p>
+
+
+
+<p class="wp-block-paragraph">He&#8217;s checking the partitioning, the direction of the dependencies, and whether the parts that change often are decoupled from the parts that don&#8217;t.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;This was the old dream of UML,&#8221; he told me, &#8220;but UML was conceived back when it was a static thing that you did before you wrote the code. This is now a dynamic thing that you do after the code is produced.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">That works for one engineer and one agent. On a team, where other people need to understand the change too, what should the reviewer be looking at when they approve it?</p>
+
+
+
+<h2 id="h-nobody-reads-anything" class="wp-block-heading">Nobody reads anything</h2>
+
+
+
+<p class="wp-block-paragraph">Ray Myers has spent a good part of this year arguing against the idea that we should stop reading code. When he came on <a href="https://www.aviator.co/podcast/ray-myers-dark-factory" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">the podcast</a>, he summed up the people on the other side better than they do themselves: &#8220;Most of the people who are telling you don&#8217;t read code are actually doing some lowercase form of actually reading the code.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Lowercase reading takes a few forms. Some engineers skip the code on throwaway, low-stakes tasks and read carefully everywhere else. Some lean on automated verification, so a passing test suite, a harness, or a dashboard becomes the thing they read. Some read selectively, skip the bug hunt, and look only at design and maintainability. Some read at the very end. None of them read nothing.</p>
+
+
+
+<h2 id="h-what-to-read-when-you-stop-reading-the-code" class="wp-block-heading">What to read when you stop reading the code</h2>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve <a href="https://www.aviator.co/blog/how-to-kill-the-code-review/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">argued before</a> that code review was doing two jobs at once, alignment and standards checking, and that AI broke each of them differently. The review I&#8217;d build today hands the reviewer three things to read.</p>
+
+
+
+<h3 id="h-intent" class="wp-block-heading">Intent</h3>
+
+
+
+<p class="wp-block-paragraph">What the change is for, what&#8217;s in scope, and what&#8217;s deliberately left out. Intent gets captured where decisions actually happen, in the prompts and the back-and-forth with the agent.</p>
+
+
+
+<h3 id="h-acceptance-criteria" class="wp-block-heading">Acceptance criteria</h3>
+
+
+
+<p class="wp-block-paragraph">These come in two layers. The first is the criteria for this specific change; the second is the invariants from the team&#8217;s <a href="https://www.aviator.co/blog/how-an-anti-slop-registry-stops-ai-generated-code-from-violating-your-engineering-standards/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AI slop registry</a>, the patterns your senior engineers keep correcting, which apply to every matching change automatically. A verifying agent with no context from the agent that wrote the code checks each criterion and returns a verdict and evidence. This is how we built <a href="https://www.aviator.co/verify" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Verify</a> at Aviator. The reviewer reads the criteria and the evidence with one question in mind: are we solving the right problem with the right constraints?</p>
+
+
+
+<h3 id="h-decisions" class="wp-block-heading">Decisions</h3>
+
+
+
+<p class="wp-block-paragraph">The architectural, behavioral, and technical calls made along the way. Which library, which data model, what happens when the downstream service times out, what we chose not to build. Most of what an agent writes is boilerplate.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.aviator.co/blog/how-to-review-ai-code-without-reading-code/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">The decisions</a> are what a human actually contributed, so another human should look at them. When two engineers disagree about one of them, the team needs a place to argue it out, and that deserves its own article.</p>
+
+
+
+<p class="wp-block-paragraph">Uncle Bob described the new human job as taking responsibility &#8220;just above the code level.&#8221; Intent, criteria, and decisions live there.</p>
+
+
+
+<h3 id="h-keeping-the-mental-model" class="wp-block-heading">Keeping the mental model</h3>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.aviator.co/blog/ai-code-review-knowledge-sharing/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Knowledge sharing</a> and building mental models of the codebase were never side effects of code review; they were part of the job. Mitchell Hashimoto calls his version of this the <a href="https://x.com/mitchellh/status/2100249348345057389" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">whiteboard defense</a>. Anyone who ships a customer-facing system should be able to explain how it works and defend the decisions behind it. He doesn&#8217;t expect them to remember function names. He does expect a confident answer when he asks, &#8220;Why did you do X instead of Y?&#8221; or &#8220;Where does this fail?&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Reading intent, acceptance criteria, and decisions keeps the mental model alive even if engineers can&#8217;t realistically read every line of AI-generated code. You still know why the system works the way it does and how its parts fit together, even if you haven&#8217;t looked at every function. And the team no longer depends on the one senior engineer who remembers how everything works.</p>
+
+
+
+<h2 id="h-not-reading-the-code-is-a-sliding-scale" class="wp-block-heading">Not reading the code is a sliding scale</h2>
+
+
+
+<p class="wp-block-paragraph">Few people are closer to what code review looks like across the industry than David Poll, who leads GitHub&#8217;s pull request and code review team. <a href="https://www.aviator.co/podcast/code-review-ai-david-poll" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">When we talked</a>, he told me that asking whether to read the code or not is the wrong question.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;The question is not whether I read or not read the code; it&#8217;s whether my attention gets directed to where it&#8217;s actually useful. Can I be pointed at the parts that are meaningful for me to go and look at and apply my judgment and expertise, and the things that can be with high confidence removed from my attention set, can fall away more and more over time.&#8221;</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<div class="youtube-embed-wrapper"><iframe loading="lazy" title="How to kill the code review?" width="500" height="281" src="https://www.youtube.com/embed/I83nsgFfhCU?start=367&amp;feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">He&#8217;s right. Most teams already read some parts of their codebase closely and barely look at others. What lets you move along it safely is the quality of what you read in place of the code. Clear intent, criteria backed by real evidence, and decisions recorded where they were made let more of the code fall out of your attention set with confidence.</p>
+
+
+
+<h2 id="h-someone-still-owns-it" class="wp-block-heading">Someone still owns it</h2>
+
+
+
+<p class="wp-block-paragraph">&#8220;The agents are not responsible for anything. They&#8217;re entirely irresponsible. Only humans can be responsible.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s Uncle Bob again, and it&#8217;s the one part of this debate nobody can automate away. When I <a href="https://thenewstack.io/kill-code-review-theater/" class="local-link">laid out the new shape of code review</a>, I split it into five layers: argue, capture, codify, debate, and own. Own is the layer he&#8217;s talking about that no tool takes off your plate. The engineer who merges a change owns it, whether they read every line or none.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The agents are not responsible for anything. They&#8217;re entirely irresponsible. Only humans can be responsible.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">You can stop reading the code. You can&#8217;t stop owning it.</p>
+<p>The post <a href="https://thenewstack.io/ai-agent-code-review/">If we stop reading the code, what do we read?</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

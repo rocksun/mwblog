@@ -1,0 +1,137 @@
+<!DOCTYPE html><html><head><title>“Be ready for change”: AAIF’s CTO on why the agent stack won’t settle</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/8772578e-new-thumbnail-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/agentic-ai-foundation-projects/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/8772578e-new-thumbnail-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AgentCon + MCPCon in San Jose, host Nick Lucchesi speaks with Manik Surtani, co-founder and CTO of the Agentic AI Foundation (AAIF), about the growing importance of open standards, interoperability, and vendor-neutral governance in agentic AI." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/8772578e-new-thumbnail.png" />
+<p class="wp-block-paragraph"><strong>If you&rsquo;ve spent any time over the past year</strong> trying to get AI agents to talk to each other without tearing your architecture apart, you know the struggle: vendor lock-in, fragmented protocols, and context that definitely vanishes the second you attempt to make a cross-framework handoff.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s astounding how fast developers&#8217; needs have changed just in 10 months since the <a href="https://aaif.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Agentic AI Foundation (AAIF)</a> was formed to help solve those problems.&nbsp;</p>
+
+
+<div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/KY7oz7qOpXI?si=M0fqT5jfoGQ1Zsxn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+
+<p class="wp-block-paragraph">The Linux Foundation-backed AAIF gives shared agent infrastructure a home outside any one vendor&rsquo;s control. It <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">launched in December 2025</a> with three projects, including the Model Context Protocol (MCP), which connects AI applications to external tools and data.</p>
+
+
+<iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/f4e7f52b-9b8c-4dbb-b946-f67b6def8d3d?dark=true"></iframe>
+
+
+<p class="wp-block-paragraph">On <a href="https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">October 22</a>, Anthropic contributed Agent Skills, and OpenAI contributed Open Responses to the foundation, alongside projects from Hugging Face and Alibaba. The additions brought AAIF to 10 hosted projects.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The New Stack</em> Editor-in-Chief Nick Lucchesi sat down with <a href="https://www.linkedin.com/in/maniksurtani/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Manik Surtani</a>, AAIF&rsquo;s co-founder and CTO, for <em>The New Stack</em> podcast at <a href="https://events.linuxfoundation.org/agntcon-mcpcon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AGNTCon + MCPCon</a> in San Jose, shortly after Surtani announced the additions in his October 22 keynote. The news was still fresh &mdash; the problems behind it, though, were all too familiar.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I think that&#8217;s always been there,&#8221; Surtani said of the needs these projects address. &#8220;We&#8217;ve always known that sandboxes are really important.&#8221; Agent Skills, too, was already in use before joining the foundation. What had changed was where these projects would be governed.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;&hellip;having a standardized way to speak to a model is super important.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;I&#8217;m really happy [Agent Skills] is here. And Open Responses as well. I mean, having a standardized way to speak to a model is super important. And I&#8217;m glad to see that it&#8217;s now happening in a way that is vendor-neutral, in a neutral governance and everything else.&#8221;</p>
+
+
+
+<h2 id="h-four-giant-projects-join-the-foundation" class="wp-block-heading">Four giant projects join the foundation</h2>
+
+
+
+<p class="wp-block-paragraph">The big news from Surtani was this: Four heavy-hitting projects had joined the AAIF. Here&#8217;s what each brings to the table:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://agentskills.io/home" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><strong>Agent Skills</strong></a> (Anthropic): An open format for bundling instructions, scripts, and reference materials that an agent can load when it needs to perform a particular task. Write those instructions once, and use them across agents that support the format.</li>
+
+
+
+<li><a href="https://www.openresponses.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><strong>Open Responses</strong></a> (OpenAI): An open specification, based on OpenAI&#8217;s Responses API, for how applications send requests to language models and receive results. A shared format means less translation work when developers switch between compatible model providers.</li>
+
+
+
+<li><strong><a href="https://huggingface.co/openenv" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenEnv</a></strong> (Hugging Face): A framework for building and sharing reinforcement learning environments, where agents practice tasks and receive feedback that can be used to train them.</li>
+
+
+
+<li><strong><a href="https://open-sandbox.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenSandbox</a></strong> (Alibaba): A platform for running agent-generated code and other work in isolated environments, separating that execution from the surrounding system.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">While Anthropic, OpenAI, Hugging Face, and Alibaba rallying around a neutral foundation sounds like an AI miracle, Surtani noted that developer demand for open governance has existed from Day 1. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;More than faster, I think people are going to be able to build on top of things that they can trust more.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;More than faster, I think people are going to be able to build on top of things that they can trust more,&#8221; Surtani said. &#8220;It&#8217;s not like you couldn&#8217;t trust open responses before. Of course you could. But now everyone has a say in how it&#8217;s going to grow and how it&#8217;s going to get shaped.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Developers learned this lesson the hard way during the early cloud-native boom. Nobody wants to build core enterprise infrastructure on tech they can&#8217;t help steer.</p>
+
+
+
+<h2 id="h-tackling-the-real-pain-points-agent-memory-and-portability" class="wp-block-heading">Tackling the real pain points: Agent memory and portability</h2>
+
+
+
+<p class="wp-block-paragraph">What problem keeps Surtani up at night? In the near term, it&#8217;s agent memory and context management &mdash; the information an agent needs to keep working on a task, including what&#8217;s already happened. A harness is the software around a model that manages its tools and workflow. Carrying that context from one model or harness to another remains difficult, Surtani said; he wants teams to be able to share it across the agents and people working on the same problem.</p>
+
+
+
+<p class="wp-block-paragraph">Beyond context portability, Surtani emphasized that software engineering teams should design for model independence right now using abstractions, proxies, and standardized interfaces. In practical terms, that means keeping the application from being tied too tightly to one model provider: A proxy or router sits between the application and the model, letting a team switch the model behind the scenes. It doesn&#8217;t solve everything, he cautioned, but it handles much of the heavy lifting.</p>
+
+
+
+<p class="wp-block-paragraph">Unlike the cloud stack associated with the Cloud Native Computing Foundation (CNCF) &mdash; which Surtani described as already well-defined &mdash; the agentic AI stack is inherently fluid. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;My advice to people is just be ready for change. Change is going to happen.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;My advice to people is just be ready for change. Change is going to happen,&#8221; Surtani told <em>The New Stack</em>. &#8220;Now, the good thing in all of this is that change is actually easy as well. With agents actually building themselves and writing code, it&#8217;s not going to be that expensive or that hard to migrate from one thing to the other.&#8221;</p>
+
+
+
+<h2 id="h-a-sandbox-for-early-stage-projects" class="wp-block-heading">A sandbox for early-stage projects</h2>
+
+
+
+<p class="wp-block-paragraph">With more than 300 member organizations signing on in just 10 months (ranging from fintechs to non-tech giants such as the Gates Foundation), AAIF realized its initial high barrier to entry &mdash; borrowed from the mature CNCF template &mdash; was ill-suited for a space evolving at warp speed.</p>
+
+
+
+<p class="wp-block-paragraph">To adapt, the foundation launched a new <a href="https://aaif.io/blog/aaif-sandbox-phase" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sandbox lifecycle phase</a> on September 1 to bring in early-stage, high-momentum community tools before they hit massive enterprise scale.</p>
+
+
+
+<p class="wp-block-paragraph">This Sandbox phase is a project maturity category, separate from the isolated execution environments provided by OpenSandbox. It gives promising young projects a place to develop under neutral governance, even before they have widespread production use.</p>
+
+
+
+<p class="wp-block-paragraph">Surtani&rsquo;s main call-to-action for developers? Push your vendors for open standards, transparent specs, and true longevity.</p>
+
+
+
+<h2 id="h-watch-the-full-interview" class="wp-block-heading">Watch the full interview</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.youtube.com/watch?v=KY7oz7qOpXI" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Watch our full interview with Surtani</a> to get his take on agentic commerce, agent permissions, advertising without human eyes, and why an AI stack might <em>never</em> fully solidify. Subscribe to <a href="https://www.youtube.com/c/TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack</em>&#8216;s YouTube channel</a> to keep up with our new episodes as they are released.</p>
+<p>The post <a href="https://thenewstack.io/agentic-ai-foundation-projects/">&#8220;Be ready for change&#8221;: AAIF’s CTO on why the agent stack won’t settle</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

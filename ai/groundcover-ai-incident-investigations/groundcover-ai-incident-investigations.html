@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><title>Groundcover Investigations lets engineers steer AI SRE agents</title>
+<meta name="author" content="Meredith Shubel"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/28469876-risky-ming-yx1cxjbf0ys-unsplash-1024x698.png">
+<link rel="canonical" href="https://thenewstack.io/groundcover-ai-incident-investigations/"></head><body><article><img width="1024" height="698" src="https://cdn.thenewstack.io/media/2026/11/28469876-risky-ming-yx1cxjbf0ys-unsplash-1024x698.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two hands painting a toy horse under a magnifying glass, evoking shared, close inspection in incident investigations" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/28469876-risky-ming-yx1cxjbf0ys-unsplash-scaled.png" />
+<p class="wp-block-paragraph"><strong>Groundcover, the eBPF-based observability startup</strong>, has introduced Investigations, giving agents and engineers one place to collaborate on incident response in real time.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">In the shared workspace, <a href="https://www.groundcover.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">groundcover</a>&rsquo;s investigator and moderator agents work with on-call engineers and their preferred coding agents to investigate production incidents together, analyzing behavior across applications and infrastructure to create a shared record of evidence.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Rather than handing full control to agents, the idea is to help engineers and agents work together on incident investigations. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Most AI SRE tools ask engineers to step back and let the agent take over. We built Investigations for engineers to step in.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/shahar-azulay-54156bb4/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Shahar Azulay</a>, CEO and co-founder at groundcover, tells <em>The New Stack</em> that &ldquo;Most AI SRE tools ask engineers to step back and let the agent take over. We built <a href="https://www.groundcover.com/blog/introducing-groundcover-investigations" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Investigations</a> for engineers to step in.&rdquo;&nbsp;</p>
+
+
+
+<h2 id="h-everyone-has-their-favorite-agent-that-s-a-problem-nbsp" class="wp-block-heading">Everyone has their favorite agent. That&rsquo;s a problem&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">AI agents are flooding daily software engineering workflows. Already, <a href="https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Salesforce</a> reports that organizations use an average of 12 agents &mdash; a number that&rsquo;s expected to grow by 67% within two years. But half of those agents are working in silos.</p>
+
+
+
+<p class="wp-block-paragraph">This presents a particular problem in incident response. Individual agents, like Claude Code or Codex, may be able to troubleshoot on their own, but how can engineers aggregate their findings? They don&rsquo;t &mdash;&nbsp;or at least, it&rsquo;s very tricky. More often than not, Azulay says agents&rsquo; varying conclusions are spread across chats and tickets.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">As he describes it: &ldquo;Every engineer now has an agent, but each of those agents investigates on its own and findings end up in a chat window.&rdquo;&nbsp;</p>
+
+
+
+<h2 id="h-how-groundcover-wants-engineers-and-agents-to-work-together" class="wp-block-heading">How groundcover wants engineers and agents to work together</h2>
+
+
+
+<p class="wp-block-paragraph">With its Investigations, groundcover aims to eliminate fragmented incident response and create a single source of truth for every engineer and agent. Here, agents can lead collaborative, evidence-driven investigations, testing hypotheses against production data, validating findings, and backing every conclusion with evidence. Engineers, for their part, get real-time visibility into the investigation and can step in to steer it as they see fit.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">It all starts when a monitor issue fires and an engineer opens an investigation from groundcover or Slack. groundcover says automatically opening an investigation when a monitor fires is coming next.</p>
+
+
+
+<p class="wp-block-paragraph">The investigator agent builds a graph with a question (e.g., Why is checkout latency spiking in the US?) and then opens several hypotheses to explain it. From there, it turns to production telemetry to query the traces, logs, metrics, and Kubernetes events the groundcover eBPF sensor is already collecting, testing each one and recording what it finds as evidence.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Importantly, Azulay tells <em>The New Stack</em>, &ldquo;the investigator can&rsquo;t mark its own work as correct. When it thinks a hypothesis is supported, it submits a proposal that cites specific findings, and a separate agent, the moderator, acts as an LLM-as-a-judge and checks whether that evidence backs up the claim. No findings, no closure.&rdquo;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Separating the agent that does the work from the agent that judges it gives you a conclusion you can trust without redoing every step.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Given the speed at which agents reach conclusions &mdash; and <a href="https://thenewstack.io/coding-agents-overstep-scope/" class="local-link">the risk that they act beyond scope</a> &mdash; Azulay says this separation of hypothesis and conclusion is crucial to arriving at a trustworthy conclusion: &ldquo;Separating the agent that does the work from the agent that judges it gives you a conclusion you can trust without redoing every step.&rdquo;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">According to groundcover, the investigator agent also learns from each investigation so it can understand which hypotheses tend to hold up and where to look first when similar problems arise.</p>
+
+
+
+<h2 id="h-external-coding-agents-are-invited-to-the-party-too" class="wp-block-heading">External coding agents are invited to the party, too</h2>
+
+
+
+<p class="wp-block-paragraph">While groundcover&rsquo;s investigator and moderator agents lead investigations, the startup recognizes that most engineers already bring a slew of third-party agents to the table, whether for business intelligence, coding, product roadmapping, etc. Those agents are welcome in Investigations, too. </p>
+
+
+
+<p class="wp-block-paragraph">Using groundcover&rsquo;s MCP server, engineers can connect Claude Code, Codex, and other agents to the shared workspace to read and add to the same investigation. That builds on groundcover&rsquo;s October launch, which let outside coding agents query its telemetry over MCP and hand off investigations to groundcover&rsquo;s own agent.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">For Azulay, this lets each agent shine in what it does best. As he tells <em>The New Stack</em>:&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Coding agents and groundcover&rsquo;s agents are good at different things. Our agents know your telemetry and how to query it fast. Your coding agents know your code. Neither has the full picture.&rdquo;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Working together, then, via Investigations, the different agents can lean on each other depending on the task at hand. If a hypothesis points to a code problem, for example, the investigator agent may bring in Claude Code or Codex to check it. When engineers&rsquo; coding agent needs telemetry, groundcover&rsquo;s agent fetches the data.&nbsp;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Our agents know your telemetry and how to query it fast. Your coding agents know your code. Neither has the full picture.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">What matters is that every agent publishes its findings in the same investigation tree, preventing engineers from going on a wild goose chase trying to connect the dots across five different private chat sessions.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Everyone can see what&rsquo;s been checked, what&rsquo;s still open, and why anyone believes what they believe,&rdquo; says Azulay. &ldquo;Every contribution is attributed, so you know a finding came from a specific engineer&rsquo;s Claude session at a specific time.&rdquo;&nbsp;</p>
+
+
+
+<h2 id="h-does-this-mean-agents-and-engineers-are-on-even-footing-nbsp" class="wp-block-heading">Does this mean agents and engineers are on even footing?&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">Not quite. Per <a href="http://linkedin.com/in/omer-mayer-579955129?originalSubdomain=il" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Omer Mayer</a>, senior product manager, groundcover, engineers can &ldquo;watch each hypothesis get supported or ruled out in real time&rdquo; &mdash; and they can &ldquo;step in and steer it&rdquo; at any time.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">In other words, engineers can immediately see what groundcover agents are investigating. If they think the agents are off the mark, they can easily take over. </p>
+
+
+
+<p class="wp-block-paragraph">Azulay offers<em>&nbsp;The New Stack</em> an example:&nbsp;Suppose a checkout latency monitor fires, and an automated investigation kicks off, generating three hypotheses, one of which is a slow query from a recent deploy. </p>
+
+
+
+<p class="wp-block-paragraph">But the on-call engineer knows something the investigator agent doesn&rsquo;t: The deploy was rolled back 10 minutes earlier and latency didn&rsquo;t recover. Easy &mdash; they can stop that hypothesis, which closes everything under it and tells the agent to stop spending time and tokens there.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The engineer might also add context the agents don&rsquo;t have, like &lsquo;the payments team changed their retry policy this morning,&rsquo;&rdquo; adds Azulay. &ldquo;That opens a new line of inquiry nobody would have found in the telemetry alone.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">What&rsquo;s also important is engineers&rsquo; right to override where agents can&rsquo;t. Remember, the investigator agent is forbidden from closing anything without the moderator agent&rsquo;s okay. But engineers don&rsquo;t need the moderator&rsquo;s permission to steer the investigation, Azulay says.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The moderator is there to keep the agents honest, not to slow down the people responsible for the incident,&rdquo; says Azulay.&nbsp;</p>
+
+
+
+<h2 id="h-more-agents-are-teaming-up" class="wp-block-heading">More agents are teaming up</h2>
+
+
+
+<p class="wp-block-paragraph">Earlier this year, more vendors made moves to bring individual agents out of isolated workflows and into a shared space.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">On the coding side, <a href="https://thenewstack.io/coding-agents-team-infrastructure/" class="local-link">Cognition, Microsoft, and Augment Code all launched team-layer coding agent platforms</a>, pushing coding agents past the single-developer loop.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Last month, <a href="https://thenewstack.io/harness-augment-cosmos-acquisition/" class="local-link">Harness acquired select Augment Code assets</a>, including Cosmos, to link AI coding agents to its delivery platform. This way, teams writing code in Cosmos will have context from across the software development lifecycle available to the agent as it works.</p>
+
+
+
+<p class="wp-block-paragraph">Now, groundcover&rsquo;s Investigations brings a similar shared-space principle to incident response. More work is happening elsewhere, too. <a href="https://thenewstack.io/slack-code-agent-channels/" class="local-link">Slack Code has given coding agents</a> their own temporary channels for plans, diffs, and live previews, which <a href="http://linkedin.com/in/katiesteigman" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Katie Steigman</a>, vice president of product at Slack, told <em>The New Stack</em> is already being used for incident response. </p>
+
+
+
+<p class="wp-block-paragraph">Other companies are also building tools for collaborative incident investigations, including shared workspaces for engineers and agents and handoffs to coding agents over MCP.</p>
+
+
+
+<p class="wp-block-paragraph">So far, conversations have focused on agents&#8217; individual prowess and what they can do. But as agents move deeper into software engineering workflows, agent-engineer teamwork looks like what will make incident response work best.&nbsp;</p>
+<p>The post <a href="https://thenewstack.io/groundcover-ai-incident-investigations/">Groundcover Investigations lets engineers steer AI SRE agents</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

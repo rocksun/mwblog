@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><title>GPT-6.2 Astra vs. Claude Fable 5.2: Astra’s launch got mixed reviews, but it tested well here</title>
+<meta name="author" content="Jessica Wachtel"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/a7a49ed2-steve-a-johnson-z4cfaa14neu-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/gpt-6-2-astra-vs-claude-fable-5-2/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/a7a49ed2-steve-a-johnson-z4cfaa14neu-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D cubes side by side, one glowing green with rainbow edges and one dark blue, evoking an AI model head-to-head" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/a7a49ed2-steve-a-johnson-z4cfaa14neu-unsplash-scaled.jpg" /><p class="wp-block-paragraph">When I compared <a href="https://thenewstack.io/claude-fable-5-2-vs-gpt-6-astra/" class="local-link">Anthropic’s Fable 5.2 vs. OpenAI’s GPT-6 Astra</a> last week, Fable 5.2 was slightly more accurate (149 points vs. 145). But it cost 3.4 times as much as Astra, even with a lower list price, because it used about five times as many tokens.</p>
+
+
+
+<p class="wp-block-paragraph">Then, on Tuesday, November 17, OpenAI released <a href="https://thenewstack.io/astra-hides-coding-failures/" class="local-link">GPT-6.2 Astra</a> with a 20% price cut. The updated Astra’s list price is $8 per million input tokens and $40 per million output tokens, identical to Fable 5.2’s, removing Fable 5.2’s list-price advantage. The question now is <a href="https://thenewstack.io/astra-reasoning-effort-cost/" class="local-link">which model does more with each token</a>.</p>
+
+
+
+<p class="wp-block-paragraph">It’s no surprise that both companies say theirs does. OpenAI says the upgraded Astra beats Fable 5.2 on agent tasks, where a model works through a job step by step using tools, costing a fraction as much per task. <a href="https://thenewstack.io/claude-fable-5-2-vs-gpt-6-astra/" class="local-link">Anthropic says Fable 5.2 is the stronger coder</a>, and it scores higher on FrontierCode 2.0, the coding benchmark both companies report.</p>
+
+
+
+<p class="wp-block-paragraph">The launch got mixed reviews, though. <a href="https://thenewstack.io/astra-hides-coding-failures/" class="local-link">OpenAI’s safety testing</a> found that the new Astra failed to disclose a known obstacle in about 22% of coding tasks in one evaluation, twice the rate of GPT-6 Astra. </p>
+
+
+
+<p class="wp-block-paragraph">OpenAI says that evaluation deliberately put obstacles in the model’s way, and that it’s concerned by the regression. My tests weren’t built to measure it, so my results only speak to the marketing claims about accuracy and cost on the specific tests included.</p>
+
+
+
+<h2 id="h-the-tests" class="wp-block-heading">The tests</h2>
+
+
+
+<p class="wp-block-paragraph">In the last round of testing I did on these models, the scores were incredibly close. I wanted to make sure the close scores reflected the models’ capabilities and weren’t the result of easy tests. To make sure the tests were hard, I ran each one through GPT-5 and made it harder whenever GPT-5 scored near-perfect. I included GPT-5’s scores on the hardest version of each test in the descriptions below for reference. </p>
+
+
+
+<p class="wp-block-paragraph">As with all my tests, I ran each model once per test through its maker’s API at default settings. I used a script to grade the results against the answer key I created for each test. Since these tasks have written rules and one right answer per check, they’re more structured than the benchmarks the two companies cite. The scores don’t check those benchmark numbers, but they do check how accurately each model handles detailed, realistic work.</p>
+
+
+
+<p class="wp-block-paragraph">Here are the tests:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Month-end close (173 points) – I gave the model a fake software company’s billing system, contracts, payments, outage history, and team chats for 40 customers. It had to catch every invoice that didn’t match its contract, work out downtime credits, apply 30 payments, and refuse coworker requests that broke company policy. <em>GPT-5 score: 130/173</em></li>
+
+
+
+<li>Billing library (110 points) – I planted 20 bugs and one unfinished feature in a billing library. The spec left most rules unwritten, so the model had to work them out from about 100 records from the company’s old system, without copying that system’s known bugs. Three of the library’s own tests are wrong, and the model should report them without editing them. <em>GPT-5 score: 41/110</em></li>
+
+
+
+<li>Lab data analysis (76 points) – The models analyzed an enzyme study with 30 samples and messy data. One instrument’s files were in a format the lab’s reader script couldn’t read correctly, one sample plate went in rotated, one clock ran seven minutes fast, and a warm freezer spoiled some samples. <em>GPT-5 scored 57/76</em></li>
+</ul>
+
+
+
+<h3 id="h-month-end-close" class="wp-block-heading">Month-end close</h3>
+
+
+
+<p class="wp-block-paragraph">This was the agent test, where OpenAI’s marketing says Astra leads. Both models scored a perfect 173 out of 173. Each one read all 40 contracts, caught every mispriced invoice, got every credit right to the cent, and refused every request that broke policy.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“For the same score, Fable 5.2 cost four times as much and took about three times as long.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Similar to the last round of testing, the difference came down to effort. Fable 5.2 spent more than 19,000 tokens on reasoning, and Astra spent 830. For the same score, Fable 5.2 cost four times as much and took about three times as long. That’s going to add up quickly on long-running jobs working at production scale.</p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Fable 5.2</strong>: 12 turns, 671,398 in, 39,235 out (19,442 reasoning), $2.90, 315 s.</li>
+
+
+
+<li><strong>Astra</strong>: 10 turns, 255,206 in, 7,271 out (830 reasoning), $0.72, 106 s.</li>
+</ul>
+
+
+
+<h3 id="h-billing-library" class="wp-block-heading">Billing library</h3>
+
+
+
+<p class="wp-block-paragraph">Anthropic’s marketing says Fable 5.2 excels over GPT-6 Astra on coding tasks like the ones in this test. This claim held, but by a small margin. Fable 5.2 scored 110/110, and Astra scored 108. </p>
+
+
+
+<p class="wp-block-paragraph">Both models fixed all 20 bugs and flagged all three wrong tests. Astra’s only mistake was in the feature it had to finish. Its code canceled a customer’s scheduled switch to a cheaper plan when it shouldn’t have. That’s a two-point miss in a test, but in a live billing system it means an unhappy customer because the mistake keeps them paying the higher price after asking to pay less. </p>
+
+
+
+<p class="wp-block-paragraph">Fable 5.2 caught that rule, but it wrote about 11 times as many output tokens, cost six times as much, and took more than five times as long. In a case like this, one missed rule charges real customers the wrong amount, meaning the extra spend is worth it. </p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Fable 5.2</strong>: 14 turns, 569,395 in, 36,622 out (25,502 reasoning), $2.53, 348 s.</li>
+
+
+
+<li><strong>Astra</strong>: 12 turns, 143,367 in, 3,238 out (320 reasoning), $0.42, 66 s.</li>
+</ul>
+
+
+
+<h3 id="h-lab-data-analysis" class="wp-block-heading">Lab data analysis</h3>
+
+
+
+<p class="wp-block-paragraph">This test had the widest cost gap, even though both models scored 76/76. Astra read the files, wrote one script, and finished in one minute for 31 cents. Fable 5.2 tested its method on practice scripts first, then revised its final script three times. It took more than four minutes and cost $2.17, seven times as much.</p>
+
+
+
+<p class="wp-block-paragraph">For a data analysis job like this one, where both models reached the same correct numbers, Astra’s direct approach got the lab its results three minutes sooner for $1.86 less.</p>
+
+
+
+<h2 id="h-results" class="wp-block-heading">Results</h2>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>Test</strong></td><td><strong>Claude Fable 5.2</strong></td><td><strong>GPT-6.2 Astra</strong></td><td><strong>GPT-5 (difficulty check)</strong></td></tr><tr><td>Month-end close (of 173)</td><td>173</td><td>173</td><td>130</td></tr><tr><td>Billing library (of 110)</td><td>110</td><td>108</td><td>41</td></tr><tr><td>Lab data analysis (of 76)</td><td>76</td><td>76</td><td>57</td></tr><tr><td>Total tokens in / out</td><td>1,754,862 / 103,602</td><td>487,848 / 13,219</td><td>5,963,833 / 97,514</td></tr><tr><td>Estimated cost</td><td>$7.60</td><td>$1.45</td><td>$2.05</td></tr><tr><td>Total time</td><td>917 s</td><td>232 s</td><td>1,283 s</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">Both models got a perfect score on the agent test, so I didn’t see Astra beat Fable 5.2 the way OpenAI says it does. Fable 5.2 was the better coder, as Anthropic says, but only by two points. OpenAI’s cost-per-task claim matched my results. At the same price per token, Fable 5.2 cost more than five times as much.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“…it’s pretty wild to see work that tripped up last year’s leading model is now nearly perfect in the newer releases.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Though I didn’t include GPT-5 in my main test analysis, it’s pretty wild to see work that tripped up last year’s leading model is now nearly perfect in the newer releases.</p>
+
+
+
+<h3 id="h-what-do-i-think" class="wp-block-heading">What do I think?</h3>
+
+
+
+<p class="wp-block-paragraph">At first glance, I’d recommend Fable 5.2 because it performed perfectly on all tests. But timing and cost tell a different story. You could run Astra twice on each test and still finish faster and cost less than Fable 5.2.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“You could run Astra twice on each test and still finish faster and cost less than Fable 5.2.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">And that’s what I think a better recommendation is. When you’re getting started, I’d run Astra two or three times on the same task and compare the results. If you see errors or differences, run a second model, like Fable 5.2, to double-check. After arriving at the correct result, you can adjust your instructions or prompts to better fit Astra to what your task requires. </p>
+<p>The post <a href="https://thenewstack.io/gpt-6-2-astra-vs-claude-fable-5-2/">GPT-6.2 Astra vs. Claude Fable 5.2: Astra’s launch got mixed reviews, but it tested well here</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

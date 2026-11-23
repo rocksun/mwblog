@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><title>IDrive wants to back up your coding agents, too</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/3adb3cf7-benjamin-lehman-gnyjcepvrs8-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/idrive-ai-agents-backup/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/3adb3cf7-benjamin-lehman-gnyjcepvrs8-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/3adb3cf7-benjamin-lehman-gnyjcepvrs8-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph">Coding agents need backups, too, or at least that&rsquo;s what IDrive is arguing.</p>
+
+
+
+<p class="wp-block-paragraph">Backup and storage service IDrive on Thursday announced&nbsp;<a href="https://www.idrive.com/ai-agents-backup" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AI Agents Backup</a>, a feature in its desktop app that finds the data these agents store locally for&nbsp;<a href="https://thenewstack.io/claude-code-vs-cursor-vs-codex-vs-antigravity-2026/" class="local-link">Claude Code, Cursor, Codex</a>, and&nbsp;<a href="https://thenewstack.io/open-source-coding-agents-like-opencode-cline-and-aider-are-solving-a-huge-headache-for-developers/" class="local-link">Cline</a>&nbsp;and copies it to the user&rsquo;s IDrive account.</p>
+
+
+
+<p class="wp-block-paragraph">By default, agents tend to keep a lot of their state on a developer&rsquo;s machine, including session transcripts, instruction files, and&nbsp;<a href="https://thenewstack.io/model-context-protocol-a-primer-for-the-developers/" class="local-link">MCP</a>&nbsp;server configurations. The problem is that most of this sits in hidden folders that developers rarely look at.</p>
+
+
+
+<p class="wp-block-paragraph">Thing is, some of this data is actually valuable. A session transcript, after all, is a record of how a developer and an agent got to a fix, and this local data also helps agents like Claude Code and Codex pick up from old sessions to continue a task days later. Then, there are the&nbsp;<a href="https://thenewstack.io/shopify-claude-code-agentsmd/" class="local-link">AGENTS.md</a>&nbsp;and CLAUDE.md files and things like MCP configurations that involve some setup work that few developers will want to have to redo when something goes awry.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="546" src="https://cdn.thenewstack.io/media/2026/11/48ee90b3-screenshot-2026-11-19-at-8.50.05-am-1024x546.png" alt="" class="wp-image-22844212"/><figcaption class="wp-element-caption">Credit: IDrive.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">As IDrive CEO Raghu Kulkarni notes in&nbsp;<a href="https://www.prnewswire.com/news-releases/idrive-launches-ai-agents-backup-to-protect-claude-code-cursor-codex-and-cline-data-302943383.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">the announcement</a>, &ldquo;Most of that data lives only on the local machine and has been left out of backup plans.&rdquo; The history and configuration these agents build up, he says, is &ldquo;a real work product.&rdquo;</p>
+
+
+
+<h3 id="h-session-history-is-easily-lost" class="wp-block-heading">Session history is easily lost</h3>
+
+
+
+<p class="wp-block-paragraph">Some of this data is also easy to lose. By default, Claude Code deletes session transcripts older than 30 days. Users have actually filed&nbsp;<a href="https://github.com/anthropics/claude-code/issues/62959" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">a long list of GitHub issues</a>&nbsp;about history that disappeared without warning and Cursor&rsquo;s forum has&nbsp;<a href="https://forum.cursor.com/t/lost-all-conversation-history-after-updating/148653" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">plenty of threads</a>&nbsp;from users whose chat history disappeared after an update.</p>
+
+
+
+<h3 id="h-what-idrive-backs-up" class="wp-block-heading">What IDrive backs up</h3>
+
+
+
+<p class="wp-block-paragraph">For Claude, the new backup feature covers Claude Code history from both the terminal and the desktop app, plus settings, instruction files, and local MCP server configurations. It also picks up&nbsp;<a href="https://thenewstack.io/claude-cowork-cloud-mobile/" class="local-link">Cowork scheduled tasks</a>&nbsp;that Team and Enterprise users chose to keep on their own machine.</p>
+
+
+
+<p class="wp-block-paragraph">The Cursor backup includes chat history, workspace data, keybindings, extensions, and the Cursor Agent CLI&rsquo;s sessions. Codex and Cline get similar treatment.</p>
+
+
+
+<p class="wp-block-paragraph">It&rsquo;s worth noting that IDrive skips caches and temporary files. It also doesn&rsquo;t back up source code and repositories, because the company expects users to protect them with its regular file backup. Any chats that live on a provider&rsquo;s servers are also out of bounds.</p>
+
+
+
+<p class="wp-block-paragraph">When a user wants to restore these files, IDrive puts them back into their original location. One thing to note is that, for Claude,&nbsp;<a href="https://www.idrive.com/claude-backup-faq" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">IDrive&rsquo;s documentation</a>&nbsp;says it replaces whatever is there. Restoring also only works between machines that run the same operating system, which means a Windows setup can&rsquo;t be restored to a Mac, for example.</p>
+
+
+
+<h3 id="h-open-source-backup-alternatives" class="wp-block-heading">Open source backup alternatives</h3>
+
+
+
+<p class="wp-block-paragraph">This idea, of course, isn&rsquo;t entirely new. Developers can already use a plethora of open source tools to sync and back up their agent&rsquo;s state. </p>
+
+
+
+<p class="wp-block-paragraph">There are tools like&nbsp;<a href="https://github.com/danielxxomg/bak-cli" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">bak</a>, which syncs agent configurations, and commercial services like&nbsp;<a href="https://agentbak.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Agent Bak</a>.&nbsp;<a href="https://github.com/wangjohn/agent-archive" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Agent-archive</a>, meanwhile, ships session transcripts to an S3 or R2 bucket and backup specialist Backblaze&rsquo;s labs team has published&nbsp;<a href="https://github.com/backblaze-labs/agent-backup-core" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">an open source engine</a>&nbsp;for backing up agent state to its B2 storage service.</p>
+
+
+
+<p class="wp-block-paragraph">IDrive&rsquo;s version is built into a consumer backup app and can automatically detect the four agents on its own. It also comes with a restore flow that is meant for moving to a new computer.</p>
+
+
+
+<p class="wp-block-paragraph">AI Agents Backup is available now in the IDrive desktop app for all users, the company says.&nbsp;<a href="https://thenewstack.io/googles-gemini-cli-agent-comes-to-github/" class="local-link">Gemini CLI</a>,&nbsp;<a href="https://thenewstack.io/github-copilot-desktop-app/" class="local-link">GitHub Copilot</a>, and&nbsp;<a href="https://thenewstack.io/coding-agents-team-infrastructure/" class="local-link">Windsurf</a>&nbsp;aren&rsquo;t on the supported list.</p>
+<p>The post <a href="https://thenewstack.io/idrive-ai-agents-backup/">IDrive wants to back up your coding agents, too</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

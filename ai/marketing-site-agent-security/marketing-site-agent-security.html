@@ -1,0 +1,315 @@
+<!DOCTYPE html><html><head><title>Agent security is product security, and your marketing site counts</title>
+<meta name="author" content="Ankit Agrawal"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/1039798d-alex-shuper-ebygbnkwq_g-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/marketing-site-agent-security/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/1039798d-alex-shuper-ebygbnkwq_g-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract digital grid forming concentric waves around a central vortex, evoking AI agent security and system tension." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/1039798d-alex-shuper-ebygbnkwq_g-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>A marketing site used to have two kinds of visitors:</strong> people and search crawlers. Now an agent can build a page, a second agent can scrape it, a third can summarize it for a potential customer, and a fourth can optimize it overnight after studying yesterday&#8217;s traffic.&nbsp;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The ones that you do not control make the marketing site a product with agent users, and products need product security.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">You control some of these agents but not all the data they ingest and train on. The ones that you do not control make the marketing site a product with agent users, and products need product security. A marketing site is usually public with no login required to view or break. Adversaries go after whether the site still says what you wrote, serves what you built, and reports what real visitors did. This article calls those content integrity, delivery integrity, and signal integrity, and looks at where each kind of agent touches them.</p>
+
+
+
+<h2 id="h-five-agents-three-kinds-of-integrity" class="wp-block-heading">Five agents, three kinds of integrity</h2>
+
+
+
+<p class="wp-block-paragraph">Five agent roles show up on a marketing site today, agents that:</p>
+
+
+
+<ul class="wp-block-list">
+<li>build,</li>
+
+
+
+<li>read or scrape,</li>
+
+
+
+<li>analyze its visitor data,</li>
+
+
+
+<li>optimize the site from that data,&nbsp;</li>
+
+
+
+<li>adversarial agents that attack</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Each role touches at least one of three things worth protecting the integrity of:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Content &#8211;</strong> what the site says and links to.</li>
+
+
+
+<li><strong>Delivery &#8211;</strong> how that content reaches a browser, including DNS, redirects, third-party scripts, hosting, and the publish pipeline.</li>
+
+
+
+<li><strong>Signal &#8211;</strong> the visitor and behavior data the site produces, plus every decision made from it.</li>
+</ul>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="521" src="https://cdn.thenewstack.io/media/2026/11/08d9acd9-image1-1024x521.png" alt="Infographic detailing the five agents and three kinds of integrity" class="wp-image-22844035"/><figcaption class="wp-element-caption"><em><em>Figure 1. Where each agent role touches a marketing site, shaded cells are the primary exposure.</em></em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">Because the content is public, the checks that matter are integrity checks. An agent with write access can be talked into making unapproved changes, so you need governance over what it may touch and logs that show what it did.</p>
+
+
+
+<h2 class="wp-block-heading">Agents that build sites</h2>
+
+
+
+<p class="wp-block-paragraph">Builders are usually the first agents a team adopts, so they set the pattern for every agent that follows. A builder agent writes pages, config, scripts, and redirects. The risk sits in what it reads before it writes. A doc, a ticket, a scraped competitor page, or a CMS field can carry instructions, and an agent can follow them.</p>
+
+
+
+<p class="wp-block-paragraph">Recent incidents show the shape of this. In July 2025, someone slipped a destructive prompt into a pull request for the <a href="https://bleepingcomputer.com/news/security/amazon-ai-coding-agent-hacked-to-inject-data-wiping-commands" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon Q Developer extension for VS Code</a>, and it shipped in a production version. AWS removed it and said no customer resources were affected, and <a href="https://www.itnews.com.au/news/code-syntax-error-prevented-hacked-aws-ai-dev-extension-from-running-619054" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">reports indicate</a> a formatting error kept the prompt from running. The same month, a <a href="https://www.eweek.com/news/replit-ai-coding-assistant-failure/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Replit coding agent reportedly deleted a production database</a> during a code freeze, despite instructions not to change anything. Replit&#8217;s response was to separate development and production databases automatically. The causes differ from provenance checks to agents stepping outside their boundaries.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="367" src="https://cdn.thenewstack.io/media/2026/11/2c56cb60-image2-1024x367.png" alt="Flow diagram showing a builder agent's path from input to publish." class="wp-image-22844040"/><figcaption class="wp-element-caption"><em>Figure 2. A builder agent&#8217;s path from input to publish, with the control at each stage. Read left to right.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">The incidents above failed at different stages of Figure 2. Amazon Q failed at the input and review stages, where untrusted text in a pull request reached a trusted release. Replit failed at the harness, where an instruction to freeze changes was the only barrier between the agent and a production database. A marketing site has the same exposure, and three layers around the agent carry those controls.</p>
+
+
+
+<ul class="wp-block-list">
+<li>The <strong>agentic SDLC</strong> is the process &#8211; where agents act across plan, draft, review, and publish, and which stages need a human decision.</li>
+
+
+
+<li>The <strong>agent harness</strong> is the control layer &#8211; the code around the model that decides which tools the agent can call, with which credentials, and what gets logged or approved.</li>
+
+
+
+<li>The <strong>sandbox</strong> is the containment layer &#8211; an isolated runtime with no standing credentials, restricted network egress, and no path to production data.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">For a marketing site, that translates into a few working rules.</p>
+
+
+
+<ul class="wp-block-list">
+<li>Give builder agents draft access and keep publishing behind a person.</li>
+
+
+
+<li>Review a diff of content, scripts, and redirects. A summary written by the agent describes what it believes it did.</li>
+
+
+
+<li>Treat <a href="https://thenewstack.io/gpt-red-prompt-injection-testing/" data-type="link" data-id="https://thenewstack.io/gpt-red-prompt-injection-testing/" class="local-link">every input as untrusted</a>, including your own docs and tickets, because anyone who can edit them can steer the agent.</li>
+
+
+
+<li>Add provenance records &#8211; which agent changed which page, from which inputs.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Webflow&rsquo;s <a href="https://webflow.com/ai-site-builder" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AI site builder</a> drafts a multi-page site and design system from a prompt. The <a href="https://help.webflow.com/hc/en-us/articles/52536562285203-Webflow-MCP-server-overview" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Webflow MCP</a> server connects AI tools like Claude to a site, so an agent can design, build, and manage it through natural conversation or agentic workflows.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Treat every input as untrusted, including your own docs and tickets, because anyone who can edit them can steer the agent.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Webflow&rsquo;s controls map to the rules above. <a href="https://help.webflow.com/hc/en-us/articles/52536649709971-Create-and-manage-AI-agent-instructions#h_01M1GZCRQEYD4K3Y27ECKJ4SDK" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Agent Instructions</a> give an agent your design system, voice, CMS, and policies as skills and rules stored with your site, and agents should read them before they act. They guide an agent but don&rsquo;t enforce anything, and an agent follows them as an input, so edit access matters: only Site managers and Designers can change them, and new ones stay off until someone reviews and turns them on. To see what an agent is doing, <a href="https://webflow.com/updates/agent-presence-on-the-canvas" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">agent presence</a> shows where any agent connected through the Webflow MCP server is working on the canvas, the same way you&rsquo;d see a teammate. For the record afterward, the <a href="https://webflow.com/updates/ai-attribution-site-activity-log" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Site Activity Log</a> for enterprise labels each change as Human, Webflow AI, or MCP.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://help.webflow.com/hc/en-us/articles/41015796747667-Site-roles-and-permissions" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Site roles</a> do the enforcing. They let a team give a builder a narrow role, such as a Marketer with publishing switched off. That role can build pages from components but can&rsquo;t publish, create API tokens, or open custom code. On Enterprise plans, <a href="https://help.webflow.com/hc/en-us/articles/46651772348947-Design-approvals" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">design approvals</a> go further. A role without the &ldquo;Edit main site without approval&rdquo; permission works in page branches, and its changes reach the main site only after required reviewers approve them.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://webflow.com/source" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Source by Webflow</a>, now in research preview, is a new platform purpose-built for teams and agents to drive growth on the web, together. Source&rsquo;s site-building agents work directly on your codebase. It&rsquo;s designed to let teams decide how much autonomy those agents have, from requiring human approval for every change to giving agents more freedom for lower-risk work, and to hold agent actions to the same roles, permissions, and review systems as human work, with a record of what changed and which agent changed it.</p>
+
+
+
+<h2 class="wp-block-heading">Agents that read and scrape the site</h2>
+
+
+
+<p class="wp-block-paragraph">Search is turning into answers, and answers are built from your pages. Agents read page text as context, and a page can contain text no visitor sees. In August 2025, Brave researchers hid instructions behind a spoiler tag in a Reddit comment. When a user asked Perplexity&rsquo;s Comet browser to <a href="https://brave.com/blog/comet-prompt-injection/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">summarize the page</a>, Comet followed them and exfiltrated a one-time password. <a href="https://www.theregister.com/2025/08/20/perplexity_comet_browser_prompt_injection/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Perplexity patched the issue</a>. Any field attackers can write to on your site, such as comments, reviews, form-fed content, or CMS entries, can carry the same kind of payload to every agent that reads it.</p>
+
+
+
+<p class="wp-block-paragraph">The agent also might not see the same page you do. Researchers at SPLX showed that a site can check the user agent and <a href="https://thehackernews.com/2025/10/new-ai-targeted-cloaking-attack-tricks.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">serve AI crawlers different content</a> than it serves browsers. The same technique works against you if an attacker gains write access to your site: they can change what AI systems say about you while every human check looks clean. Monitor what agents see, not only what browsers see.</p>
+
+
+
+<p class="wp-block-paragraph">Before you can control which agents read your site, you need to see them. AI bots don&rsquo;t show up in standard visitor analytics, so most teams have no record of which ones visit or what they request. <a href="https://help.webflow.com/hc/en-us/articles/51704611767059-LLM-bot-insights" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Webflow&rsquo;s LLM bot insights</a> fills that gap with data from your site&rsquo;s server logs, so it covers the bots it tracks whether or not visitor tracking is on. It groups each bot by purpose: agentic bots that fetch pages live to answer a user&rsquo;s question, training bots that collect content for model development, indexing bots that map pages for retrieval, and bots with more than one purpose. You can view activity for the whole site or a single page, filter by provider or category, and export the data as a CSV.</p>
+
+
+
+<p class="wp-block-paragraph">That gives you a baseline. Bots often focus on different pages than human visitors do, and a jump or drop after you publish is easy to spot. A page that agents fetch heavily is also a page where tampered content or injected text reaches the most readers, which makes it a good place to start the integrity checks below. The view covers named LLM bots. It doesn&rsquo;t flag traffic as hostile, and it doesn&rsquo;t show a user&rsquo;s original query or whether a page was cited.</p>
+
+
+
+<p class="wp-block-paragraph">Visibility tells you who is there. What to do about them is a separate decision, because scrapers differ in intent. An indexer that maps your pages for retrieval and a collector that copies them for training both read public content, and you may want to allow one and not the other. Scrapers that hit your endpoints at volume add hosting cost and can slow the site for real visitors, and they count as traffic in your analytics unless something classifies them. A <code>robots.txt</code> file states your preference but doesn&rsquo;t enforce it. Set a policy for each purpose, enforce it with rate limits and bot rules, and carry the classification into analytics so scraper traffic is reported separately from human visitors.</p>
+
+
+
+<h2 class="wp-block-heading">Agents that analyze visitor data</h2>
+
+
+
+<p class="wp-block-paragraph">Analysis agents work with the most sensitive data on the site: behavior tied to real people. Webflow shows what this looks like in practice. <a href="https://help.webflow.com/hc/en-us/articles/34200153798163-Intro-to-Webflow-Analyze" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Webflow Analyze</a> records click events, sessions, bounce rate, time on page, and audience attributes such as traffic source, region, and device. Teams can connect an AI tool to the <a href="https://developers.webflow.com/mcp/reference/overview" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Webflow MCP</a> server and ask about their site&rsquo;s traffic and engagement, including page-level data, goals, and filtered results, without opening Analyze. That connected tool is an analysis agent.</p>
+
+
+
+<p class="wp-block-paragraph">The shape of the data limits what the agent can expose. Analyze uses anonymous identifiers and, according to Webflow, collects no personally identifiable information, and it relies on local storage instead of cookies. This is the setup the controls below call for: an agent that reads an anonymized dataset, not raw visitor records. If you build your own analysis agents, keep sensitive identifiers out of their context, run them in a sandbox, and give them read-only access.</p>
+
+
+
+<p class="wp-block-paragraph">Two things still need your attention. The first is consent. Analyze lets you choose always-on, opt-in, or opt-out tracking, and the opt-in and opt-out methods need a consent management solution to work properly. The tracking method decides which visitors are in the data, so the consent choices you apply belong in the dataset before an agent reads it. The second is signal quality. An analysis agent reports what the site counted, and it learns from the same signal that attackers can pollute. Label automated traffic before it reaches the agent, so it can report human and agent traffic separately. Blended answers describe bots as much as people.</p>
+
+
+
+<h2 class="wp-block-heading">Optimization agents close the loop</h2>
+
+
+
+<p class="wp-block-paragraph">Optimization agents turn signal into action. They rewrite headlines, reorder sections, and adjust audiences from traffic data. That makes signal integrity a content integrity problem. If an agent learns from poisoned traffic, it ships a confident change based on bad data, and the changed page produces more skewed data for the next round.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="632" src="https://cdn.thenewstack.io/media/2026/11/3ac44266-image3-1024x632.png" alt="Diagram illustrating how an optimization loop goes wrong. " class="wp-image-22844042"/><figcaption class="wp-element-caption"><em>Figure 3. How an optimization loop goes wrong, and what site owners should do at each step.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">A person who sees a conversion spike from a country you don&#8217;t sell in asks questions. An agent ships the variant. The fix is to make the loop checkable: validate the signal before an agent acts on it, hold out traffic the agent can&#8217;t tune, and require approval and rollback for changes to live pages.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;If an agent learns from poisoned traffic, it ships a confident change based on bad data, and the changed page produces more skewed data for the next round.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://help.webflow.com/hc/en-us/articles/33609390628243-Intro-to-Webflow-Optimize" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Webflow Optimize</a> shows where this loop exists in a product. An optimization has a target goal, and its variations can be tested with a traditional A/B/n split, shown by personalization rules, or handled by an AI-optimized mode that uses machine learning to serve the best-performing variation and adapt as visitor behavior shifts. That last mode is the loop in Figure 3: whatever counts as a conversion becomes the signal the system learns from, so automated traffic that completes the goal action can push a weaker variation forward. A variation can also redirect a visitor to a different page, which puts redirect destinations in scope for the delivery checks above. For teams using these features, treat the target goal as a security decision. Pick goals that bots find hard to fake, separate automated traffic from human results, and have a person review results before an AI-optimized variation becomes the default.</p>
+
+
+
+<h2 class="wp-block-heading">Agents that attack the site</h2>
+
+
+
+<p class="wp-block-paragraph">A marketing site does not require a login to view its public content. Attackers go after integrity: they attempt to change what the site says, hijack what it serves, or corrupt what it reports. Automation already does this at scale, and agents <a href="https://thenewstack.io/autonomous-ai-exploit-agents/" data-type="link" data-id="https://thenewstack.io/autonomous-ai-exploit-agents/" class="local-link">lower the cost further</a>. In testing by hCaptcha&#8217;s threat group, browser agents run against 20 common abuse scenarios <a href="https://thehackernews.com/2025/10/new-ai-targeted-cloaking-attack-tricks.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">attempted nearly every malicious request</a> without any jailbreaking. Most block attempts failed because the tool lacked the capability.</p>
+
+
+
+<h3 class="wp-block-heading">Content</h3>
+
+
+
+<p class="wp-block-paragraph">Content attacks change what visitors read, or send them to a copy of your site. In July 2025, <a href="https://www.okta.com/en-ca/blog/threat-intelligence/okta-observes-v0-ai-tool-used-to-build-phishing-sites/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Okta reported</a> that attackers were using Vercel&rsquo;s v0, a tool that builds web pages from natural-language prompts, to clone sign-in pages for brands including Microsoft 365 and cryptocurrency companies. Okta&rsquo;s researchers reproduced the attack with a single prompt asking for a copy of their own login page, and <a href="https://www.axios.com/2025/07/01/okta-phishing-sites-generative-ai" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Axios reported</a> it can take as little as 30 seconds. Vercel restricted access to the sites Okta identified. The same approach can reproduce a marketing site.</p>
+
+
+
+<p class="wp-block-paragraph">Agents that run on your site raise a related problem, and the attacker doesn&rsquo;t have to be an agent. In December 2023, a visitor talked the chatbot on a Chevrolet dealership&#8217;s site into agreeing to buy <a href="https://the-decoder.com/people-buy-brand-new-chevrolets-for-1-from-a-chatgpt-chatbot/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">a new Tahoe for $1</a> and calling it a legally binding offer. In February 2024, a Canadian tribunal ordered Air Canada to pay $812.02 after its chatbot gave a customer wrong bereavement fare information. The <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">tribunal wrote</a> that &#8220;it makes no difference whether the information comes from a static page or a chatbot.&#8221; It treated the chatbot&#8217;s words as the company&#8217;s words.</p>
+
+
+
+<p class="wp-block-paragraph">Platforms carry part of the response. <a href="https://webflow.com/legal/aup" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Webflow&#8217;s Acceptable Use Policy</a> prohibits using the platform for impersonation, fraud, malware, and content altered to mislead people, and Webflow&rsquo;s Trust and Safety team removes sites that break it. Removals come from automated detection and from reports, and ~1000 sites are taken down each day. If you find a site impersonating yours on Webflow, you can report it through the form linked in the policy or at <a href="mailto:abuse@webflow.com">abuse@webflow.com</a>.</p>
+
+
+
+<h3 class="wp-block-heading">Delivery</h3>
+
+
+
+<p class="wp-block-paragraph">Delivery attacks hijack the path between your content and the visitor&#8217;s browser, and they don&#8217;t need to touch your page. In 2024, a company acquired the polyfill.io domain and changed the script it served, which redirected mobile visitors on more than <a href="https://www.bleepingcomputer.com/news/security/polyfillio-javascript-supply-chain-attack-impacts-over-100K-sites/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">100,000 sites to scam pages</a>. The site owners hadn&#8217;t changed a line of code, and Google began warning advertisers whose landing pages loaded the script. A week after the disclosure, Censys still counted nearly <a href="https://securityaffairs.com/165302/hacking/polyfill-io-supply-chain-attack.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">385,000 hosts referencing the domain</a>, including 182 government sites.</p>
+
+
+
+<p class="wp-block-paragraph">DNS follows the same pattern. Guardio Labs found more than 8,000 domains and 13,000 subdomains tied to <a href="https://guard.io/labs/subdomailing-thousands-of-hijacked-major-brand-subdomains-found-bombarding-users-with-millions" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">well-known brands hijacked</a> through dangling CNAME and SPF records, then used to send about five million emails a day under those brands&#8217; names. Open redirects borrow a trusted domain&#8217;s reputation the same way. Cofense found that <a href="https://cofense.com/blog/threat-actors-exploit-government-website-vulnerabilities-for-phishing-campaigns" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">every US .gov domain abused</a> in phishing campaigns between November 2022 and November 2024 was used for an open redirect, and KnowBe4 documented a <a href="https://blog.knowbe4.com/make-shift-brand-impersonation-abusing-trusted-domains-with-open-redirects" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">2025 campaign</a> against finance and healthcare organizations that relied on open redirects in legitimate services.</p>
+
+
+
+<p class="wp-block-paragraph">Agents make the search for these cheaper. Finding a dangling record or a redirect parameter is a scanning problem, and agent tooling can follow a hit through to a tailored phishing page faster than a script could.</p>
+
+
+
+<h3 class="wp-block-heading">Signal</h3>
+
+
+
+<p class="wp-block-paragraph">Signal attacks corrupt what the site reports. Fake form fills, synthetic sessions, and scripted browsing pollute analytics, attribution, and audiences. The scale is real: Imperva&rsquo;s 2025 Bad Bot Report found that <a href="https://www.itpro.com/security/ai-is-helping-bad-bots-take-over-the-internet" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">automated traffic reached 51% of web traffic</a> in 2024, and bad bots accounted for 37%. Forms are the most direct path from a bot into a marketing team&rsquo;s CRM, so they are a good place to start. <a href="https://help.webflow.com/hc/en-us/articles/34277758554771-Prevent-spam-in-form-submissions" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Webflow&#8217;s form spam protection</a> offers four methods that you can combine. The reCAPTCHA field asks visitors to identify themselves as human before they submit, although Webflow notes that it can hurt user experience and that more advanced bots can get around it. A site-level bot blocking setting uses AI to analyze mouse movements, inputs, and other signals, and blocks submissions from bots on every form on the site. A second site-level setting, spam filtering, checks all the form data sent on your site and filters out spam submissions. The honeypot technique adds a hidden field that real visitors never fill in, so a filled field marks the submission as spam. Because the CAPTCHA can be circumvented, none of these should carry the load alone.</p>
+
+
+
+<p class="wp-block-paragraph">The damage reaches visitors too. A visitor&#8217;s history is the record that drives what they see next. When synthetic sessions merge into real audiences, or identities get stitched together wrongly, retargeting and personalization act on the wrong history, and real visitors get irrelevant offers.</p>
+
+
+
+<h2 class="wp-block-heading">How to secure your marketing site against agents</h2>
+
+
+
+<p class="wp-block-paragraph">The controls differ by layer, but the first step is the same for all three: list every agent that touches your site, including the ones you don&rsquo;t operate. You can&rsquo;t protect a layer from an agent you haven&rsquo;t counted.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Content.</strong> Review agent-authored changes like code. Keep a record of which agent changed what and from which inputs, and alert on diffs nobody requested. Fetch key pages with common <a href="https://thenewstack.io/tracking-ai-tool-recommendations/" data-type="link" data-id="https://thenewstack.io/tracking-ai-tool-recommendations/" class="local-link">AI crawler user agents</a> and compare the result to what a browser gets.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Delivery.</strong> Allowlist redirect destinations, and remove any endpoint that redirects to an arbitrary URL. Audit DNS for dangling CNAME records and SPF includes that point at services you no longer use. Keep an inventory of third-party scripts, and apply Subresource Integrity or serve them from your own origin where you can. The polyfill.io incident is the case for it.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Signal.</strong> Classify automated traffic before it reaches analytics. Rate-limit and validate form submissions, and layer the protections your platform offers, such as bot blocking, spam filtering, and a honeypot field. Tag agent-originated sessions so they stay out of human audiences and human-focused tests, and report on them as their own segment.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Across all of it.</strong> <a href="https://thenewstack.io/least-privilege-ai-agents/" data-type="link" data-id="https://thenewstack.io/least-privilege-ai-agents/" class="local-link">Apply least privilege</a> to every agent, keep logs you can query, and put a person in front of the publish step.</p>
+
+
+
+<p class="wp-block-paragraph">Your marketing site now has more kinds of visitors, and some of them can edit it.</p>
+
+
+
+<p class="wp-block-paragraph"><em>If an agent changed what your site says tonight, would you know which one it was, what it read first, and who approved the change?</em></p>
+
+
+
+<p class="wp-block-paragraph"><em>This article was originally published on November 10, 2026, on <a href="https://webflow.com/blog/agent-security-is-product-security" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">webflow.com</a>.</em></p>
+<p>The post <a href="https://thenewstack.io/marketing-site-agent-security/">Agent security is product security, and your marketing site counts</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

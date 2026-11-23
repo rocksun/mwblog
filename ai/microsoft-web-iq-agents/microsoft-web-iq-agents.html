@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head><title>Microsoft says Bing serves 1B people. Its next search engine isn’t for them.</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/110a2c7f-microsoft-logo-ignite-26-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/microsoft-web-iq-agents/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/11/110a2c7f-microsoft-logo-ignite-26-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Microsoft logo on the keynote stage at Ignite 2026." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/110a2c7f-microsoft-logo-ignite-26-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Microsoft says its Bing search engine</strong> now has <a href="https://www.searchenginejournal.com/microsoft-says-bing-reached-1b-monthly-active-users/573444/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">one billion monthly users</a>. The company <a href="https://www.seroundtable.com/bing-1-billion-monthly-users-are-human-41266.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">says</a> those are humans &mdash; <em>not</em> AI agents &mdash; looking up information on the web. What most people may not realize, though, is that Microsoft also uses the same Bing index to serve agents through <a href="https://www.microsoft.com/en-us/webiq" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Web IQ</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Web IQ is Microsoft&#8217;s agentic search service, competing with upstarts like Exa, Firecrawl, and Tavily. <a href="https://thenewstack.io/deepseek-web-search-api/" class="local-link">DeepSeek opened its own search API to developers</a> in October.</p>
+
+
+
+<p class="wp-block-paragraph">At Microsoft&rsquo;s Ignite conference this week in San Francisco, <em>The New Stack</em> sat down with <a href="https://www.linkedin.com/in/jordirib1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jordi Ribas</a>, Microsoft&rsquo;s president of Search &amp; AI. Ribas <a href="https://www.linkedin.com/posts/jordirib1_when-i-joined-bing-in-2008-our-now-ceo-satya-activity-7293691528953176064/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">joined the search team in 2008</a>, back when Bing was still called Live Search. Today, his team runs both Bing and Web IQ, which Microsoft <a href="https://blogs.bing.com/webiq/2026/6/announcing-microsoft-web-iq/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">introduced at Build in June</a> and <a href="https://blogs.bing.com/webiq/2026/11/web-iq-is-now-broadly-available-build-better-agents-that-keep-up-with-the-world/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">opened broadly to Azure customers</a> on Tuesday.</p>
+
+
+
+<h2 id="h-how-agents-search-differently" class="wp-block-heading">How agents search differently</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Bing is a search engine for humans,&rdquo; Ribas says. &ldquo;This is really [a] search engine where the queries come from the AI, and so you do need to design it differently because agents search differently.&rdquo;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Bing is a search engine for humans.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">It&rsquo;s not just that human and agent search queries look different (and Ribas noted that agent searches often look a bit &ldquo;robotic&rdquo;), but that they also have different expectations for the results.</p>
+
+
+
+<p class="wp-block-paragraph">On Bing, Ribas says, the order of the results matters because people have to decide which link to click. &ldquo;An agent doesn&rsquo;t really need that,&rdquo; he says, &ldquo;because an agent will read everything.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">At their core, Bing and Web IQ share the part of the search engine that finds the relevant documents, Ribas says. For agents, Web IQ picks out the passages it deems most relevant and sends them back. </p>
+
+
+
+<p class="wp-block-paragraph">For example, an agent comparing corporate earnings results might need only one row in a table on page 12. Sending the whole report would give the agent more context than it needs, and because the model would have to wade through far more text, the search would become far more expensive.</p>
+
+
+
+<p class="wp-block-paragraph">As Ribas puts it, &ldquo;the agent will spend money basically by reading all the documents.&rdquo; &ldquo;So it&rsquo;s very important that you extract exactly what you need, and no more.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft builds that shared index, always follows the instructions in a site&#8217;s robots.txt file, and identifies itself as a crawler, Ribas stressed multiple times. &ldquo;Not everybody does that in the space.&rdquo;</p>
+
+
+
+<h2 id="h-how-much-of-the-search-should-the-agent-do" class="wp-block-heading">How much of the search should the agent do?</h2>
+
+
+
+<p class="wp-block-paragraph">Typically, the agent&rsquo;s orchestrator decides when to call Web IQ as a tool and what queries to send, Ribas notes. &ldquo;Sometimes the orchestrator is not that smart about knowing what queries to do,&rdquo; he says, &ldquo;and it may do multiple iterations.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">At Ignite, Microsoft is addressing this by making <a href="https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Auto</a> the default search mode in Web IQ, which Ribas describes as &ldquo;kind of like a mini orchestrator that happens within Web IQ.&rdquo; </p>
+
+
+
+<p class="wp-block-paragraph">With this change, an agent sends Web IQ only one question. Microsoft then tries a few variations of the query in parallel and sends back passages with citations.</p>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6aff07a369b94&quot;}" data-wp-interactive="core/image" data-wp-key="6aff07a369b94" class="wp-block-image size-full wp-lightbox-container"><img loading="lazy" decoding="async" width="984" height="768" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/11/53099612-videoframe_6033-1.png" alt="" class="wp-image-22844055"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Web IQ benchmark. Quality vs. tokens. Click to enlarge image. Credit: Microsoft.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Auto Advanced takes this a step further and checks whether the first round turned up enough information. If it finds a gap, it revises the query and searches again. &ldquo;And we do have a model that says, &#8216;OK, is that evidence enough to provide a good chat response?'&#8221; Ribas says. &ldquo;And if it&rsquo;s yes, great, we&rsquo;re done.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Unlike some Web IQ competitors that try to create full answers and research reports themselves, Microsoft leaves the agents and models that power them to create the actual answers. </p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;You can use pretty much any model on top of it,&rdquo; Ribas says, though he adds that Microsoft is thinking about packaging Web IQ with a model at some point.</p>
+
+
+
+<h2 id="h-what-web-iq-costs" class="wp-block-heading">What Web IQ costs</h2>
+
+
+
+<p class="wp-block-paragraph">On Web IQ, one thousand <a href="https://www.microsoft.com/en-us/webiq" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">standard web searches cost $7</a>, compared with $8 for Auto and $9 for Auto Advanced. (The $1 starting price Microsoft advertises is for Browse, where you already have the URL.) If you know exactly what you&rsquo;re looking for, the standard search may be all you need. But if your agent routinely reads the results, rewrites the query and tries again, a single Auto call could cost less overall.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;If you want to be fast but you want higher quality, maybe Auto is the way to go.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;If all you care is about being super fast, then you would just use maybe the primitives directly,&rdquo; Ribas says, referring to the individual search APIs. &ldquo;If you want to be fast but you want higher quality, maybe Auto is the way to go.&rdquo;</p>
+
+
+
+<h2 id="h-a-crowded-agent-search-market" class="wp-block-heading">A crowded agent search market</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;People are predicting that in a couple of years there will be 1,000 times more queries done by agents than by humans,&rdquo; Ribas says. &ldquo;That&rsquo;s why there are so many competitors in [the] space.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Some of those competitors optimize for quality, Ribas says, but &ldquo;bring a lot of tokens to come up with a comprehensive answer,&rdquo; which drives up both cost and latency. Others, he says, are very fast, but the quality isn&rsquo;t there.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We are able to optimize across three dimensions: quality, latency, and token efficiency,&rdquo; he says, &ldquo;and that&rsquo;s really hard to do.&rdquo;</p>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6aff07a36a324&quot;}" data-wp-interactive="core/image" data-wp-key="6aff07a36a324" class="wp-block-image size-full wp-lightbox-container"><img loading="lazy" decoding="async" width="916" height="716" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/11/c9dd85f4-videoframe_6033.png" alt="" class="wp-image-22844049"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Web IQ latency comparison. Click to enlarge chart. Credit: Microsoft.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Genspark co-founder Ray Zhong says in <a href="https://blogs.bing.com/webiq/2026/11/web-iq-is-now-broadly-available-build-better-agents-that-keep-up-with-the-world/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Microsoft&rsquo;s announcement</a> that switching to Web IQ cut its voice assistant&rsquo;s response time from six seconds to 0.6 seconds. &ldquo;Six seconds in a voice turn is audible dead air.&rdquo;</p>
+<p>The post <a href="https://thenewstack.io/microsoft-web-iq-agents/">Microsoft says Bing serves 1B people. Its next search engine isn&#8217;t for them.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

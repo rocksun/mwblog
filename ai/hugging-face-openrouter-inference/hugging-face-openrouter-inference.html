@@ -1,0 +1,175 @@
+<!DOCTYPE html><html><head><title>“Collaboration over competition”: Hugging Face hands model inference traffic to OpenRouter</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/ba6a4f2b-aditya-sahu-lfqxdzlp-gm-unsplash-1024x724.jpg">
+<link rel="canonical" href="https://thenewstack.io/hugging-face-openrouter-inference/"></head><body><article><img width="1024" height="724" src="https://cdn.thenewstack.io/media/2026/11/ba6a4f2b-aditya-sahu-lfqxdzlp-gm-unsplash-1024x724.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration depicting collaboration between two colorful cartoon characters assembling a shared design." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/ba6a4f2b-aditya-sahu-lfqxdzlp-gm-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph">Hugging Face and OpenRouter have announced a partnership that promises to make AI model inference faster and more reliable for developers.</p>
+
+
+
+<p class="wp-block-paragraph">The collaboration, announced by the two companies on Monday, will see Hugging Face use OpenRouter&#8217;s infrastructure to route language-model requests to third-party providers based on pricing, performance and reliability.</p>
+
+
+
+<p class="wp-block-paragraph">Previously, Hugging Face used its own routing system, introduced as part of its <a href="https://huggingface.co/blog/inference-providers" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Inference Providers service in January 2025</a>, to connect developers with companies running AI models. The service initially launched with four providers: <a href="https://fal.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Fal</a>, <a href="https://replicate.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Replicate</a>, <a href="https://sambanova.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SambaNova</a> and <a href="https://www.together.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Together AI</a>. The system would select a provider to handle each request, but if that provider encountered a problem, the request failed.</p>
+
+
+
+<p class="wp-block-paragraph">With OpenRouter now in the mix, the request can automatically be passed to another provider, meaning that developers should encounter fewer failed requests.</p>
+
+
+
+<p class="wp-block-paragraph">Hugging Face co-founder and CEO <a href="https://www.linkedin.com/in/clementdelangue/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Cl&eacute;ment Delangue</a> sees the partnership as an example of how collaboration between AI companies can make open-weight models more accessible to developers, with each company focusing on its own strengths.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Too many people treat AI as a zero-sum race. Open-source is winning by doing the opposite: collaboration over competition!&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;Too many people treat AI as a zero-sum race,&#8221; Delangue <a href="https://lnkd.in/p/e6v8cTpG" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">writes on LinkedIn</a>. &#8220;Open-source is winning by doing the opposite: collaboration over competition!&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Hugging Face for storage and collaboration. OpenRouter for inference,&#8221; he adds.</p>
+
+
+
+<h2 id="h-stripe-nvidia-and-the-bigger-picture" class="wp-block-heading">Stripe, Nvidia and the bigger picture</h2>
+
+
+
+<p class="wp-block-paragraph">The announcement comes less than a week after <a href="https://x.com/stripe/status/2120240651778355306" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Stripe completed its acquisition of OpenRouter</a>, a deal first <a href="https://thenewstack.io/stripe-acquires-openrouter-tokens/" class="local-link">announced in August</a> and reportedly worth more than $7 billion.</p>
+
+
+
+<p class="wp-block-paragraph">Hugging Face, for its part, is also in the process of being <a href="https://thenewstack.io/nvidia-acquires-hugging-face/" class="local-link">acquired by AI chip giant Nvidia</a> for nearly $13 billion. Nvidia, however, is currently grappling <a href="https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">with a scandal</a> involving its former CEO Jensen Huang, <a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">who resigned last week</a> amid the controversy.</p>
+
+
+
+<p class="wp-block-paragraph">At any rate, the OpenRouter integration is already live, initially covering 160 models from 38 AI labs. For Hugging Face, the arrangement means it can offer developers more dependable access to these models without having to maintain its own routing system. </p>
+
+
+
+<p class="wp-block-paragraph">In real terms, this means that users can continue chatting directly with AI models on Hugging Face&#8217;s model pages, while new interface features let them compare providers by price, speed and uptime, and check performance metrics to help them choose a provider.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="698" height="436" src="https://cdn.thenewstack.io/media/2026/11/680efe1f-gif3-inferenceidget.gif" alt="Hugging Face model page showing the inference interface" class="wp-image-22843934"/><figcaption class="wp-element-caption"><em>Hugging Face model page showing the inference interface</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">The integration also works in reverse. OpenRouter users can now send records of their AI model requests to <a href="https://openrouter.ai/docs/guides/features/broadcast/hugging-face" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Hugging Face Storage Buckets</a>, where they can examine prompts and responses, build evaluation datasets and prepare models for fine-tuning.</p>
+
+
+
+<p class="wp-block-paragraph">Zooming out, OpenRouter gains a direct route into Hugging Face&#8217;s enormous developer community, potentially bringing more inference traffic &#8212; and revenue &#8211;to its new owner, Stripe.</p>
+
+
+
+<p class="wp-block-paragraph">Looking ahead, Hugging Face says it plans to let developers connect their OpenRouter accounts directly to Hugging Face, while expanding the integration to cover more AI tasks. It hasn&#8217;t provided a timeline for either development.</p>
+
+
+
+<p class="wp-block-paragraph">In a blog post announcing the tie-up, OpenRouter&#8217;s director of product marketing <a href="https://www.linkedin.com/in/alexandrablumenfeld/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sasha Blumenfeld</a> says the partnership builds on the company&#8217;s original mission of simplifying access to AI models.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;We built OpenRouter so developers can reach many models and providers through one API, use the best model for each task, and count on it to respond.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;We built OpenRouter so developers can reach many models and providers through one API, use the best model for each task, and count on it to respond,&#8221; Blumenfeld <a href="https://openrouter.ai/blog/announcements/hugging-face-inference-providers/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">writes</a>. &#8220;Starting today, that extends to everyone building on Hugging Face.&#8221;</p>
+
+
+
+<h2 id="h-how-openrouter-chooses-providers" class="wp-block-heading">How OpenRouter chooses providers</h2>
+
+
+
+<p class="wp-block-paragraph">The integration builds on a recent routing overhaul <a href="https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenRouter announced in October</a>, which changed the criteria its infrastructure uses to determine where inference requests are sent.</p>
+
+
+
+<p class="wp-block-paragraph">Rather than relying primarily on advertised prices, the system continuously monitors providers&#8217; actual performance, weighing response times, costs and availability before choosing where to send each request. If a provider becomes overloaded or stops responding, OpenRouter can shift traffic elsewhere and automatically retry failed requests with another provider.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="682" height="336" src="https://cdn.thenewstack.io/media/2026/11/da670303-routing-dark-gif2.gif" alt="Routing options and automatic provider selection" class="wp-image-22843935"/><figcaption class="wp-element-caption">Conceptual demo showing <em>routing options and automatic provider selection</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">OpenRouter says the changes reduced capacity-related errors by 46%, shortened the wait for the first generated token by 16.9%, and increased token generation speed by 16.3% in one of its tests. There was a cost, however: the average price per request rose by 6%, though these figures relate specifically to OpenRouter&#8217;s routing overhaul in October.</p>
+
+
+
+<p class="wp-block-paragraph">Fast-forward to today, and developers using Hugging Face can now choose whether to prioritize lower costs or faster responses, or leave OpenRouter to decide. The interface also shows the companies available to run each model, alongside their respective prices, speeds and recent availability, allowing developers to compare their options before making a request.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="777" src="https://cdn.thenewstack.io/media/2026/11/8de55b96-providers-tab-dark-1024x777.png" alt="Provider comparison showing pricing, speed and uptime" class="wp-image-22843870"/><figcaption class="wp-element-caption"><em>Provider comparison showing pricing, speed and uptime</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Developers can also disable individual providers in their account settings, preventing requests from being sent to those companies. Organizations can apply the same restrictions across all requests billed to them.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="550" src="https://cdn.thenewstack.io/media/2026/11/5f9ab9c4-providers-tab2-1024x550.png" alt="Enable or disable inference providers in Hugging Face." class="wp-image-22843937"/><figcaption class="wp-element-caption"><em>Enable or disable inference providers in Hugging Face.</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">There is one notable catch in all of this: developers can no longer use their own third-party provider API keys for language-model requests through Hugging Face. Those requests must now be billed through Hugging Face, although developers can still select particular providers.</p>
+
+
+
+<p class="wp-block-paragraph">Hugging Face says it will continue charging the underlying providers&#8217; prices without adding a markup.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting that the integration currently applies only to language models. Image, video and audio generation continue using Hugging Face&#8217;s existing infrastructure.</p>
+
+
+
+<h2 id="h-the-rise-of-open-weights" class="wp-block-heading">The rise of open-weights</h2>
+
+
+
+<p class="wp-block-paragraph">The backdrop to all this, of course, is the rapid rise of open-weight models as more cost-effective alternatives to those emerging from the trillion-dollar frontier AI labs.</p>
+
+
+
+<p class="wp-block-paragraph">Back in September, <em>The New Stack</em> <a href="https://thenewstack.io/openrouter-us-region-routing/" class="local-link">reported</a> that open-weight models accounted for 60% of OpenRouter&#8217;s US token consumption in August, with Chinese-developed models responsible for most of that traffic.</p>
+
+
+
+<p class="wp-block-paragraph">That same month, another milestone emerged: <a href="https://thenewstack.io/open-weight-anthropic-spend/" class="local-link">open-weight models had processed</a> a majority of tokens on Vercel&#8217;s AI Gateway for the first time, accounting for 56% in August, up from just 7% in December 2025. However, they represented only 14% of estimated spending, while Anthropic alone accounted for 64%.</p>
+
+
+
+<p class="wp-block-paragraph">The trend has very much continued, too. According to <a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenRouter&#8217;s October analysis</a>, open-weight models accounted for 71.7% of tokens processed by its 50 most-used models at the end of September, up from 26.8% a year earlier. Over that period, weekly token consumption for open-weight models grew more than sixtyfold.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel&#8217;s <a href="https://vercel.com/blog/ai-gateway-production-index-october-2026" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">October AI Gateway report</a> painted a similar picture, with open-weight models accounting for 71.5% of tokens in September. Their share of estimated spending also climbed to 23%, although proprietary models continued to account for most of the money flowing through the platform.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The best open-weight models still trail the best proprietary ones on the hardest benchmarks. For a lot of workloads, that trade-off is worth it.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://huggingface.co/blog/openrouter" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a> announcing its partnership with OpenRouter on Monday, Hugging Face argued that developers don&#8217;t always need the most capable AI models, particularly when cheaper alternatives can handle their tasks adequately. It noted that open-weight models cost roughly four times less on average than proprietary alternatives.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;The best open-weight models still trail the best proprietary ones on the hardest benchmarks,&#8221; the company writes. &#8220;For a lot of workloads, that trade-off is worth it.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">For Hugging Face and OpenRouter, the growing appetite for open-weight models creates an opportunity to capture more of that demand, with developers able to choose between competing providers based on cost and performance.</p>
+<p>The post <a href="https://thenewstack.io/hugging-face-openrouter-inference/">“Collaboration over competition”: Hugging Face hands model inference traffic to OpenRouter</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

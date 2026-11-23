@@ -1,0 +1,163 @@
+<!DOCTYPE html><html><head><title>Anthropic says Claude writes and reviews 90% of its team’s code. The catch is how it checks the work.</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/530f5f7f-dina-gazizova-tvbofummco8-unsplash-1024x652.jpg">
+<link rel="canonical" href="https://thenewstack.io/anthropic-claude-code-verification/"></head><body><article><img width="1024" height="652" src="https://cdn.thenewstack.io/media/2026/11/530f5f7f-dina-gazizova-tvbofummco8-unsplash-1024x652.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Robot and human hand on keyboard" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/530f5f7f-dina-gazizova-tvbofummco8-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Anthropic says Claude writes and reviews roughly 90% of the code </strong>produced by the team building Claude Code, and the company has spelled out how it verifies that work without making engineers inspect every change.</p>
+
+
+
+<p class="wp-block-paragraph">In a Monday <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">engineering post</a>, Anthropic technical staff member <a href="https://www.linkedin.com/in/addyosmani/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Addy Osmani</a> describes a verification system built to support dozens or even hundreds of concurrent agents, where automated checks supply the evidence engineers need to judge what those agents produce.</p>
+
+
+
+<p class="wp-block-paragraph">The approach has attracted scrutiny <a href="https://news.ycombinator.com/item?id=50529612" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">from developers</a>, much of it centered on the cost of model-driven verification and whether cheaper deterministic tooling could shoulder some of that load instead.</p>
+
+
+
+<p class="wp-block-paragraph">In response to questions from <em>The New Stack</em>, Anthropic walked through how it controls inference costs, stops agents from manipulating tests, and gauges whether its automated reviewers actually work.</p>
+
+
+
+<h2 id="h-testing-ai-code-live" class="wp-block-heading">Testing AI code live</h2>
+
+
+
+<p class="wp-block-paragraph">The company has Claude exercise its changes inside a running application, leaning on browser automation for web apps, MCP-connected simulators for mobile builds, and local services for backend work.</p>
+
+
+
+<p class="wp-block-paragraph">Those instructions live in repository-specific <a href="https://claude.com/blog/building-verification-loops-in-claude-code-with-skills" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">verification skills</a> under .<code>claude/skills/</code>, so an agent can run and check its own changes before it ever commits them.</p>
+
+
+
+<p class="wp-block-paragraph">Osmani also points developers toward <a href="https://www.anthropic.com/research/property-based-testing" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">property-based testing</a> to flush out edge cases, along with differential testing to surface unanticipated behavior changes between an old implementation and a new one.</p>
+
+
+
+<h2 id="h-keeping-verification-costs-down" class="wp-block-heading">Keeping verification costs down</h2>
+
+
+
+<p class="wp-block-paragraph">Not everyone is convinced the math works. Some <a href="https://news.ycombinator.com/item?id=50529612" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">developers questioned</a> whether the extra inference costs were justified, and Hacker News commenter OtherShrezzing argues that reusable Playwright tests could handle much of the verification without repeatedly calling a model.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic tells <em>The New Stack</em> that inference costs swing considerably from one change to the next, and that it keeps them down by running the cheap, deterministic checks before any model gets involved.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Deterministic checks like the build, linters, unit tests and property tests go first, because once Claude writes them they run as ordinary software and cost very little to rerun,&rdquo; Anthropic<em> tells The New Stack</em>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Model review is for what a test can&rsquo;t answer, like whether a change takes the right approach or misses a case nobody wrote a test for.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Model review is for what a test can&rsquo;t answer, like whether a change takes the right approach or misses a case nobody wrote a test for.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic would not put a specific figure on the added inference cost of model-based verification.</p>
+
+
+
+<h2 id="h-stopping-agents-gaming-tests" class="wp-block-heading">Stopping agents gaming tests</h2>
+
+
+
+<p class="wp-block-paragraph">Hacker News user xnorswap raised a different worry: agents quietly reshaping code to get a failing test to pass.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;It&rsquo;s not the per-run costs I worry about, it&rsquo;s the costs of churn,&rdquo; xnorswap writes, warning that an agent might rewrite the test or bolt on a workaround instead of fixing the underlying problem.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic has set rules for how Claude handles failing tests and, just as important, which parts of the repository its reviewer can trust.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Our rule is that if a change can modify the check that judges it, the check is broken.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Our rule is that if a change can modify the check that judges it, the check is broken,&rdquo; Anthropic tells <em>The New Stack</em>.</p>
+
+
+
+<p class="wp-block-paragraph">In practice, Code Review reads REVIEW.md from the base branch rather than from the changes introduced in a pull request, and any review result counts only for the exact commit it examined.</p>
+
+
+
+<p class="wp-block-paragraph">Claude is barred from skipping flaky tests, slipping in sleeps, or rerunning a test until it passes; when the agent can&rsquo;t pin down the root cause, it deletes the test outright and documents why.</p>
+
+
+
+<p class="wp-block-paragraph">The team also logs how each commit was verified, including the cases where no verification happened at all.</p>
+
+
+
+<h2 id="h-turning-old-bugs-into-guardrails" class="wp-block-heading">Turning old bugs into guardrails</h2>
+
+
+
+<p class="wp-block-paragraph">Of the 39 reliability checks the Claude Code team has accumulated, Claude typically runs only three to ten per change. For changes to session storage, for example, Claude checks whether older transcripts still load with &#8211;resume.</p>
+
+
+
+<p class="wp-block-paragraph">Commit gates require developers to verify changes through <code>/code-review</code> or <code>/verify</code>. Teams can monitor compliance before making the checks mandatory, and developers can bypass a gate if they explain why.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic tells <em>The New Stack</em> that between June and September, the number of merged pull requests to Claude Code&rsquo;s codebase more than doubled, while the proportion of changes that had to be reverted fell by more than 40%.</p>
+
+
+
+<p class="wp-block-paragraph">The company did not say how much of that improvement came from its verification loops or provide separate figures for production defects and regressions.</p>
+
+
+
+<h2 id="h-grading-the-code-reviewers" class="wp-block-heading">Grading the code reviewers</h2>
+
+
+
+<p class="wp-block-paragraph">To check its own reviewers, Anthropic grades them against historical incidents and reverts, recreating the repository as it existed at the moment of review and writing a one-sentence answer key for each case, with a reviewer earning credit only when its finding actually describes the bug in question.</p>
+
+
+
+<p class="wp-block-paragraph">Previously merged changes that stayed stable act as controls for catching false positives, and the company keeps a fixed test set walled off from the examples it uses to tune the reviewers.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic measures recall at several stages of the review pipeline, and even a reviewer that catches a genuine bug is scored as a miss if the finding never reaches an engineer.</p>
+
+
+
+<p class="wp-block-paragraph">The company says it does not currently publish the false-positive or false-negative rates from those Code Review evaluations.</p>
+
+
+
+<h2 id="h-where-engineers-still-earn-their-keep" class="wp-block-heading">Where engineers still earn their keep</h2>
+
+
+
+<p class="wp-block-paragraph">Anthropic&rsquo;s approach offers a framework for deciding which checks require model inference, and which <a href="https://thenewstack.io/cli-ide-ai-verification/" class="local-link">deterministic tools can handle more cheaply</a>. Without published reviewer error rates or detailed inference costs, however, developers have little data against which to benchmark their own implementations.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;A person is accountable for every change that ships, whoever typed it&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;A person is accountable for every change that ships, whoever typed it,&rdquo; Anthropic tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph">Engineers review the verification evidence, including test results and screenshots. If a check still fails after three rounds, Claude hands the problem to an engineer.</p>
+<p>The post <a href="https://thenewstack.io/anthropic-claude-code-verification/">Anthropic says Claude writes and reviews 90% of its team&#8217;s code. The catch is how it checks the work.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

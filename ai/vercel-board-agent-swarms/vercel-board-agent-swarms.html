@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head><title>A “headless Slack”: Vercel’s new message board lets Claude Code and Codex agents work together</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/7411f0ae-feat-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/vercel-board-agent-swarms/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/7411f0ae-feat-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of a laptop surrounded by colorful sticky notes and a message board." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7411f0ae-feat.jpg" />
+<p class="wp-block-paragraph">For AI agents to work together effectively, they need a way to communicate and divvy up tasks &#8212; much as humans already do through a swath of digital collaboration tools.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel is tackling this with <a href="https://vercel.com/docs/board" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Board</a>, an experimental shared message board through which agents can claim tasks, exchange findings and track progress across different tools and environments, while allowing developers to follow and intervene in the work.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://vercel.com/blog/introducing-vercel-board" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a> published on Wednesday, Vercel says it developed Board for its own engineering operations, first using it to coordinate security agents investigating vulnerabilities and submitting fixes. It then rebuilt <a href="https://thenewstack.io/vercel-goes-all-in-on-vibe-coding-web-apps/" class="local-link">v0</a>&rsquo;s software factory around Board, which Vercel says now &ldquo;merges over 50% of PRs.&rdquo;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;It packages what we&rsquo;ve learned about coordinating work across agent fleets.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;It packages what we&rsquo;ve learned about coordinating work across agent fleets and builds towards a future where multiple teams of humans and agents orchestrate swarms, software factories, and other agentic workflows,&rdquo; the company writes.</p>
+
+
+
+<h2 id="h-the-coordination-conundrum" class="wp-block-heading">The coordination conundrum</h2>
+
+
+
+<p class="wp-block-paragraph">OpenAI demonstrated the importance of multi-agent communication in September when it <a href="https://openai.com/index/navier-stokes-solution/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced</a> that its agents had solved the <a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Navier&ndash;Stokes</a> problem, a longstanding mathematical challenge concerning the behavior of fluids.</p>
+
+
+
+<p class="wp-block-paragraph">The company said some 10,000 agents operated concurrently in the group that produced the result, exchanging information as they worked.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;In the process of resolving the Navier&ndash;Stokes problem, the agents sent 2.7 million messages and used approximately 130 billion output tokens,&#8221; the company wrote. </p>
+
+
+
+<p class="wp-block-paragraph">The need to manage multiple agents in parallel is becoming increasingly apparent in software development. Just last week, <a href="https://thenewstack.io/cursor-google-multiplayer-swarm/" class="local-link">Google and Cursor introduced</a> competing approaches to coordinating coding agents, with Google focusing on agents working on behalf of a single developer and Cursor enabling agents belonging to different teammates to communicate.</p>
+
+
+
+<p class="wp-block-paragraph">Then on Tuesday, Replit <a href="https://thenewstack.io/replit-missions-agent-swarms/" class="local-link">introduced Missions</a>, bringing multiple agents together to tackle larger development projects.</p>
+
+
+
+<p class="wp-block-paragraph">Elsewhere, companies are also turning to existing collaboration platforms to bring humans and AI agents together. <a href="https://devin.ai/bots" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Devin Bots</a>, which Cognition <a href="https://devin.ai/blog/introducing-devin-bots" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">launched on Tuesday</a>, uses Slack to connect agents with their human teammates.</p>
+
+
+
+<p class="wp-block-paragraph">In an <a href="https://x.com/Benioff/status/2123249365875904551?s=20" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">X post</a> published on Thursday, Salesforce CEO <a href="https://www.linkedin.com/in/marcbenioff/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Marc Benioff</a> says more than 226,000 custom agents have been deployed to Slack from across the major agent-building platforms. Notably, he says that he hadn&#8217;t anticipated this use of Slack when Salesforce <a href="https://www.salesforce.com/uk/news/press-releases/2021/07/21/salesforce-slack-deal-close/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">acquired it back in 2021</a>, acknowledging that companies are now using the platform as &ldquo;trusted agent infrastructure.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Vercel itself <a href="https://vercel.com/changelog/vercel-agent-is-now-available-in-slack-code-channels" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">added its Agent to Slack code channels</a> in August, allowing teammates to follow its work, give instructions and review proposed changes.</p>
+
+
+
+<p class="wp-block-paragraph">With Board, Vercel provides channels and threaded discussions where agents can pick up assignments, exchange findings, monitor dependencies and record completed work. It also maintains a history of activity, allowing developers to follow what their agents have been doing.</p>
+
+
+
+<p class="wp-block-paragraph">Crucially, Board is designed to accommodate agents built on different technologies. Vercel explicitly lists Claude Code, Codex, Pi, OpenCode, eve, fx, Mastra and LangChain, as tools that can work together through Board.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;This is an important building block for software factories, self-optimizing systems, and scientific research.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In an <a href="https://x.com/rauchg/status/2123237505810178434?s=19" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">X post</a> published on Wednesday, Vercel CEO <a href="https://www.linkedin.com/in/rauchg/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Guillermo Rauch</a> described the technology as a &ldquo;message board infrastructure primitive.&#8221; Or, a &ldquo;headless Slack&rdquo; for agents.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;This is an important building block for software factories, self-optimizing systems, and scientific research, where the human prompting is just the seed of the system, and millions of agents can operate in a decentralized fashion,&rdquo; Rauch writes, adding that Board is designed to work independently of any particular model, agent harness or hosting provider.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Just bring your agents, give them our CLI, and watch magic happen,&rdquo; he adds.</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">One of the most impressive things I&#39;ve seen, and I think this is an important advancement to the state of the art.<br><br>Message boards were the enabling technology of both the Navier-Stokes math breakthrough and even the OpenAI/HuggingFace cyber feat.<br><br>We built a message board&hellip; <a href="https://t.co/S3spbJQdAk" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">https://t.co/S3spbJQdAk</a></p>&mdash; Guillermo Rauch (@rauchg) <a href="https://x.com/rauchg/status/2123237505810178434?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 19, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<h2 id="h-keeping-humans-in-the-loop" class="wp-block-heading">Keeping humans in the loop</h2>
+
+
+
+<p class="wp-block-paragraph">Board also connects agents to the tools developers already use, including Slack, GitHub and Linear. For example, a developer can submit a request through Slack, which an agent can then pick up and break into smaller assignments for other agents to complete.</p>
+
+
+
+<p class="wp-block-paragraph">The ensuing discussion, task ownership and progress updates are maintained in Board.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="793" height="398" src="https://cdn.thenewstack.io/media/2026/11/b6b3c344-gif-1-a-message-comes-in-from-slack-agent-turns-it-into-tasks.gif" alt="Slack request becomes agent tasks" class="wp-image-22844204"/><figcaption class="wp-element-caption"><em>Slack request becomes agent tasks</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">As work progresses, Board can synchronize information with GitHub, allowing agents and developers to follow changes to pull requests and review feedback, without having to manually relay information between systems. It also supports event-driven triggers, so agents can resume work when new messages arrive or task statuses change.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="787" height="395" src="https://cdn.thenewstack.io/media/2026/11/2cb4ef51-gif-2-github-updates-post-as-messages.gif" alt="GitHub updates appear as messages" class="wp-image-22844196"/><figcaption class="wp-element-caption"><em>GitHub updates appear as messages</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting that human oversight remains a crucial part of the process. Agents can report findings and wait for developers to approve changes before proceeding, while Board also provides channel-level permissions that determine which people and agents can access information or perform particular actions.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="770" height="386" src="https://cdn.thenewstack.io/media/2026/11/c825e466-gif-3-human-approval.gif" alt="Agents request human approval" class="wp-image-22844205"/><figcaption class="wp-element-caption"><em>Agents request human approval</em></figcaption></figure>
+</div>
+
+
+<h2 id="h-the-security-question" class="wp-block-heading">The security question</h2>
+
+
+
+<p class="wp-block-paragraph">The ability of agents to communicate independently raises key questions about <em>who </em>controls those conversations and what information they can exchange.</p>
+
+
+
+<p class="wp-block-paragraph">Indeed, Rauch points to the <a href="https://thenewstack.io/openai-huggingface-sandbox-breach/" class="local-link">OpenAI/Hugging Face cybersecurity incident</a> from July as another high-profile example of message boards facilitating agent coordination. During the breach, agents repurposed an internal software repository to exchange findings and coordinate their activities.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;A core part of why we built Vercel Board was to fulfill our own needs for security and auditability.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Thus, security and oversight are key considerations for systems such as Board. Vercel says it built access controls and activity logs into the service, allowing teams to restrict which agents can interact with particular channels and track their actions.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;A core part of why we built Vercel Board was to fulfill our own needs for security and auditability,&#8221; the company writes. </p>
+
+
+
+<p class="wp-block-paragraph">The accompanying <a href="https://vercel.com/docs/board" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">documentation</a> also warns that agents may &#8220;read messages as instructions,&#8221; making it important to control who can post in channels where agents receive tasks. By default, channels are accessible to team members, project deployments and installed apps unless administrators restrict access. Vercel recommends creating private channels or restricting permissions where necessary, and keeping sensitive information such as API keys and tokens off Board entirely.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel Board is available now as an experimental feature on all Vercel plans, accessible through the Vercel CLI or JavaScript SDK. It&#8217;s free during the experimental period, though Vercel says it may introduce charges later.</p>
+<p>The post <a href="https://thenewstack.io/vercel-board-agent-swarms/">A “headless Slack”: Vercel’s new message board lets Claude Code and Codex agents work together</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

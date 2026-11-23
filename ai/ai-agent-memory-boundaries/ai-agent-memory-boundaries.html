@@ -1,0 +1,186 @@
+<!DOCTYPE html><html><head><title>Your AI agent’s “memory problem” may be something else</title>
+<meta name="author" content="Daniela Pavlenco"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/76b4bb8c-paul-campbell-iolfq4uee-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agent-memory-boundaries/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/76b4bb8c-paul-campbell-iolfq4uee-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract monochrome wireframe clusters separated by dark space, illustrating AI agent context and memory boundaries." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/76b4bb8c-paul-campbell-iolfq4uee-unsplash.jpg" /><p class="wp-block-paragraph"><strong>An agent may need additional context</strong> to continue when a user returns the next day. A workflow may resume from the wrong step, or a preference may be remembered without its scope, or a retrieval may return an outdated document. </p>
+
+
+
+<p class="wp-block-paragraph">These are often described as “memory problems,” but they have different causes. Long-running agents rely on three kinds of context: workflow state to resume execution, durable information to carry across sessions, and external knowledge for the current request. Each needs a clear owner, lifecycle, and access boundary.</p>
+
+
+
+<p class="wp-block-paragraph">LangGraph and LangChain give developers useful abstractions, but the application still needs to define ownership, lifecycle, and access boundaries for each context type. Keeping those responsibilities explicit makes failures easier to diagnose and long-running agents easier to operate. </p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="577" src="https://cdn.thenewstack.io/media/2026/11/5157b0b0-image-1024x577.png" alt="Diagram showing the three context layers in a long-running AI agent." class="wp-image-22844298"><figcaption class="wp-element-caption"><em>Three context layers in a long-running AI agent</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><thead><tr><th><strong>Layer</strong></th><th><strong>What it answers</strong></th><th><strong>What changes over time</strong></th></tr></thead><tbody><tr><td>Workflow state</td><td>Where the current run stopped</td><td>Nodes, tool results, approvals, pending work</td></tr><tr><td>Agent memory</td><td>What should be remembered for later</td><td>Facts, preferences, decisions, procedures, validity</td></tr><tr><td>RAG knowledge</td><td>What external evidence supports this request</td><td>Documents, chunks, embeddings, versions, access scope</td></tr></tbody></table></div></figure>
+
+
+
+<h2 id="h-a-checkpoint-can-resume-a-workflow-but-it-cannot-define-memory" class="wp-block-heading">A checkpoint can resume a workflow, but it cannot define memory</h2>
+
+
+
+<p class="wp-block-paragraph">A workflow checkpoint answers a narrow question: <em>Where should this run continue?</em> </p>
+
+
+
+<p class="wp-block-paragraph">In LangGraph, a checkpointer can persist graph state under a thread identifier so a workflow can pause for approval, recover after a process restart, or resume after a tool failure. That state can include messages, tool results, and execution progress. It supports durable execution, but persistence alone does not determine what an agent should remember across sessions. </p>
+
+
+
+<p class="wp-block-paragraph">Consider a customer-support agent handling a subscription change. Its checkpoint stores the state needed to resume the workflow. If the customer expresses a preference, application rules determine whether to save it as a durable memory, and which customer or account it applies to. Retrieval supplies the current policy passage, filtered for the caller’s access. Each layer serves a different purpose and follows its own update rules.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“The layers can share a database without sharing a lifecycle. Make those distinctions in the data model so retaining workflow history doesn’t turn into agent memory.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The layers can share a database without sharing a lifecycle. A checkpoint may expire with a run, a memory may remain until corrected or removed, and a knowledge record may change with its source. Make those distinctions in the data model so retaining workflow history doesn’t turn into agent memory. </p>
+
+
+
+<h2 class="wp-block-heading">Give agent memory a lifecycle</h2>
+
+
+
+<p class="wp-block-paragraph">Durable memory is information the application selects to carry across sessions. It must be possible to retrieve, validate, update, supersede, or delete. Each record should identify its owner, scope, source, and validity. </p>
+
+
+
+<p class="wp-block-paragraph">A conversation can produce a candidate fact, but it becomes durable memory only after application rules or explicit user confirmation accepts it. When a fact changes, the earlier value is superseded. When deletion is requested, apply the defined scope to the source record and any derived memories or searchable data. Where retention rules permit, superseded records may remain as history but should be excluded from retrieval for current facts. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Scope, retention, correction, and deletion belong in the application and data model because a prompt that assembles the next context window cannot enforce those rules on its own.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The lifecycle also includes boundaries. A preference for one user is not a global instruction. A tool outcome from one tenant should not become searchable context for another. Memory extracted from an untrusted document should not silently become policy. Scope, retention, correction, and deletion belong in the application and data model because a prompt that assembles the next context window cannot enforce those rules on its own.</p>
+
+
+
+<h2 class="wp-block-heading">RAG supplies knowledge for the current request</h2>
+
+
+
+<p class="wp-block-paragraph">Retrieval-augmented generation brings relevant external knowledge into the current request. That knowledge may come from product documentation, support cases, or policy records. Retrieval can use keyword search for an exact identifier, vector search for a paraphrased request, SQL for current structured facts, or a hybrid route when measurement shows that combining signals helps.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/gpu-accelerated-vector-indexing/" data-type="link" data-id="https://thenewstack.io/gpu-accelerated-vector-indexing/" class="local-link">Vector search ranks records</a> by the distance or similarity between query and stored embeddings. That ranking is useful, but it doesn’t prove a record is current, authoritative, complete, or permitted for the caller. The retrieval path still needs source identifiers, versions, effective dates, metadata filters, tenant scope, and lifecycle rules. A semantically similar paragraph from an expired policy is still the wrong evidence.</p>
+
+
+
+<p class="wp-block-paragraph">RAG should not replace agent memory. A support manual is external knowledge, a workflow decision is application state, and a user preference may be durable memory. All can be searched with vectors, but their owners, access scopes, and update rules differ. </p>
+
+
+
+<h2 class="wp-block-heading">Define the roles of LangGraph and LangChain</h2>
+
+
+
+<p class="wp-block-paragraph">Frameworks make the application easier to compose, but they do not remove the need for boundaries. LangGraph is useful for representing a stateful workflow with nodes, transitions, checkpoints, and human approval points. LangChain provides abstractions for models, retrievers, tools, document processing, and application-side orchestration. Both can participate in a durable agent, but neither should be treated as the system of record for business data or as the final permission boundary.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Frameworks make the application easier to compose, but they do not remove the need for boundaries.  Clear ownership determines where to investigate a failure and which layer should enforce the fix.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That division also makes troubleshooting more straightforward. If a workflow resumed from the wrong node, inspect the checkpoint. If the agent recalled an obsolete preference, inspect the memory lifecycle and its validity metadata. If the answer cited the wrong manual, inspect the retrieval query, source version, and filters. Frameworks provide the building blocks. Clear ownership determines where to investigate a failure and which layer should enforce the fix.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="578" src="https://cdn.thenewstack.io/media/2026/11/418d5d29-image-1024x578.png" alt="Diagram illustrating that the agent application defines memory lifecycle, authorization, and scope." class="wp-image-22844299"></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading">Design recovery alongside the primary workflow</h2>
+
+
+
+<p class="wp-block-paragraph">An agent’s first demonstration usually follows the successful path: the model receives context, calls a tool, and returns an answer. A durable design also defines what happens when execution is interrupted, context conflicts, or evidence is missing. </p>
+
+
+
+<ul class="wp-block-list">
+<li>If a tool fails after a checkpoint, can the workflow resume without repeating a non-idempotent action?</li>
+
+
+
+<li>If a memory changes, can the application identify the older record and mark it as superseded?</li>
+
+
+
+<li>If a document is deleted or a tenant boundary changes, will retrieval exclude it before the model sees it?</li>
+
+
+
+<li>If the required evidence is missing, does the agent ask for clarification or state that it cannot verify the answer?</li>
+
+
+
+<li>If the final answer is wrong, can the team tell whether the failure came from checkpoint state, memory selection, retrieval, context assembly, or generation?</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">These questions determine what to trace: workflow identifiers, selected memory and source records, versions, scopes, retrieval routes, tool calls, permissions, and responses. Evidence should show how the system produced a response. </p>
+
+
+
+<h2 class="wp-block-heading">Start with the boundaries, not the vector store</h2>
+
+
+
+<p class="wp-block-paragraph">A practical starting point is small. Choose one workflow that needs to survive a restart or continue across sessions. Define the state required to resume it. Define the few facts that should become durable memory. Identify the external documents or records that belong in RAG, including their source and scope. Then test the three paths independently before combining them in the agent loop.</p>
+
+
+
+<p class="wp-block-paragraph">Choose retrieval methods to fit the information. Use structured queries for structured facts. Use vector or hybrid search when the question depends on meaning, wording, or related passages. Add memory promotion only when the application has a clear reason to retain something. Keep a correction and deletion path from the beginning so retained information stays accurate and useful as the system grows. </p>
+
+
+
+<p class="wp-block-paragraph">An operable system should make three questions easy to answer: </p>
+
+
+
+<ol class="wp-block-list">
+<li>Where did the workflow stop? </li>
+
+
+
+<li>What does the application remember? </li>
+
+
+
+<li>Which external evidence supports this response? </li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">LangGraph and LangChain can help implement the paths. A database with <a href="https://thenewstack.io/unified-api-layer-agents/" data-type="link" data-id="https://thenewstack.io/unified-api-layer-agents/" class="local-link">appropriate data access controls</a> can store and retrieve related records, while the application manages their distinct lifecycles and access requirements. </p>
+
+
+
+<p class="wp-block-paragraph"><em>To try this architecture with</em> <a href="https://www.oracle.com/database/free/?source=:ex:pw:::::TNS_Nov_2026_A&amp;SC=:ex:pw:::::TNS_Nov_2026_A&amp;pcode=" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>Oracle AI Database Free</em></a><em>, start with one workflow and test its checkpoint, memory, and retrieval paths independently. Use the</em> <a href="https://github.com/oracle-devrel/oracle-ai-developer-hub" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>Oracle AI Developer Hub</em></a> <em>for examples to adapt and the</em> <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/aintg/integrations.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>LangGraph and LangChain integrations documentation</em></a> <em>for implementation guidance.</em></p>
+<p>The post <a href="https://thenewstack.io/ai-agent-memory-boundaries/">Your AI agent’s “memory problem” may be something else</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

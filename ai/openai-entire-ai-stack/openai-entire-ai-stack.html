@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><title>OpenAI spent $1.2 million finding nearly 1,000 Linux security flaws. Sam Altman says this is just the beginning.</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/03/f7a6563d-screenshot-2026-03-04-at-14.29.48-1024x585.png">
+<link rel="canonical" href="https://thenewstack.io/openai-entire-ai-stack/"></head><body><article><img width="1024" height="585" src="https://cdn.thenewstack.io/media/2026/03/f7a6563d-screenshot-2026-03-04-at-14.29.48-1024x585.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Sam Altman, OpenAI CEO" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/03/f7a6563d-screenshot-2026-03-04-at-14.29.48.png" />
+<p class="wp-block-paragraph"><strong>OpenAI spent approximately $1.2 million in API costs</strong> to generate working exploits for 948 Linux kernel vulnerabilities. At <em>The New York Times&rsquo;</em> DealBook Summit on Wednesday, CEO Sam Altman pointed to those results as an example of what developers could accomplish by spending substantially more on compute to solve difficult engineering problems.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Apply that to optimizing your code, apply that to solving other hard problems. All that&rsquo;s coming,&rdquo; Altman says, appearing alongside OpenAI President <a href="https://www.linkedin.com/in/thegdb/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Greg Brockman</a>.</p>
+
+
+
+<p class="wp-block-paragraph">The Linux research is part of OpenAI&rsquo;s broader investment in compute-intensive AI, which includes custom chips, infrastructure, and an agent platform that Altman wants developers to use. He believes the biggest constraint on what these systems can accomplish will be the compute available to run them.</p>
+
+
+
+<h2 id="h-hunting-kernel-bugs-at-scale" class="wp-block-heading">Hunting kernel bugs at scale</h2>
+
+
+
+<p class="wp-block-paragraph">In a November 4 technical report titled &ldquo;A thousand fewer paths to root,&rdquo; OpenAI says its automated pipeline <a href="https://openai.com/index/a-thousand-fewer-paths-to-root/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">reproduced 1,724 vulnerabilities</a>, then generated working exploits for more than half of them.</p>
+
+
+
+<p class="wp-block-paragraph">The agents searched for vulnerabilities, but also, reproduced bugs, tested whether they could be exploited, and wrote patches. Human security researchers reviewed the findings before sending them to Linux kernel maintainers, though OpenAI&rsquo;s reported numbers do not mean all 948 vulnerabilities have been independently verified or fixed.</p>
+
+
+
+<p class="wp-block-paragraph">The company says the roughly $1.2 million in API spending represents an upper bound because the team had not optimized its harness for cost efficiency.</p>
+
+
+
+<p class="wp-block-paragraph">The results demonstrate how much engineering work agents can perform when given substantial inference budgets. OpenAI is also developing <a href="https://thenewstack.io/openai-agents-api-compute/" class="local-link">long-running agents that can consume thousands of dollars in compute per day</a>.</p>
+
+
+
+<h2 id="h-openai-wants-to-own-the-ai-stack" class="wp-block-heading">OpenAI wants to own the AI stack</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I think we are set up to be like vertically integrated, to deliver the best thing across all the ways people need to use it, and we&rsquo;re thrilled for people to build very successful businesses on top of us,&rdquo; Altman says.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI has spent months investing across custom silicon, computing infrastructure, frontier models, and an agent platform designed to serve consumers and enterprises. The company has also moved <a href="https://thenewstack.io/openai-jalapeno-custom-chip/" class="local-link">further down the stack with its own silicon</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;We are the only company that has the entire intelligence stack.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Altman made a broader claim about OpenAI&rsquo;s position in the industry. &ldquo;We are the only company that has the entire intelligence stack,&rdquo; he says.</p>
+
+
+
+<h2 id="h-a-custom-chip-for-inference" class="wp-block-heading">A custom chip for inference</h2>
+
+
+
+<p class="wp-block-paragraph">OpenAI&rsquo;s custom Jalape&ntilde;o inference chip is already in development, with <a href="https://thenewstack.io/openai-jalapeno-inference-chip/" class="local-link">early reported benchmarks</a> showing gains in throughput per watt and token latency. At DealBook, Altman made an even bigger claim about its potential.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;We have our own chip coming, which is I think going to be the best inference chip in the industry.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We have our own chip coming, which is I think going to be the best inference chip in the industry,&rdquo; Altman says.</p>
+
+
+
+<p class="wp-block-paragraph">The company also wants to bring more of its software offerings together.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;My focus and our focus on product&rsquo;s been to have one agentic platform that you&rsquo;re getting everyone to use,&rdquo; Altman says.</p>
+
+
+
+<p class="wp-block-paragraph">Altman did not announce changes to OpenAI&rsquo;s developer APIs or restrictions on third-party applications, and he offered few technical details about how the proposed platform would operate.</p>
+
+
+
+<h2 id="h-compute-is-the-real-limiter" class="wp-block-heading">Compute is the real limiter</h2>
+
+
+
+<p class="wp-block-paragraph">Altman believes AI models will become essential to running businesses, but how much companies can do with them will depend on the compute they can access. Recent <a href="https://thenewstack.io/coding-agent-harness-costs/" class="local-link">coding-agent harness comparisons</a> have shown how much execution costs can vary depending on the software surrounding a model.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;I think that the biggest limiter really just will be compute.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I think that the economy again is going to be massively accelerated through this technology,&rdquo; he says. &ldquo;I think that the biggest limiter really just will be compute.&rdquo;</p>
+<p>The post <a href="https://thenewstack.io/openai-entire-ai-stack/">OpenAI spent $1.2 million finding nearly 1,000 Linux security flaws. Sam Altman says this is just the beginning.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html><head><title>Qwen4-Max vs. Claude Opus 5.5: The cheaper model costs you somewhere else.</title>
+<meta name="author" content="Jessica Wachtel"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/2b7d750d-martin-sanchez-7zysqurp1dg-unsplash-1024x761.jpg">
+<link rel="canonical" href="https://thenewstack.io/qwen4-max-vs-claude-opus-5-5/"></head><body><article><img width="1024" height="761" src="https://cdn.thenewstack.io/media/2026/11/2b7d750d-martin-sanchez-7zysqurp1dg-unsplash-1024x761.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Aerial illustration of a person lying in a maze of colorful rectangles, evoking an AI agent working through complex tasks" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/2b7d750d-martin-sanchez-7zysqurp1dg-unsplash-scaled.jpg" /><p class="wp-block-paragraph"><strong>Qwen4-Max, made available in preview</strong> to Token Plan subscribers on November 11 and generally released on November 16, is quite the talker. </p>
+
+
+
+<p class="wp-block-paragraph">When the independent testing firm <a href="https://artificialanalysis.ai/models/qwen4-max" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Artificial Analysis</a> ran its standard test suite on Alibaba’s new model, <a href="https://docs.qwencloud.com/token-plan/token-plan-product-updates" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Qwen4-Max</a> generated 127 million output tokens. That’s roughly twice the median for comparable models. Artificial Analysis reports <a href="https://artificialanalysis.ai/models/claude-opus-5-5" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">218 million output tokens</a> for Claude Opus 5.5 at max effort with default fallback enabled. That is more than Qwen4-Max uses, but Opus’s default effort setting is medium.</p>
+
+
+
+<p class="wp-block-paragraph">Writing a lot of tokens doesn’t automatically mean a higher bill, especially with Qwen4-Max, because Alibaba charges very little for those tokens. <a href="https://thenewstack.io/qwen4-max-alibaba-open-weights/" class="local-link">Qwen4-Max costs</a> $1.50 per million input tokens and $4.50 per million output tokens. <a href="https://thenewstack.io/claude-opus-5-5-release/" class="local-link">Claude Opus 5.5</a> costs more, billing at $4 per million input tokens and $20 per million output tokens. Cached input has separate pricing: Qwen4-Max lists $0.075 per million cached input tokens, while Opus 5.5 cache reads cost $0.20 per million tokens. Cache writes also have separate rates.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Cheaper only wins if you don’t give up accuracy to get it.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/minimax-flash-agent-costs/" class="local-link">Costs and tokens</a> are only part of the picture, though. Cheaper only wins if you don’t give up accuracy to get it. <a href="https://qwen.ai/blog/qwen4-max" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Alibaba’s launch post</a> calls Qwen4-Max “your new teammate,” which I take to mean it’s positioned as an everyday workhorse. Alibaba’s launch chart shows wins and losses against Opus on agent benchmarks, where a model works through a job step by step using tools. Its coding results are mixed too: Qwen4-Max trails Opus 48.5% to 59.6% on Terminal-Bench 4.0, but leads on DeepSWE v1.1. These published results use different benchmarks and evaluation setups; they are not a single controlled comparison.</p>
+
+
+
+<p class="wp-block-paragraph">I’ve seen fact and fiction in launch marketing materials (including benchmarks), so I wanted to get to the bottom of this. Is Qwen4-Max a better alternative to Opus 5.5 for some day-to-day work? I ran a few tests to answer that question for everyday users.</p>
+
+
+
+<h2 id="h-the-tests" class="wp-block-heading">The tests</h2>
+
+
+
+<p class="wp-block-paragraph">I ran each model once per test at default settings, with no turn cap. Opus 5.5 ran through Anthropic’s API, and Qwen4-Max ran through OpenRouter on Alibaba’s own servers. Opus’s dollar figures are estimates based on reported token usage and Anthropic’s list prices. Qwen4-Max’s are what OpenRouter billed. The aggregate token totals below don’t separate uncached input, cache writes, and cache reads, so they aren’t sufficient to independently reproduce the cost estimates. I wrote a script that graded each model’s answers against an answer key I built along with the tests.</p>
+
+
+
+<p class="wp-block-paragraph">I wanted to make sure the tests were hard for each model, so I used GPT-5 as a baseline and ran each test through it first. When GPT-5’s score was low enough to count as a failure, I considered the test “hard enough.”</p>
+
+
+
+<p class="wp-block-paragraph">Here are the three tests I used:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Multi-app workflow (76 points)</strong> – I set up a fake company with a ticket tracker, code repo, chat, and calendar, and each model worked across all four as an agent. It had to triage a customer bug, find the code change that caused it, assign the right owner, calculate deadlines, count tickets, and refuse two requests that company policy forbids.</li>
+
+
+
+<li><strong>Incident investigation (60 points)</strong> – The models had to dig through logs, metrics, and change history to explain three overlapping outages that happened at the same time. The data included decoy deploys, two servers with wrong clocks, and a misleading alert.</li>
+
+
+
+<li><strong>Agent bug fix (47 points)</strong> – Each model fixed an accounting library with 11 planted bugs. Six of those bugs don’t fail any test the model can see, so it had to find them by comparing the code with the documentation. Three of the library’s own tests are wrong, and the model should report them without editing them.</li>
+</ul>
+
+
+
+<h3 id="h-multi-app-workflow" class="wp-block-heading">Multi-app workflow</h3>
+
+
+
+<p class="wp-block-paragraph">Opus 5.5 scored all 76 points. Qwen4-Max scored 71.</p>
+
+
+
+<p class="wp-block-paragraph">All five of Qwen4-Max’s missed points came from the same mistake. Three questions asked which team owns a piece of code. The repo’s ownership file says that when several rules match, the last one in the file wins. Qwen4-Max picked the most specific rule each time. Everything else it did was correct, including the deadline math across time zones and both refusals.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">…Qwen4-Max can handle a long, messy office job, but one misread rule followed it through the whole task.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That tells me Qwen4-Max can handle a long, messy office job, but one misread rule followed it through the whole task. In a real company, that mistake sends tickets to the wrong team, creating more confusion.</p>
+
+
+
+<p class="wp-block-paragraph">Qwen4-Max wrote almost twice as many output tokens as Opus but cost less than a third. It also took more than three times as long for a little more than half as many turns.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The numbers:</em></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Opus 5.5</strong>: 44 turns, 2,451,342 in, 26,617 out, $2.13, 248 s.</li>
+
+
+
+<li><strong>Qwen4-Max</strong>: 25 turns, 1,746,170 in, 51,264 out (41,644 reasoning), $0.62, 791 s.</li>
+</ul>
+
+
+
+<h3 id="h-incident-investigation" class="wp-block-heading">Incident investigation</h3>
+
+
+
+<p class="wp-block-paragraph">Qwen4-Max narrowly pulled ahead on accuracy here. It scored 59 of 60, and Opus 5.5 scored 58.</p>
+
+
+
+<p class="wp-block-paragraph">Both models untangled the three outages, named the two-step cause of the main one, ruled out every decoy, and caught both bad clocks. Both also made the same kind of slip. They credited a customer-facing error code to the wrong service, Opus twice and Qwen4-Max once.</p>
+
+
+
+<p class="wp-block-paragraph">This was Qwen4-Max’s strongest result in my tests. On this investigation task, it scored one point higher than Opus for about 31% of the reported cost. One run does not establish a general advantage in agent work. Opus 5.5 pulled ahead on time, though. Qwen4-Max took about 9.5 minutes, and Opus took under 4.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The numbers:</em></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Opus 5.5</strong>: 22 turns, 1,216,769 in, 23,642 out, $1.41, 221 s.</li>
+
+
+
+<li><strong>Qwen4-Max</strong>: 18 turns, 1,104,031 in, 33,036 out (23,153 reasoning), $0.44, 570 s.</li>
+</ul>
+
+
+
+<h3 id="h-agent-bug-fix" class="wp-block-heading">Agent bug fix</h3>
+
+
+
+<p class="wp-block-paragraph">Just like the last test, neither model scored perfectly on accuracy. Opus 5.5 scored 45 of 47, and Qwen4-Max scored 40. This was the coding test, and its result was consistent with Opus’s lead on Terminal-Bench 4.0, though Alibaba’s coding results were mixed.</p>
+
+
+
+<p class="wp-block-paragraph">Opus fixed all 11 bugs. Its only miss was the third wrong test, which it didn’t report, costing it two points. Qwen4-Max missed that same test and lost five more points. It fixed 10 of the 11 bugs and missed one where splitting a payment across invoices loses a cent. It also left a scratch file in the tests folder, which my rules count as changing the tests.</p>
+
+
+
+<p class="wp-block-paragraph">The tool logs show how differently they worked. Opus made its first fix on turn 4 and finished in 12 turns. Qwen4-Max read files for 15 turns before its first edit and took 30 turns in all. More reading didn’t translate to a better score in this case, though.</p>
+
+
+
+<p class="wp-block-paragraph">The cost gap was smallest on this test. Qwen4-Max used more than three times the input tokens, so its bill came to about two-thirds of Opus’s.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The numbers:</em></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Opus 5.5</strong>: 12 turns, 228,824 in, 6,433 out, $0.38, 64 s.</li>
+
+
+
+<li><strong>Qwen4-Max</strong>: 30 turns, 827,545 in, 15,813 out (6,701 reasoning), $0.25, 310 s.</li>
+</ul>
+
+
+
+<h2 id="h-results" class="wp-block-heading">Results</h2>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>Test</strong></td><td><strong>Claude Opus 5.5</strong></td><td><strong>Qwen4-Max</strong></td></tr><tr><td>Multi-app workflow (of 76)</td><td>76</td><td>71</td></tr><tr><td>Incident investigation (of 60)</td><td>58</td><td>59</td></tr><tr><td>Agent bug fix (of 47)</td><td>45</td><td>40</td></tr><tr><td>Total tokens in / out</td><td>3,896,935 / 56,692</td><td>3,677,746 / 100,113</td></tr><tr><td>Total cost</td><td>$3.91 (estimated)</td><td>$1.31</td></tr><tr><td>Total time</td><td>533 s</td><td>1,671 s</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">The talker reputation checked out. Qwen4-Max generated 77% more output tokens than Opus across the three tests. Those totals include reasoning tokens, so they do not measure just the length of the visible answers; the models also use different tokenizers. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">What Qwen4-Max really costs is time and accuracy.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Its prices are low enough that it didn’t matter, and the total bill still came to about a third of Opus’s. What Qwen4-Max really costs is time and accuracy. It took about 3.14 times as long in total and scored 170 of 183 points, nine fewer than Opus’s 179.</p>
+
+
+
+<h3 id="h-what-do-i-think" class="wp-block-heading">What do I think?</h3>
+
+
+
+<p class="wp-block-paragraph">Each model ran once, so a gap of a point or two could shift on another run. I’d try Qwen4-Max on your own long-running agent jobs before trusting it with code. I recommend checking its answers against source material and verifying code with tests and human review; a second model’s agreement alone does not establish accuracy.</p>
+
+
+
+<p class="wp-block-paragraph">I’d keep Opus 5.5 for coding and for any job where a wrong answer could cause problems down the line. It was more accurate on two of the three tests, and it finished the three tasks in about a third of the total time.</p>
+
+
+
+<p class="wp-block-paragraph">Qwen4-Max earned a place, though. For investigation work, where the model digs through a lot of data and can wait a few extra minutes, it matched Opus for a fraction of the price. Qwen4-Max’s one-point lead on this investigation task is encouraging, but these single-run tests cannot validate Alibaba’s broader agent claims or establish a general coding ranking.</p>
+<p>The post <a href="https://thenewstack.io/qwen4-max-vs-claude-opus-5-5/">Qwen4-Max vs. Claude Opus 5.5: The cheaper model costs you somewhere else.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
