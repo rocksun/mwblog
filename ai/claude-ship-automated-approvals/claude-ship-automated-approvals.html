@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><title>Anthropic’s Claude Ship tackles the pull request bottleneck created by AI coding agents</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/a17804b8-getty-images-uy7k_kemuum-unsplash-1024x607.jpg">
+<link rel="canonical" href="https://thenewstack.io/claude-ship-automated-approvals/"></head><body><article><img width="1024" height="607" src="https://cdn.thenewstack.io/media/2026/11/a17804b8-getty-images-uy7k_kemuum-unsplash-1024x607.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Robot hands breaking free from cuffs" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/a17804b8-getty-images-uy7k_kemuum-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>A year after Claude Code creator Boris Cherny began relying on AI to write all his code</strong>, he&#8217;s looking to eliminate the time he spends waiting for someone to approve it.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://x.com/bcherny/status/2124961485801836573" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">post on X</a> on Monday, <a href="https://www.linkedin.com/in/bcherny/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Cherny</a> described how pull request workflows haven&#8217;t kept pace with the speed of AI-assisted development.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Under certain repository configurations, AI-generated code could now merge without human review.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Anthropic&#8217;s approach could fundamentally change how engineering teams govern software delivery. Under certain repository configurations, AI-generated code could now merge without human review.</p>
+
+
+
+<h2 id="h-shipping-without-human-review" class="wp-block-heading">Shipping without human review</h2>
+
+
+
+<p class="wp-block-paragraph">The mechanics behind <a href="https://thenewstack.io/anthropic-claude-ship-approvals/" class="local-link">Claude Ship</a>, which Anthropic introduced for Team and Enterprise customers, reveal how the company intends to address a bottleneck that its own coding agents have helped create. Instead of asking engineers to approve every change, Anthropic wants them to decide upfront which changes need a human review.</p>
+
+
+
+<h2 id="h-from-writing-code-to-shipping-it" class="wp-block-heading">From writing code to shipping it</h2>
+
+
+
+<p class="wp-block-paragraph">The company has been wrestling with the review bottleneck internally for months. Between June and September, the number of merged PRs in the Claude Code codebase more than doubled, while the proportion that required a revert fell by more than 40%, according to an <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">October engineering blog post</a> by Anthropic&#8217;s technical staff, <a href="https://www.linkedin.com/in/addyosmani/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Addy Osmani</a>, <a href="https://www.linkedin.com/in/morganwlunt/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Morgan Westlee Lunt</a>, and <a href="https://www.linkedin.com/in/qingwang175/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Qing Wang</a>.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We didn&#8217;t remove review,&rdquo; the engineers wrote. Much of the work previously done by human reviewers had shifted to machines, alongside investments in infrastructure that made it easier to reverse problematic changes.</p>
+
+
+
+<p class="wp-block-paragraph">Claude Ship extends that approach beyond Anthropic&#8217;s existing multi-agent <a href="https://thenewstack.io/anthropic-launches-a-multi-agent-code-review-tool-for-claude-code/" class="local-link">Code Review tool</a>. PR Steward addresses issues that prevent a pull request from moving forward, while Claude Approvals determines whether the proposed changes satisfy the repository&#8217;s approval policy. Both new agents are in beta.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can start the process with the <code>/ship</code> command in Claude Code. If administrators enable Claude Ship for a repository, PR Steward can push commits to address feedback from human or automated reviewers without waiting for a developer to initiate the process. Existing repository rules and permissions still apply.</p>
+
+
+
+<h2 id="h-defining-what-needs-approval" class="wp-block-heading">Defining what needs approval</h2>
+
+
+
+<p class="wp-block-paragraph">Claude Approvals supports natural-language classifiers and Code Review findings in repository-level policies that determine which changes require human approval.</p>
+
+
+
+<p class="wp-block-paragraph">With GitHub&#8217;s auto-merge enabled and repository rules permitting automated approval, Claude-approved changes can reach the default branch without human review once all required checks and other merge requirements are satisfied.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">More sensitive changes still require one or two human approvals, neither of which an agent can satisfy.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">At Anthropic, certain low-risk changes can already ship without human approval if they pass automated review and security checks. More sensitive changes still require one or two human approvals, neither of which an agent can satisfy.</p>
+
+
+
+<h2 id="h-lessons-from-code-review-s-development" class="wp-block-heading">Lessons from Code Review&#8217;s development</h2>
+
+
+
+<p class="wp-block-paragraph">During the internal development of Code Review, before Claude Ship launched, Anthropic encountered a problem with automated review. As detailed in its October engineering blog post, an internal CLI pull request went through more than 50 rounds of review and remediation overnight before its author intervened.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Review has to converge,&rdquo; the engineering team wrote.</p>
+
+
+
+<p class="wp-block-paragraph">The engineering team subsequently limited its internal review process to three rounds before asking the author to reconsider the implementation. It also narrowed the scope of subsequent reviews and introduced measures to reduce repetitive findings.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Anthropic tells T<em>he New Stack</em> that Claude Ship incorporates the fix and caps automated reviews at three rounds.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Anthropic tells T<em>he New Stack</em> that Claude Ship incorporates the fix and caps automated reviews at three rounds.</p>
+
+
+
+<h2 id="h-what-automated-review-costs" class="wp-block-heading">What automated review costs</h2>
+
+
+
+<p class="wp-block-paragraph">When Anthropic introduced <a href="https://claude.com/blog/code-review" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Code Review in March</a>, the company estimated that reviews would typically cost between $15 and $25, depending on the size and complexity of the pull request.</p>
+
+
+
+<p class="wp-block-paragraph">Claude Ship introduces additional inference costs when agents work to resolve outstanding pull request issues. Administrators can configure review depths and spending limits for the relevant tools.</p>
+
+
+
+<p class="wp-block-paragraph"><strong><em>Correction:</em></strong> <em>An earlier version of this article incorrectly attributed a review loop that ran for more than 50 rounds to Claude Ship. The incident occurred during Anthropic&rsquo;s internal development of Code Review, before Claude Ship launched.</em></p>
+<p>The post <a href="https://thenewstack.io/claude-ship-automated-approvals/">Anthropic&#8217;s Claude Ship tackles the pull request bottleneck created by AI coding agents</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

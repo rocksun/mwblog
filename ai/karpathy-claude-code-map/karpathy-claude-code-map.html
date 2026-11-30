@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><title>Andrej Karpathy let Claude Code run for 7 hours. It wrote 45,000 lines of code and skipped a few states.</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/1b7b4d70-wolfgang-hasselmann-izqro2vnvk8-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/karpathy-claude-code-map/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/1b7b4d70-wolfgang-hasselmann-izqro2vnvk8-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract landscape" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/1b7b4d70-wolfgang-hasselmann-izqro2vnvk8-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Andrej Karpathy asked Claude Code to populate a Civilization-style game map with real U.S. data</strong>. Seven hours and approximately 45,000 lines of code later, the agent had built an <a href="https://karpathy.ai/usaciv/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">interactive web application</a> that reconciled 31 public data sources onto a single geographic grid, according to Karpathy&#8217;s <a href="https://x.com/karpathy/status/2125779541952246039" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Wednesday post on X</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;I don&#8217;t exactly know where I was going with this, but it&#8217;s really fun to browse and play with.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;I don&#8217;t exactly know where I was going with this, but it&#8217;s really fun to browse and play with,&#8221; Karpathy writes. &#8220;Possibly it can be expanded or built into a game.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/andrej-karpathy-9a650716/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Karpathy,</a> an OpenAI founding member who coined the term &#8220;vibe coding&#8221; and joined Anthropic in May to work on pretraining research, built the application using Claude Code&#8217;s desktop interface with Opus 5.5 at medium reasoning effort and ultracode enabled.</p>
+
+
+
+<h2 id="h-seven-hours-45-000-lines" class="wp-block-heading">Seven hours, 45,000 lines</h2>
+
+
+
+<p class="wp-block-paragraph">Claude handled everything from acquiring and reconciling the geographic data to defining the domain model and building the application. </p>
+
+
+
+<p class="wp-block-paragraph">Engineers handing off projects of similar complexity to coding agents could spend more time validating the results than the agent spent producing them.</p>
+
+
+
+<h2 id="h-reconciling-31-data-sources" class="wp-block-heading">Reconciling 31 data sources</h2>
+
+
+
+<p class="wp-block-paragraph">Claude pulled data from federal agencies including the U.S. Census Bureau, Bureau of Economic Analysis, Bureau of Labor Statistics, Energy Information Administration, U.S. Geological Survey, and Federal Emergency Management Agency, mapping everything from economic output and employment to power plants and natural disasters onto a 25-kilometer hexagonal grid.</p>
+
+
+
+<p class="wp-block-paragraph">The difficulty lies in getting datasets that were never designed to work together onto the same map. Metropolitan GDP, county-level employment figures and the coordinates of individual power plants each require different methods of spatial aggregation and assignment. Claude then had to determine how the data would translate into Civilization&#8217;s game mechanics.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The data is converted into Civilization language, e.g., Gold yield is GDP.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;The data is converted into Civilization language, e.g., Gold yield is GDP,&#8221; Karpathy writes.</p>
+
+
+
+<p class="wp-block-paragraph">San Jose received a Campus district because one in four of its workers are engineers, programmers, or scientists, compared with one in 14 nationally, while Detroit became &#8220;Motor City.&#8221; The agent used national park attendance and university research spending to determine which landmarks qualified as in-game wonders.</p>
+
+
+
+<p class="wp-block-paragraph">Users can explore the map through 19 visualization lenses, examine 524 metropolitan areas in greater detail, and generate tables and scatter plots from data covering more than 3,100 counties directly within the application.</p>
+
+
+
+<h2 id="h-when-agents-decide-alone" class="wp-block-heading">When agents decide alone</h2>
+
+
+
+<p class="wp-block-paragraph">Karpathy&#8217;s description of the project included an admission about its geographic coverage.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Claude decided to skip a few states and territories.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;Claude decided to skip a few states and territories sry,&#8221; he writes.</p>
+
+
+
+<p class="wp-block-paragraph">His post does not explain whether the omissions stemmed from gaps in the source data, geographic processing difficulties or decisions Claude made during implementation.</p>
+
+
+
+<p class="wp-block-paragraph">In an enterprise data pipeline, comparable omissions could distort regional comparisons, introduce sampling bias or affect calculations that depend on complete geographic coverage. Tests written against the transformed dataset might never detect missing records unless coverage requirements were established independently of the implementation.</p>
+
+
+
+<p class="wp-block-paragraph">Karpathy made the source code available through the application&#8217;s help menu, although his post did not describe the extent to which he had independently validated individual data transformations.</p>
+
+
+
+<h2 id="h-the-verification-gap" class="wp-block-heading">The verification gap</h2>
+
+
+
+<p class="wp-block-paragraph">With only half of his weekly Claude usage allowance remaining, Karpathy suggests someone else might need to take over further development. His post offers little insight into the actual cost of the seven-hour session or how much work it required on his part.</p>
+
+
+
+<p class="wp-block-paragraph">Earlier this week, <a href="https://thenewstack.io/confluent-kafka-rust-agents/" class="local-link">Confluent described its experience migrating a Kafka client from Java to Rust,</a> relying on specialized agents and multiple rounds of review to ensure the Rust client behaved like its Java counterpart.</p>
+
+
+
+<p class="wp-block-paragraph">Without an existing implementation to test against, verifying Claude&#8217;s work presents a different challenge. If the agent used a flawed method to aggregate geographic data, its tests could reinforce the error rather than expose it. Seven hours was enough to build a working application, but Karpathy&#8217;s experiment offers little indication of how long it would take to independently verify the work.</p>
+<p>The post <a href="https://thenewstack.io/karpathy-claude-code-map/">Andrej Karpathy let Claude Code run for 7 hours. It wrote 45,000 lines of code and skipped a few states.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

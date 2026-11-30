@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><title>Z.ai ran the same 28 layers twice — and claims its 750B model can rival a 3-trillion-parameter one</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/5012e819-balaji-krishnamurty-airyna080uy-unsplash-1024x571.jpg">
+<link rel="canonical" href="https://thenewstack.io/zai-glm54-loop-transformer/"></head><body><article><img width="1024" height="571" src="https://cdn.thenewstack.io/media/2026/11/5012e819-balaji-krishnamurty-airyna080uy-unsplash-1024x571.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="abstract spiral" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/5012e819-balaji-krishnamurty-airyna080uy-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Z.ai released GLM-5.4 on Monday</strong>, introducing a Loop Transformer architecture that executes the same layers multiple times to increase computational depth without adding parameters. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The company claims its 750-billion-parameter model can match the reasoning performance of models with 2 trillion to 3 trillion parameters&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The company claims its 750-billion-parameter model can match the reasoning performance of models with 2 trillion to 3 trillion parameters, although it has not published full-scale benchmarks to support that comparison.</p>
+
+
+
+<p class="wp-block-paragraph">Built by continuing to train <a href="https://arxiv.org/abs/2602.15763" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">GLM-5</a>, the model runs a shared block of 28 layers twice during inference. Z.ai developed the architecture for demanding <a href="https://thenewstack.io/5-key-trends-shaping-agentic-development-in-2026/" class="local-link">coding and agentic workloads</a>.</p>
+
+
+
+<h2 class="wp-block-heading">Depth without more parameters</h2>
+
+
+
+<p class="wp-block-paragraph">Z.ai chose to modify a pretrained model after earlier experiments showed that looped Transformers trained from scratch performed worse than conventional models given the same pretraining compute.</p>
+
+
+
+<p class="wp-block-paragraph">Repeating layers at this scale created problems with activation stability and attention caching. Z.ai introduced per-token gates to regulate updates to the residual stream and prevent activation norms from growing across iterations.</p>
+
+
+
+<p class="wp-block-paragraph">GLM-5.4 shares the first iteration&rsquo;s KV cache and maintains a separate sliding window for the second pass, avoiding the memory cost of duplicating the entire attention history at context lengths of up to one million tokens. The model also reuses sparse attention indices between iterations, which Z.ai says had negligible impact on performance in its testing.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Z.ai developed fused inference kernels to reduce intermediate memory reads and writes during repeated layer execution.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Z.ai developed fused inference kernels to reduce intermediate memory reads and writes during repeated layer execution.</p>
+
+
+
+<h2 id="h-what-the-30b-benchmarks-show" class="wp-block-heading">What the 30B benchmarks show</h2>
+
+
+
+<p class="wp-block-paragraph">Z.ai tested the architecture at 1 billion, 4 billion, 30 billion, and 750 billion parameters, but the detailed benchmark results come from the 30-billion-parameter model.</p>
+
+
+
+<p class="wp-block-paragraph">In those tests, the looped model outperformed a conventional Transformer of the same size on math, scientific reasoning, and long-context tasks, despite requiring about 10% more training compute.</p>
+
+
+
+<p class="wp-block-paragraph">The model also generated 10% to 14% fewer output tokens on benchmarks including MMLU-Pro and GPQA-Diamond. Z.ai attributes the shorter responses to reasoning handled within the repeated layers rather than through additional generated tokens.</p>
+
+
+
+<h2 id="h-from-code-to-robot-arms" class="wp-block-heading">From code to robot arms</h2>
+
+
+
+<p class="wp-block-paragraph">Z.ai calls its approach Generalized Coding. Its GLM-5.4 demonstrations include building games with physics and combat systems, creating 3D environments with GLSL shaders, and designing a six-axis robotic arm in FreeCAD.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://x.com/zixuanli_/status/2124900783871189064" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">post on X</a>, Z.ai head <a href="https://www.linkedin.com/in/zixuan-li-6bb818152/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Zixuan Li</a> reported improvements over GLM-5.3 in test writing, code QA, feature development, bug fixes, and terminal-based tasks, although the company has not published the underlying evaluations.</p>
+
+
+
+<p class="wp-block-paragraph">Performance has varied since launch. Z.ai claims throughput of up to 200 tokens per second during off-peak hours, dropping to 70 to 80 during peak traffic. </p>
+
+
+
+<p class="wp-block-paragraph">One <a href="https://x.com/smlay_ero/status/2124766657126256953" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">developer reported</a> speeds of 150 to 170 tokens per second initially, followed by reports of 40 to 50 tokens per second and traffic errors later in the day. Controlled comparisons of inference latency and cost remain unavailable.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Z.ai also acknowledges that GLM-5.4 can spend excessive time reasoning through tasks. </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Z.ai also acknowledges that GLM-5.4 can spend excessive time reasoning through tasks. The company is exploring adaptive computation to limit additional iterations to tokens that need them.</p>
+
+
+
+<p class="wp-block-paragraph">GLM-5.4 is available through the GLM Coding Plan, ZCode, and Z.ai Chat, with vision support and a one-million-token context window.</p>
+<p>The post <a href="https://thenewstack.io/zai-glm54-loop-transformer/">Z.ai ran the same 28 layers twice — and claims its 750B model can rival a 3-trillion-parameter one</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

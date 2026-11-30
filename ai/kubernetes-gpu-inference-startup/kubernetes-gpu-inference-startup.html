@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><title>Getting a GPU is only the beginning. Ask AWS EKS.</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/05aacb78-thumbnail-19-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/kubernetes-gpu-inference-startup/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/05aacb78-thumbnail-19-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="n this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026 in Salt Lake City, host Matt Burns speaks with Sajjan Gundapunnedi from Amazon Web Services (AWS) about new capabilities in Amazon EKS designed to optimize GPU utilization and support emerging AI workloads." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/05aacb78-thumbnail-19.png" />
+<p class="wp-block-paragraph"><strong>Eight minutes is a long time to wait for another copy of an AI model</strong> to start serving traffic. It feels longer when the requests are already coming in. And while Kubernetes can schedule another replica, there&rsquo;s still hardware to provision, a container image to pull, model weights to load, and GPU code to compile.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The autoscaler got the message, but the model is still getting dressed.</p>
+
+
+<div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/9_P9h3iI3yM?si=By770T0p06zdGtwC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+
+<p class="wp-block-paragraph">At <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon</a> this month in Salt Lake City, <em>The New Stack&rsquo;s</em> Matt Burns asked <a href="https://www.linkedin.com/in/sgundapu/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sajjan Gundapunnedi</a>, a senior engineering manager for <a href="https://aws.amazon.com/pm/eks/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon Elastic Kubernetes Service (EKS)</a>, what developers can do in those eight minutes. Their conversation starts with the scramble to find GPUs and gets into the engineering decisions that determine how much work those GPUs actually do.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Demand for GPU capacity or any accelerated capacity is outpacing supply everywhere,&rdquo; Gundapunnedi told TNS.&nbsp;</p>
+
+
+<iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/c2b7fd50-820f-4272-b505-d14680dc2359?dark=true"></iframe>
+
+
+<h2 id="h-give-kubernetes-more-to-do" class="wp-block-heading">Give Kubernetes more to do</h2>
+
+
+
+<p class="wp-block-paragraph">In our interview, Gundapunnedi describes two ways to line up accelerated capacity through <a href="https://aws.amazon.com/eks/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">EKS Auto Mode</a> and <a href="https://docs.aws.amazon.com/eks/latest/best-practices/karpenter.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Karpenter</a>, the Kubernetes node provisioner. <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservation-overview.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">On-Demand Capacity Reservations</a> secure capacity in a specific <a href="https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Availability Zone</a>, subject to availability. <a href="https://aws.amazon.com/ec2/capacityblocks/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Capacity Blocks</a> let teams book capacity for a fixed future window. That gives teams planning a training or fine-tuning run a way to schedule the job around a reservation.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;What this lets you do is faster communication for your job,&rdquo; Gundapunnedi told TNS.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Once the hardware is in place, device placement matters. With <a href="https://aws.amazon.com/blogs/containers/unlocking-next-generation-ai-performance-with-dynamic-resource-allocation-on-amazon-eks-and-amazon-ec2-p6e-gb200/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dynamic Resource Allocation</a> support for NVIDIA GPUs and <a href="https://aws.amazon.com/hpc/efa/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Elastic Fabric Adapters</a> in EKS Auto Mode, developers can specify which devices a workload needs and request a GPU and an adapter on the same PCIe route.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;What this lets you do is faster communication for your job,&rdquo; Gundapunnedi told <em>TNS</em>.</p>
+
+
+
+<p class="wp-block-paragraph">Training and fine-tuning jobs repeatedly exchange data. Time spent waiting for those exchanges can leave GPUs idle, even though the meter is running. Giving Kubernetes a way to account for hardware topology when it places a workload can help shorten that wait.</p>
+
+
+
+<h2 id="h-where-the-eight-minutes-went" class="wp-block-heading">Where the eight minutes went</h2>
+
+
+
+<p class="wp-block-paragraph">Inference brings a different scheduling problem. Traffic arrives in bursts, and a new replica has to become useful while demand for it still exists. </p>
+
+
+
+<p class="wp-block-paragraph">Gundapunnedi walks us through what his team tried, beginning with capacity buffers in Karpenter so replicas can land on existing nodes during a spike. He also describes using seekable OCI to pull and unpack container images in parallel and using vLLM with <a href="https://docs.vllm.ai/en/stable/models/extensions/runai_model_streamer/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Run:ai Model Streamer</a> to download model weights in parallel.</p>
+
+
+
+<p class="wp-block-paragraph">For smaller models in the example, compilation was particularly expensive. Each replica on a node was redoing the same work. The team cached the compiled artifacts on the node so subsequent replicas could reuse them. Gundapunnedi called out the payoff.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;It was the cheapest configuration tuning for us, which gave the largest benefits.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;It was the cheapest configuration tuning for us, which gave the largest benefits,&rdquo; Gundapunnedi said.</p>
+
+
+
+<p class="wp-block-paragraph">The discussion also covers how much infrastructure a team wants to own. In Auto Mode, AWS manages worker-node images, bundled add-ons and their upgrade lifecycle, and runs the Karpenter controller. Gundapunnedi points to standalone Karpenter for teams that need configurations Auto Mode hasn&rsquo;t picked up.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">For an application developer, the distinction matters when the work shifts from deploying a model to maintaining the machinery that keeps it running.</p>
+
+
+
+<p class="wp-block-paragraph">Watch the <strong>full interview</strong> on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack&rsquo;s</em> YouTube channel</a> for Gundapunnedi&rsquo;s walkthrough of the startup bottlenecks and his take on what comes next for GPU sharing, workload queues, and inference routing.</p>
+<p>The post <a href="https://thenewstack.io/kubernetes-gpu-inference-startup/">Getting a GPU is only the beginning. Ask AWS EKS.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

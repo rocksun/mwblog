@@ -1,0 +1,266 @@
+<!DOCTYPE html><html><head><title>Three AI agents share one IAM role. Which one ran up the bill?</title>
+<meta name="author" content="Zeen Rachidi"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/9ef5b54f-ubaid-e-alyafizi-v1ocmzmcqza-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/attribute-aws-ai-spend/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/9ef5b54f-ubaid-e-alyafizi-v1ocmzmcqza-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D render of orange, white, and dark spheres clustering in shadow, illustrating untraceable AI agent spend." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/9ef5b54f-ubaid-e-alyafizi-v1ocmzmcqza-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>Since April, AWS has been able to</strong> <a href="https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-iam-cost-allocation" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">charge Bedrock inference to an IAM user or role</a>, so Cost Explorer can tell you that a role called research-agent-2 ran up the biggest AI line of the month; but what it can&#8217;t tell you is who research-agent-2 is. Unless somebody tagged the role, the best you&#8217;re going to get is an ARN and a shrug. In effect, you&#8217;ve issued a corporate card to an employee with no manager.</p>
+
+
+
+<p class="wp-block-paragraph">Now, the public preview of AWS&#8217;s FinOps Agent <a href="https://www.techtarget.com/searchcloudcomputing/news/366644897/aws-launches-finops-agent-expands-bedrock-cost-tracking" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">traces cost changes to the responsible user or role</a> and passes the findings to the responsible teams through Jira; if a role is untagged, the trace has nowhere to land.</p>
+
+
+
+<p class="wp-block-paragraph">This is not a minor inconvenience. The FinOps Foundation&#8217;s State of FinOps 2026 found that <a href="https://www.linuxfoundation.org/press/state-of-finops-survey-ai-value-and-skills-top-priorities-as-finops-matures-across-technology-value-98-manage-ai-90-saas-64-licensing-48-data-center-1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">98% of its 1,192 respondents now manage AI spend, up from 31% two years earlier</a>. Forecasting won&#8217;t save you either. A <a href="https://www.microsoft.com/en-us/research/?p=1170556" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">study of frontier models on SWE-bench Verified</a> found that repeated runs of the same task could differ by as much as 30x in tokens, with the priciest runs typically about double the cheapest. Models asked to estimate their own usage beforehand consistently underestimated. If neither the task nor the model can say what a run will cost, budgets become aspirational. Attribution after the fact is the only control left.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;If neither the task nor the model can say what a run will cost, budgets become aspirational. Attribution after the fact is the only control left.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The role is where the bill, the risk, and the owner have to meet. The earlier pieces in this series covered <a href="https://thenewstack.io/attach-owner-cloud-resources/" class="local-link">attaching an owner at discovery</a>, <a href="https://thenewstack.io/reassign-cloud-resource-ownership/" class="local-link">reassigning one before a last day</a>, and <a href="https://thenewstack.io/ai-agent-cloud-ownership/" class="local-link">what happens when the owner is an agent</a>. This one applies the same strategy to the identity that does the spending: a query, a policy, and a clock.</p>
+
+
+
+<h2 id="h-1-the-expense-report-nobody-signed" class="wp-block-heading">1 &ndash; The expense report nobody signed</h2>
+
+
+
+<p class="wp-block-paragraph">Bedrock spend carries the caller&#8217;s identity only if you ask for it. In Data Exports, create a CUR 2.0 export and select &#8220;Include caller identity (IAM principal) allocation data.&#8221; Existing exports don&#8217;t gain the column retroactively, so this is a new export. Principal tags then appear in the tags map with an <code>iamPrincipal/</code> prefix, which makes the question simple: which callers have spend and no owner?</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: sql; gutter: false; title: ; notranslate">
+SQL
+SELECT
+  line_item_iam_principal AS principal,
+  element_at(tags, &#039;iamPrincipal/owner&#039;) AS owner,
+  SUM(line_item_unblended_cost) AS cost
+FROM cur_table
+WHERE line_item_product_code IN (&#039;AmazonBedrock&#039;, &#039;AmazonBedrockService&#039;)
+  AND billing_period = DATE_FORMAT(CURRENT_DATE, &#039;%Y-%m&#039;)
+  AND line_item_iam_principal IS NOT NULL
+  AND (element_at(tags, &#039;iamPrincipal/owner&#039;) IS NULL
+       OR NOT regexp_like(element_at(tags, &#039;iamPrincipal/owner&#039;),
+                          &#039;^&#x5B;^@\s]+@&#x5B;^@\s]+\.&#x5B;^@\s]+$&#039;))
+GROUP BY 1, 2
+ORDER BY cost DESC
+</pre></div>
+
+
+<p class="wp-block-paragraph">The query is adapted from the Athena examples in <a href="https://aws.amazon.com/blogs/machine-learning/part-2-amazon-bedrock-cost-attribution-with-amazon-athena-and-cudos/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AWS&#8217;s cost attribution series</a>. It returns every role or user with Bedrock spend this month whose <code>owner</code> tag is missing or isn&#8217;t an email address, so a team name or an agent&#8217;s name fails the same test as a blank. <code>element_at</code> returns null for a missing key instead of failing. Rows with no caller identity at all are excluded; those are Bedrock charges attributed to nobody, and they deserve a count of their own.</p>
+
+
+
+<p class="wp-block-paragraph">Two limits belong next to it. AWS attribution covers Bedrock model inference, so compute, storage, and tool costs bill as they always did. As usual, the result is a list of questions, not convictions: each row is a role someone asked for once, and that someone must be known.</p>
+
+
+
+<h3 class="wp-block-heading">Give the manager a budget</h3>
+
+
+
+<p class="wp-block-paragraph">An expense report tells you what was spent. A budget tells someone before it&#8217;s spent. Once an owner is active as a cost allocation tag, AWS Budgets can filter on it, so each owner can get an alert when the roles they answer for cross a threshold. No extra tooling is involved, and it&#8217;s the closest thing to a spending limit a role with <a href="https://thenewstack.io/22842541cognition-devin-hierarchical-budgets/" data-type="link" data-id="https://thenewstack.io/22842541cognition-devin-hierarchical-budgets/" class="local-link">unpredictable token counts</a> can get.</p>
+
+
+
+<h2 class="wp-block-heading">2 &ndash; No hire without a manager</h2>
+
+
+
+<p class="wp-block-paragraph">The query finds roles that already exist. An env zero <a href="https://docs.envzero.com/guides/policies-governance/approval-policies" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">approval policy</a> attached to the project where agents deploy can stop new ones from arriving anonymously. The rules are plain OPA/Rego over <a href="https://thenewstack.io/shift-left-hangover-steve-corndell/" data-type="link" data-id="https://thenewstack.io/shift-left-hangover-steve-corndell/" class="local-link">standard Terraform plan</a> JSON, so they run anywhere you check plans. They make two demands:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Every IAM role or user in the plan must carry an <code>owner</code> tag holding a person&#8217;s email address.</li>
+
+
+
+<li>No policy may grant Bedrock or AgentCore actions on every resource, so a role that names its own resources can&#8217;t reach the agent next door.</li>
+</ol>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+package env0
+
+import future.keywords.contains
+import future.keywords.every
+import future.keywords.if
+import future.keywords.in
+
+email_pattern := `^&#x5B;^@\s]+@&#x5B;^@\s]+\.&#x5B;^@\s]+$`
+
+# env zero wrapper: reads env zero&#039;s plan input, including Terragrunt run-all.
+# For conftest, delete from here to the core rules and use: resource_changes := input.resource_changes
+
+tf_plan(p) if {
+	is_object(p)
+	p.format_version
+}
+
+standard_plan if {
+	not input.plan.is_run_all
+	tf_plan(input.plan)
+}
+
+run_all_plan if {
+	input.plan.is_run_all == true
+	is_object(input.plan.modules)
+	count(input.plan.modules) &gt; 0
+	every _, m in input.plan.modules {
+		tf_plan(m)
+	}
+}
+
+resource_changes := object.get(input.plan, &quot;resource_changes&quot;, &#x5B;]) if standard_plan
+
+resource_changes := &#x5B;rc |
+	some _, m in input.plan.modules
+	some rc in object.get(m, &quot;resource_changes&quot;, &#x5B;])
+] if run_all_plan
+
+deny contains msg if {
+	not standard_plan
+	not run_all_plan
+	msg := &quot;Unsupported plan format for the role policy&quot;
+}
+
+# Core rules: work with any Terraform plan JSON that defines resource_changes.
+
+# Identities whose Bedrock calls AWS can attribute, and policies that grant those calls.
+principal_types := {&quot;aws_iam_role&quot;, &quot;aws_iam_user&quot;}
+
+policy_types := {&quot;aws_iam_policy&quot;, &quot;aws_iam_role_policy&quot;, &quot;aws_iam_user_policy&quot;}
+
+spend_prefixes := &#x5B;&quot;bedrock:&quot;, &quot;bedrock-agentcore:&quot;]
+
+writes(rc) if &quot;create&quot; in rc.change.actions
+
+writes(rc) if &quot;update&quot; in rc.change.actions
+
+as_list(x) := x if is_array(x)
+
+as_list(x) := &#x5B;x] if not is_array(x)
+
+owner_of(rc) := rc.change.after.tags_all.owner if is_object(rc.change.after.tags_all)
+
+owner_of(rc) := rc.change.after.tags.owner if {
+	not is_object(rc.change.after.tags_all)
+	is_object(rc.change.after.tags)
+}
+
+# Allow statements that reach a Bedrock action on every resource.
+wildcard_grant(doc) if {
+	some st in as_list(doc.Statement)
+	st.Effect == &quot;Allow&quot;
+	some a in as_list(object.get(st, &quot;Action&quot;, &#x5B;]))
+	some p in spend_prefixes
+	startswith(lower(a), p)
+	&quot;*&quot; in as_list(object.get(st, &quot;Resource&quot;, &#x5B;]))
+}
+
+wildcard_grant(doc) if {
+	some st in as_list(doc.Statement)
+	st.Effect == &quot;Allow&quot;
+	&quot;*&quot; in as_list(object.get(st, &quot;Action&quot;, &#x5B;]))
+	&quot;*&quot; in as_list(object.get(st, &quot;Resource&quot;, &#x5B;]))
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	principal_types&#x5B;rc.type]
+	writes(rc)
+	not owner_of(rc)
+	msg := sprintf(&quot;%s: IAM identity needs an owner tag so its spend has a name&quot;, &#x5B;rc.address])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	principal_types&#x5B;rc.type]
+	writes(rc)
+	o := owner_of(rc)
+	not regex.match(email_pattern, sprintf(&quot;%v&quot;, &#x5B;o]))
+	msg := sprintf(&quot;%s: owner must be a person&#039;s email, got %v&quot;, &#x5B;rc.address, o])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	policy_types&#x5B;rc.type]
+	writes(rc)
+	rc.change.after_unknown.policy == true
+	msg := sprintf(&quot;%s: policy document not known until apply, cannot be checked&quot;, &#x5B;rc.address])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	policy_types&#x5B;rc.type]
+	writes(rc)
+	is_string(rc.change.after.policy)
+	not json.is_valid(rc.change.after.policy)
+	msg := sprintf(&quot;%s: policy document is not valid JSON&quot;, &#x5B;rc.address])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	policy_types&#x5B;rc.type]
+	writes(rc)
+	doc := json.unmarshal(rc.change.after.policy)
+	wildcard_grant(doc)
+	msg := sprintf(&quot;%s: grants Bedrock actions on every resource, scope it to this agent&quot;, &#x5B;rc.address])
+}
+
+allow if count(deny) == 0
+</pre></div>
+
+
+<p class="wp-block-paragraph">To run the same rules in conftest or another CI step, delete the block marked as the env zero wrapper, rename the package to main, and add resource_changes := input.resource_changes. Then feed it the output of terraform show -json. The difference is enforcement: a CI check runs only if the pipeline runs it, while an approval policy sits on the project itself, so a deployment can&#8217;t skip it.</p>
+
+
+
+<p class="wp-block-paragraph">The owner is read from <code>tags_all</code> first, which is where the AWS provider merges <code>default_tags</code>, then from <code>tags</code>. Policy documents are parsed from the plan, so a policy that isn&#8217;t known until apply is denied, since nobody can check a value that doesn&#8217;t exist yet, and so is one that isn&#8217;t valid JSON. Allow statements are matched on the <code>bedrock:</code> and <code>bedrock-agentcore:</code> prefixes, case-insensitively, plus the all-actions-on-all-resources grant. Deny statements are ignored. The plan handling is the same as before: standard plans and Terragrunt run-all pass; anything unrecognized is denied. The tag cases use plan JSON written to match the provider documentation, so deploy one tagged role with <code>ENV0_PRINT_POLICY_INPUT=true</code> and check where your provider stores its tags.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;A role shared by several agents is essentially a communal corporate card, and since spend can only be attributed to the role, it somewhat defeats the purpose.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">What it can&#8217;t see matters as much. A managed policy attached by ARN is never inspected. Inline policies, <code>NotAction</code>, and conditions aren&#8217;t evaluated. Roles created from the console or another pipeline never pass through the check. A role shared by several agents is essentially a communal corporate card, and since spend can only be attributed to the role, it somewhat defeats the purpose. For shared roles, AWS supports a distinct <code>RoleSessionName</code> or session tags, and the role&#8217;s trust policy has to allow <code>sts:TagSession</code>.</p>
+
+
+
+<h2 class="wp-block-heading">3 &ndash; Start the clock, plan the exit</h2>
+
+
+
+<p class="wp-block-paragraph">Attribution doesn&#8217;t backfill, so the date you switch it on is the date the history begins. Tags appear for activation only after the principal has made at least one Bedrock call, and AWS says tag keys can take up to 24 hours to appear and another 24 to activate. <a href="https://docs.aws.eu/bedrock/latest/userguide/cost-mgmt-iam-principal-tracking.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Cost allocation tags aren&#8217;t retroactive</a>: only costs incurred after activation are tagged, and activation happens from the management account or a standalone one, not a member account. Every week of delay is a week of spend that will never get a name.</p>
+
+
+
+<p class="wp-block-paragraph">The order that works is short. Tag the roles you know about. Activate owner as a cost allocation tag. Create the export with caller identity. Set a budget per owner. Run the query after a day, and again each month.</p>
+
+
+
+<p class="wp-block-paragraph">Then plan the exit. Most agent roles exist for a project, not forever, and <a href="https://thenewstack.io/governing-ai-agent-credentials/" data-type="link" data-id="https://thenewstack.io/governing-ai-agent-credentials/" class="local-link">a role nobody remembers</a> is how orphaned spend starts. Where a role is meant to be temporary, put it in an environment with a <a href="https://docs.envzero.com/guides/policies-governance/policy-ttl" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">TTL</a> so it leaves when the work does.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;You shouldn&#8217;t be learning about a role&#8217;s existence from an invoice. Until it has a manager, it reports to Finance.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Try it yourself, no purchase required. The Rego above runs in conftest for free. If you&#8217;d rather enforce it at deploy time, env zero&#8217;s <a href="https://docs.envzero.com/changelogs/2026/07/free-plan" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Free plan</a> includes custom approval policies and environment TTL, and <a href="https://www.cloudquery.io/docs/cli/introduction/platform-vs-cli" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CloudQuery&#8217;s Platform</a> free tier can sync the roles themselves, so the owner tag can be checked against your directory the <a href="https://thenewstack.io/reassign-cloud-resource-ownership/" class="local-link">same way it did for resources</a>.</p>
+
+
+
+<h2 class="wp-block-heading">Spend like someone&#8217;s watching</h2>
+
+
+
+<p class="wp-block-paragraph">You shouldn&#8217;t be learning about a role&#8217;s existence from an invoice. It&#8217;s a hot potato that arrives monthly, is addressed to an account instead of a person, and gets passed around until it lands in the lap of whoever answers emails fastest. While blame was being passed around, the role kept spending because agents only consume the budget; until it has a manager, it reports to Finance.</p>
+<p>The post <a href="https://thenewstack.io/attribute-aws-ai-spend/">Three AI agents share one IAM role. Which one ran up the bill?</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

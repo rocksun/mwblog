@@ -1,0 +1,165 @@
+<!DOCTYPE html><html><head><title>Cloudflare now lets websites add search for AI agents with a single toggle. Site owners foot the query bill.</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/cloudflare-agent-search-endpoint/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration depicting an AI bot searching for information." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph">Cloudflare has announced a new feature that makes it easier for AI agents to find and retrieve relevant information from websites, helping site owners make their content directly searchable by agents at the flick of a switch.</p>
+
+
+
+<p class="wp-block-paragraph">However, doing so could come at a cost to website owners, who are responsible for the associated search infrastructure charges.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Search for Agents</a>, as it&#8217;s called, builds on other initiatives from Cloudflare designed to make the web more accessible to AI systems. Last month, the company <a href="https://blog.cloudflare.com/ai-search-ga/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">officially launched AI Search</a>, a managed service that enables developers to index their own data and integrate search functionality into applications and agents. And this serves as the underlying search infrastructure for Search for Agents.</p>
+
+
+
+<p class="wp-block-paragraph">Back in February, Cloudflare <a href="https://thenewstack.io/cloudflares-markdown-for-agents-automatically-make-websites-more-aifriendly/" class="local-link">also launched Markdown for Agents</a>, which automatically converts HTML pages into a lightweight, text-based format that AI agents can consume more efficiently &#8212; part of a <a href="http://thenewstack.io/intent-engineering-ai-agents/" class="local-link">broader evolution of the web</a> to accommodate both human and machine visitors.</p>
+
+
+
+<p class="wp-block-paragraph">Search for Agents takes this further by giving websites their own agent-discoverable search API, allowing agents to query a site&#8217;s content directly without having to navigate individual pages to find the information they need.</p>
+
+
+
+<h2 id="h-the-agent-retrieval-problem" class="wp-block-heading">The agent retrieval problem</h2>
+
+
+
+<p class="wp-block-paragraph">Back in September, developer documentation platform <a href="https://www.mintlify.com/blog/scaling-llms-txt" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Mintlify highlighted a problem</a> with <code>llms.txt</code>, a file that serves AI agents with a map of a website&#8217;s content. Larger documentation sites were hitting Mintlify&#8217;s 100,000-character limit for these files, resulting in some pages being omitted. The company addressed this by introducing a hierarchy of smaller index files, allowing agents to discover all available pages without having to load the entire index.</p>
+
+
+
+<p class="wp-block-paragraph">The issue was particularly pertinent for Mintlify, which <a href="https://www.mintlify.com/blog/state-of-ai" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">reported in April</a> that AI coding agents accounted for 45.3% of requests across documentation sites powered by its platform, almost on a par with traditional browser traffic.</p>
+
+
+
+<p class="wp-block-paragraph">Cloudflare, for its part, also <a href="https://blog.cloudflare.com/radar-2025-year-in-review/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">reported last year</a> that AI crawling triggered by users&#8217; queries had increased more than twentyfold through 2025.</p>
+
+
+
+<p class="wp-block-paragraph">Even with improvements such as those introduced by Mintlify, agents still have to navigate a website&#8217;s content index to find the information they need. Search for Agents seeks to bypass that process by allowing agents to query the website directly.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://blog.cloudflare.com/search-for-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a> published on Wednesday, the company detailed how website operators can enable the feature, currently in beta, via the <em>Quick Actions</em> section of their domain&#8217;s Cloudflare dashboard or programmatically through an API.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="346" src="https://cdn.thenewstack.io/media/2026/11/beb455fb-search-for-agents-beta-interface-2-1024x346.png" alt="Enabling Search for Agents." class="wp-image-22844813"/><figcaption class="wp-element-caption"><em>Enabling Search for Agents.</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Once activated, Cloudflare provisions a dedicated AI Search instance and begins crawling and indexing the website&#8217;s content. Website operators can subsequently manage that instance from their AI Search dashboard, adjusting settings such as caching and enabling reranking to improve the relevance of search results.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="715" height="425" src="https://cdn.thenewstack.io/media/2026/11/75ecb04e-screenshotexample.webp" alt="A website's AI Search instance" class="wp-image-22844807"/><figcaption class="wp-element-caption"><em>A website&#8217;s AI Search instance</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Cloudflare also inserts instructions into the metadata of each page, telling visiting agents where the search API resides and how to use it. For websites that have enabled Markdown for Agents, these instructions are also included in the Markdown document&#8217;s YAML front matter.</p>
+
+
+
+<p class="wp-block-paragraph">Agents can then send keywords or natural-language questions to the website&#8217;s <code>/.well-known/search</code> endpoint, receiving relevant excerpts from the site&#8217;s content in Markdown. The agent can use this to formulate its own response to the user&#8217;s question.</p>
+
+
+
+<h2 id="h-who-pays-for-agent-search" class="wp-block-heading">Who pays for agent search?</h2>
+
+
+
+<p class="wp-block-paragraph">Search for Agents is available across all Cloudflare plans, including its free tier. However, with <a href="https://developers.cloudflare.com/ai-search/platform/limits-pricing/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AI Search billing</a> set to begin on December 1, there are cost considerations for website owners looking to make their content more accessible to AI agents.</p>
+
+
+
+<p class="wp-block-paragraph">Each account receives a monthly allowance of 5 million ingestion tokens, 10 GB-months of storage, and 1,000 queries each for semantic and full-text search. Beyond those allowances, Cloudflare charges $0.75 per million ingestion tokens, $2 per GB-month of storage, $0.75 per 1,000 semantic, vector or hybrid queries, and $0.10 per 1,000 full-text queries.</p>
+
+
+
+<p class="wp-block-paragraph">Moreover, there are limits on <em>how much </em>content Cloudflare can crawl to populate the search index. Customers on the Workers Free plan are limited to 500 pages per day, while paying customers face no daily crawl limit. Both are subject to a 100,000-page limit per discovery crawl.</p>
+
+
+
+<p class="wp-block-paragraph">This raises an interesting question in the context of Cloudflare&#8217;s broader efforts to help website owners monetize AI traffic. Last July, the company <a href="https://blog.cloudflare.com/introducing-pay-per-crawl/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">introduced pay-per-crawl</a>, enabling website owners to charge AI companies for fetching individual pages. The company expanded on that initiative this July with a push toward pay-per-use, whereby publishers would be compensated when their content appears in AI-generated answers. It&#8217;s part of a broader effort, as<em> The New Stack</em> <a href="https://thenewstack.io/cloudflare-ai-web-economics/" class="local-link">reported at the time</a>, to build the economic layer of the AI web.</p>
+
+
+
+<p class="wp-block-paragraph">Then <a href="https://blog.cloudflare.com/monetization-gateway-beta/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">in September</a>, Cloudflare <a href="https://thenewstack.io/cloudflare-x402-agent-spending/" class="local-link">launched its Monetization Gateway in closed beta</a>, enabling domain owners to charge AI agents for accessing websites, APIs, MCP tools and datasets using the x402 payment protocol.</p>
+
+
+
+<p class="wp-block-paragraph">Against that backdrop, the economics of Search for Agents are particularly striking. Having spent much of the past 18 months developing ways for website owners to generate revenue from AI traffic, Cloudflare is now asking those same website owners to shoulder the cost of making their content more readily accessible to AI agents.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Our data shows that agents have now surpassed humans using the Internet and are an important audience for any website owner.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">So what incentive do website owners have to absorb these costs? According to <a href="https://www.linkedin.com/in/celsomartinho/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Celso Martinho</a>, VP of engineering at Cloudflare, it comes down to the growing importance of AI agents as an audience in their own right.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Our data shows that agents have now surpassed humans using the Internet and are an important audience for any website owner,&rdquo; Martinho tells <em>The New Stack</em>.</p>
+
+
+
+<p class="wp-block-paragraph">For context, Cloudflare reported back in June that bots, which include AI agents, <a href="https://searchengineland.com/cloudflare-bots-webpage-requests-479608" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">accounted for 57%</a> of HTML page requests across its network. Martinho also points to existing tools such as Cloudflare&#8217;s <a href="https://developers.cloudflare.com/ai-crawl-control/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AI Crawl Control</a> and the <a href="https://x402.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">x402 payment protocol</a>, which website operators can use to manage and monetize access to their content.</p>
+
+
+
+<p class="wp-block-paragraph">Moreover, plans are afoot to extend Cloudflare&#8217;s Monetization Gateway to cover the new search endpoints, which would enable website owners to charge agents directly for search queries.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We are working on adding first-class support for Search for Agents and other agentic content APIs to Monetization Gateway,&#8221; Martinho says, though no timeline was provided.</p>
+
+
+
+<p class="wp-block-paragraph">For now, those search costs fall to website owners.</p>
+
+
+
+<h2 id="h-a-common-language-for-agent-search" class="wp-block-heading">A common language for agent search?</h2>
+
+
+
+<p class="wp-block-paragraph">While companies can, of course, build and expose their own search APIs, Search for Agents essentially gives Cloudflare customers an off-the-shelf solution. According to Martinho, existing agents with web browsing capabilities should be able to discover and use these endpoints without developers having to build dedicated integrations.</p>
+
+
+
+<p class="wp-block-paragraph">Cloudflare has tested the approach extensively across its own blog and developer documentation sites, Martinho says, &#8220;demonstrating that using a search API is more efficient for agents than crawling individual pages to find answers.&#8221;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Using a search API is more efficient for agents than crawling individual pages to find answers.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">There have been broader efforts across the industry to standardize how AI agents interact with the world around them. Last December, the Linux Foundation <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced</a> the formation of the Agentic AI Foundation (<a href="https://aaif.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AAIF</a>), of which Cloudflare is a founding member, bringing projects such as the Model Context Protocol (<a href="https://thenewstack.io/mcp-skills-tasks-claude/" class="local-link">MCP</a>), AGENTS.md and <a href="https://thenewstack.io/block-goose-agentic-foundation/" class="local-link">Goose under a common umbrella</a>.</p>
+
+
+
+<p class="wp-block-paragraph">For now, though, Cloudflare is pursuing its own approach to search endpoint discovery.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Agents do a pretty good job at adjusting to different instructions and web protocols,&#8221; Martinho says, adding that Cloudflare&#8217;s research into agent behavior through initiatives such as <a href="https://radar.cloudflare.com/ai-insights" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Radar&#8217;s AI Insights</a> and its <a href="https://isitagentready.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Agent Readiness project</a> informed its choice of technologies for Search for Agents.</p>
+
+
+
+<p class="wp-block-paragraph">Cloudflare&#8217;s approach draws on established web conventions such as <a href="https://www.rfc-editor.org/info/rfc8615/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">well-known URIs</a> and HTTP GET, alongside the newer <a href="https://www.rfc-editor.org/info/rfc10008/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">HTTP QUERY method</a>, an Internet Engineering Task Force (IETF) proposed standard co-authored by Cloudflare engineer <a href="https://www.linkedin.com/in/jasnell/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">James Snell</a>.</p>
+
+
+
+<p class="wp-block-paragraph">However, Martinho acknowledges the merits of a broader industry effort in this area.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Interoperability absolutely matters,&rdquo; Martinho says. &ldquo;A common approach to discovering search endpoints across providers would also make sense.&rdquo;</p>
+<p>The post <a href="https://thenewstack.io/cloudflare-agent-search-endpoint/">Cloudflare now lets websites add search for AI agents with a single toggle. Site owners foot the query bill.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

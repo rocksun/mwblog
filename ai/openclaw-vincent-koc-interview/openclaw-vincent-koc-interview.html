@@ -1,0 +1,255 @@
+<!DOCTYPE html><html><head><title>OpenClaw at one: its chief architect on a year of explosive growth, wooing the enterprise, and being Meta’s muse</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/524a3468-enterpfeat-1024x538.jpg">
+<link rel="canonical" href="https://thenewstack.io/openclaw-vincent-koc-interview/"></head><body><article><img width="1024" height="538" src="https://cdn.thenewstack.io/media/2026/11/524a3468-enterpfeat-1024x538.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="OpenClaw Enterprise illustration" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/524a3468-enterpfeat.jpg" />
+<p class="wp-block-paragraph">It&rsquo;s been a whirlwind 12 months for <a href="https://openclaw.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenClaw</a>, the open source personal AI agent used for everything from managing calendars and email to booking flights and restaurants.</p>
+
+
+
+<p class="wp-block-paragraph">On <a href="https://github.com/openclaw/openclaw/commit/f6dd362" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Nov. 24, 2025</a> &#8212; exactly a year ago today &#8212; Austrian software developer <a href="https://www.linkedin.com/in/steipete/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Peter Steinberger</a> made the first commit for Warelay, a small WhatsApp relay designed to let users trigger actions on their computer through WhatsApp. It briefly became Clawd, a play on Claude and its lobster mascot, before Anthropic&rsquo;s legal team &#8220;politely&#8221; asked Steinberger to reconsider the name. After another short-lived stint as Moltbot, the project <a href="https://openclaw.ai/blog/introducing-openclaw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">finally settled on OpenClaw</a> at the end of January, 2026.</p>
+
+
+
+<p class="wp-block-paragraph">OpenClaw has become one of the most closely watched open source projects in AI. That excitement ultimately led OpenAI to <a href="https://steipete.me/posts/2026/openclaw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">hire Steinberger</a> in February, with the project eventually moving into an independent foundation backed by companies including OpenAI itself, GitHub, and Nvidia. </p>
+
+
+
+<p class="wp-block-paragraph">Meanwhile, the Foundation has also stepped up its enterprise push, while <a href="https://openclaws.io/blog/openclaw-2-0-release/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">the arrival of OpenClaw 2.0</a> focused heavily on making the project easier to install and use.</p>
+
+
+
+<p class="wp-block-paragraph">Ahead of the one-year anniversary, <em>The New Stack </em>caught up with <a href="https://www.linkedin.com/in/koconder/&nbsp;" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vincent Koc</a> to chat all things OpenClaw, including how the project has matured, its growing enterprise ambitions, and how it has influenced projects from some of the biggest names in technology.</p>
+
+
+
+<h2 id="h-openclaw-grows-up-and-becomes-meta-s-muse" class="wp-block-heading">OpenClaw grows up&#8230; and becomes Meta&#8217;s muse</h2>
+
+
+
+<p class="wp-block-paragraph">As an open source project available under an MIT license, anyone is able to take OpenClaw and do more or less as they please with it &#8212; including building their own products and services around it. However, its influence also extends into the broader agentic AI realm, as evidenced in September when <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Meta launched Muse</a>, described as the &#8220;world&#8217;s first personal AI agent built for everyone.&#8221;</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="800" height="450" src="https://cdn.thenewstack.io/media/2026/11/448c4de9-muzee_11s_20s_under2mb.gif" alt="Meta's Muse in action" class="wp-image-22844468"/><figcaption class="wp-element-caption"><em>Meta&#8217;s Muse in action</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Like OpenClaw, Muse is designed to act on a user&rsquo;s behalf across apps, retain personal context, and carry out tasks through a browser. But when Muse hit the market in September, <a href="https://x.com/anshnanda" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Ansh Nanda</a>, co-founder and CEO of <a href="https://www.vibecodeapp.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vibecode</a>, noted that the similarities went considerably further, calling it &ldquo;LITERALLY Openclaw for normies,&rdquo; adding that &#8220;it&rsquo;s actually just openclaw.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">To support that assertion, Nanda shared a screenshot in which Muse compared its own system files with the OpenClaw GitHub repository. It reported the same set of workspace file names &#8212; including <code>SOUL.md</code>, <code>MEMORY.md</code>, <code>USER.md</code>, <code>IDENTITY.md</code>, <code>TOOLS.md</code>, <code>HEARTBEAT.md</code>, <code>AGENTS.md</code> and <code>BOOTSTRAP.md</code> &#8212; and said parts of its <code>SOUL.md</code> closely matched OpenClaw&rsquo;s.</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">we built muse from scratch, but it is definitely heavily inspired as a product by openclaw. After I used openclaw in january I bought hundreds of mac minis for the MSL team and lots of us fell in love with using openclaw (and other personal agents). <a href="https://x.com/steipete?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">@steipete</a> is a genius and his&hellip;</p>&mdash; Nat Friedman (@natfriedman) <a href="https://x.com/natfriedman/status/2102103707936768130?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">September 21, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph"><a href="https://x.com/natfriedman" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Nat Friedman</a>, ex-GitHub CEO who&#8217;s now heading up Meta&rsquo;s AI products and applied research unit, didn&#8217;t shy away from the influence. He said the company had developed Muse &#8220;from scratch,&#8221; but added: &ldquo;&#8230;it is definitely heavily inspired as a product by openclaw.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Indeed, Friedman said that Meta&rsquo;s goal was to make an OpenClaw-like experience secure and easy enough for a much broader audience. When pressed on <em>why </em>Muse was sailing so close to the exact file names, Friedman <a href="https://x.com/natfriedman/status/2102105056925597731?a=3YaRfsXEQR0YtYOIucM&amp;s=20" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">replied</a>: &ldquo;We thought that Peter [Steinberger] got those things exactly right!&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Meta, of course, wasn&#8217;t the only company influenced by OpenClaw. And in some respects, the intense hype that surrounded the project earlier in the year has moved elsewhere as a growing number of companies have launched agents of their own.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;From our perspective, I think it&#8217;s nice that the hype has died down, the spotlight&#8217;s off of us, and we can get focused on actually building a good product without everyone having &#8216;lobster fever&#8217;.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;There&#8217;s always going to be hype in the zeitgeist, and there&#8217;s going to be the new shiny object that everyone gravitates towards,&rdquo; Koc tells <em>The New Stack</em>. &ldquo;From our perspective, I think it&#8217;s nice that the hype has died down, the spotlight&#8217;s off of us, and we can get focused on actually building a good product without everyone having &#8216;lobster fever&#8217;.&rdquo;</p>
+
+
+
+<h2 id="h-getting-hooked-on-openclaw" class="wp-block-heading">Getting hooked on OpenClaw</h2>
+
+
+
+<p class="wp-block-paragraph">Koc himself first encountered OpenClaw before most of that attention arrived. At the time, he was working at AI evaluation and observability company <a href="https://www.comet.com/site/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Comet</a>, and started to notice the project cropping up repeatedly online around the tail end of 2025.</p>
+
+
+
+<p class="wp-block-paragraph">He installed it out of curiosity and, despite encountering plenty of bugs, spent the next four or five days using it almost continuously. What caught his attention was the way it could change its own code in response to instructions, but also how different the interaction felt compared with the AI chatbots he had been using.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;It was like you&#8217;re talking to a mate on WhatsApp or iMessage. It felt very personal.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;There was ChatGPT and Claude, but they felt somewhat robotic &#8212; it felt like I was still talking to an agent,&#8221; Koc explains. &#8220;Whereas with this [OpenClaw], it was just this continual chat thread, it was like you&#8217;re talking to a mate on WhatsApp or iMessage. It felt very personal.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Koc soon began contributing himself, initially concentrating on security vulnerabilities as a way of getting Steinberger&#8217;s attention. That led to him becoming a security maintainer, before his remit expanded into the project&#8217;s wider architecture. By the time the pair discussed Koc working on OpenClaw full time, he says he had become its second-largest code contributor.</p>
+
+
+
+<p class="wp-block-paragraph">The project&#8217;s future became a more pressing question in February, however, when OpenAI hired Steinberger. &ldquo;Yes, I could totally see how OpenClaw could become a huge company,&rdquo; he wrote at the time. &ldquo;And no, it&rsquo;s not really exciting for me. I&#8217;m a builder at heart.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Instead, Steinberger said the project would remain open and independent under a foundation, with OpenAI sponsoring it and enabling him to continue working on it. That foundation was <a href="https://thenewstack.io/openclaw-foundation-nonprofit-status/" class="local-link">formally established in July</a>, bringing in its first full-time team, including Koc as chief architect. Steinberger remains heavily involved in the project&#8217;s engineering direction, Koc says, even as a larger team has assumed responsibility for the Foundation&#8217;s day-to-day work.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;He was the founder of this project, he was there from day one,&#8221; Koc says. &#8220;His vision and his involvement matters deeply, but beyond that, we have a large team that&#8217;s looking at everything from our corporate relationships to marketing and events.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">And the list of companies now involved extends well beyond OpenAI. Alongside sponsors including GitHub and Nvidia, OpenClaw has maintainers from Microsoft, Tencent, Atlassian and others. And Koc says the Foundation is working with labs, as well as technology companies across Asia and Europe.</p>
+
+
+
+<p class="wp-block-paragraph">Koc says those companies have different motivations for getting involved, but OpenClaw&#8217;s independence is ultimately a big part of the attraction.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Different companies have joined for different reasons,&rdquo; Koc says. &ldquo;I think individuals in these companies saw the potential, saw we are independent, we are open source, but also we&#8217;re not venture backed. So it creates this really interesting thing, where they can see us like another Linux or Mozilla &#8212; something that&#8217;s going to live longer.&rdquo;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;It creates this really interesting thing, where they can see us like another Linux or Mozilla &#8212; something that&#8217;s going to live longer.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Microsoft offers one of the clearest example of where that involvement can lead. In June, it <a href="https://thenewstack.io/microsoft-scout-openclaw-runtime/" class="local-link">unveiled Scout</a>, an always-on personal agent for Microsoft 365 powered by OpenClaw. Microsoft corporate vice president <a href="https://www.linkedin.com/in/omarshahine/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Omar Shahine</a> said at the time that the company had added the identity, credential, access and security controls needed to make it suitable for enterprise use.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/741a0cf6-autopilot_13s_22s_under2mb-1024x576.gif" alt="Microsoft Scout has since been rebranded as Autopilot" class="wp-image-22844474"/><figcaption class="wp-element-caption"><em>Microsoft Scout has since been rebranded as Autopilot</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Microsoft also contributed policy-conformance work directly upstream to OpenClaw, allowing organizations to check deployments against their security and compliance requirements and produce an audit-ready result.</p>
+
+
+
+<p class="wp-block-paragraph">Nvidia has <a href="https://thenewstack.io/nemoclaw-openclaw-with-guardrails/" class="local-link">taken a similar route with NemoClaw</a>, which builds on OpenClaw while <a href="https://thenewstack.io/nvidia-nemoclaw-openclaw-security/" class="local-link">adding its own security</a>, privacy and policy controls through the company&#8217;s OpenShell runtime.</p>
+
+
+
+<p class="wp-block-paragraph">Scout was <a href="https://thenewstack.io/copilot-agents-identity-runtime/" class="local-link">renamed Autopilot in September</a> as part of Microsoft&#8217;s revamped Copilot lineup, but the OpenClaw connection remains. And with both Microsoft and Nvidia building products around OpenClaw, the Foundation itself has also turned its attention to making the project more suitable for large organizations.</p>
+
+
+
+<h2 id="h-claw-courts-the-enterprise" class="wp-block-heading">Claw courts the enterprise</h2>
+
+
+
+<p class="wp-block-paragraph">The growing corporate involvement comes as OpenClaw itself makes a concerted push into the enterprise. In September, the Foundation <a href="https://thenewstack.io/openclaw-enterprise-kubernetes-agents/" class="local-link">launched OpenClaw Enterprise</a>, an <a href="https://github.com/openclaw/openclaw-enterprise" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">open source</a>, self-hostable, vendor-neutral platform designed to give companies a central way to deploy, govern and isolate persistent agents.</p>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://docs-enterprise.openclaw.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">project remains</a> &#8220;pre-1.0,&#8221; and is currently intended for internal pilots, but its remit is clear: give IT teams control over who can deploy agents, what those agents can access, and how their activity is audited. The OpenClaw <a href="https://github.com/openclaw/openclaw-enterprise/blob/main/docs/guides/concepts.md#control-plane" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Control Plane</a> adds multi-tenancy, permissions and security boundaries while letting companies choose their own models, harnesses and infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph">Part of that work has also involved reducing what gets installed by default. OpenClaw <a href="https://docs.openclaw.ai/reference/release-performance-sweep" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">moved integrations including</a> Slack, WhatsApp, Matrix and Amazon Bedrock out of its core dependency path, meaning their dependencies only arrive when those capabilities are actually installed.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We&#8217;ve carved out the code into plugins,&rdquo; Koc says. &ldquo;If you&#8217;re not using something, it doesn&#8217;t get installed.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">The Foundation has also worked with technology companies on scanning and auditing <a href="https://docs.openclaw.ai/tools/skills" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenClaw skills</a>. In June, Koc and researchers from OpenClaw and Nvidia <a href="https://openclaw.ai/publications/clawhub-security-signals.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">published a study</a> covering tens of thousands of public skill versions, comparing results from VirusTotal, OpenClaw&#8217;s own static analysis and Nvidia&#8217;s SkillSpector.</p>
+
+
+
+<p class="wp-block-paragraph">The three approaches frequently identified different risks. Just 0.69% of skills were flagged by all three, while 81.9% of those flagged were picked up by only one. OpenClaw subsequently <a href="https://openclaw.ai/blog/openclaw-nvidia-skill-security" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">combined those signals through ClawScan</a>, alongside provenance, metadata and moderation history, and released the underlying dataset for outside researchers.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;There&#8217;s not one way to make everything absolutely safe and secure,&rdquo; Koc said. &ldquo;Security is going to be this evolving thing &#8212; there&#8217;s no one-size-fits-all.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Koc also says that this kind of work is beginning to change the conversation with large organizations. He compared the initial response to OpenClaw with the early corporate reaction to ChatGPT and Claude, when security concerns prompted some companies to pull the plug. </p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Everyone in enterprise were like, &lsquo;shut it down. This is dangerous,&rsquo;&rdquo; Koc says. &ldquo;I feel like there&#8217;s an element of that here now.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">But, he suggests, that response is easing as companies better understand how OpenClaw works and the security risks involved. He also says that it is being used by Fortune 100 companies, other large enterprises and governments, including across teams and projects and, in some cases, with individual employees running their own instances.</p>
+
+
+
+<p class="wp-block-paragraph">Larger deployments also raise a new set of questions. If employees eventually have separate personal and work agents, for example, OpenClaw will have to determine how those agents communicate, what information they can share, and how they coordinate things such as calendars without crossing organizational boundaries.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;What I personally don&#8217;t want to see is this world where we have all these different agents and none of them can collaborate or work together.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">More broadly, Koc is thinking about what happens as more companies build agents of their own.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;What I personally don&#8217;t want to see is this world where we have all these different agents and none of them can collaborate or work together, and it becomes like you have to buy into some ecosystem to make things work,&rdquo; Koc says.</p>
+
+
+
+<h2 id="h-what-s-next-for-openclaw" class="wp-block-heading">What&#8217;s next for OpenClaw</h2>
+
+
+
+<p class="wp-block-paragraph">Released at the end of August, much of OpenClaw 2.0 was ultimately about <a href="https://openclaw.ai/blog/openclaw-2-accidentally" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">removing friction</a>. The release began as an effort to simplify installation and rebuild the browser experience, before expanding into a much broader overhaul spanning memory, skills, native apps, plugins, security and other parts of the project.</p>
+
+
+
+<p class="wp-block-paragraph">That push has continued since. OpenClaw has <a href="https://openclaw.ai/blog/macos-installer-windows-local-ai" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">introduced simpler native installers</a> and onboarding, with Koc saying the goal is eventually to get as close as possible to a click-and-go experience &#8212; install OpenClaw, configure it, set up a local model where appropriate, and have it ready to use without requiring people to spend time configuring servers or dependencies.</p>
+
+
+
+<p class="wp-block-paragraph">Koc himself is also willing to push OpenClaw further in his own life than many users might be comfortable with. In some instances, he gives it access to his email, phone, computer and other personal data, acknowledging that doing so carries <em>some</em> risk but arguing that he needs to experience this himself if he is helping build the product.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I know there&#8217;s some risk attached to that, but I feel like if I&#8217;m working on the edge and creating a product like this, I need to embrace the unknown a little bit more than everyone else,&rdquo; Koc says. &ldquo;There needs to be an element of me dogfooding this and understanding how it works.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">All of this raises an obvious question, particularly given the comparison with Meta&#8217;s personal AI agent: does this all ultimately lead to OpenClaw ultimately becoming the same kind of polished consumer product?</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Probably not in the vein of Muse, but we are looking at how we simplify the experience as much as possible,&rdquo; Koc says. &ldquo;As much as an open source project can, one that doesn&#8217;t want to handle infrastructure, and still let you run it the way you want to run it.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">So while there are clear similarities between OpenClaw and products such as Muse, they are ultimately different propositions. Meta can manage the underlying infrastructure and hide much of the complexity from the user; OpenClaw is trying to make things easier while preserving the ability to choose where it runs, which models it uses and how much control the user retains.</p>
+
+
+
+<p class="wp-block-paragraph">Beyond ease of use, multiplayer is also emerging as another significant part of what comes next. <a href="https://openclaw.ai/blog/shattering-silos-with-openclaw-multiplayer" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenClaw Multiplayer</a> lets multiple people work with and steer the same agent while retaining the same context, an idea that grew out of the Foundation&#8217;s own experiments with shared agent sessions. It says around 50 people at the Foundation are already using the same shared environment.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We&#8217;re trying to reinvent how we work as a team and improve the way we work with agents, and then whatever that ends up becoming is what we end up shipping to the community,&rdquo; Koc says.</p>
+
+
+
+<p class="wp-block-paragraph">As for what OpenClaw 3.0 might look like, Koc says the team is still working that out. But the same principle appears likely to shape it: its direction, he suggests, will be determined largely by the problems OpenClaw&#8217;s own developers encounter while using the project.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Whatever&#8217;s slowing us down, whatever&#8217;s making it harder for us to build OpenClaw, that is what we&#8217;re going to solve next, and we&#8217;re going to give that back to the community,&rdquo; Koc says.</p>
+<p>The post <a href="https://thenewstack.io/openclaw-vincent-koc-interview/">OpenClaw at one: its chief architect on a year of explosive growth, wooing the enterprise, and being Meta&#8217;s muse</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

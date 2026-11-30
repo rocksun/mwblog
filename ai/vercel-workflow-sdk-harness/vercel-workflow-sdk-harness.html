@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><title>Vercel’s CEO thinks the next big AI speedup won’t come from smarter models</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/dd1dad7f-rizal-ramadhany-yc1ui68rkne-unsplash-1024x819.jpg">
+<link rel="canonical" href="https://thenewstack.io/vercel-workflow-sdk-harness/"></head><body><article><img width="1024" height="819" src="https://cdn.thenewstack.io/media/2026/11/dd1dad7f-rizal-ramadhany-yc1ui68rkne-unsplash-1024x819.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Running neon robot" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/dd1dad7f-rizal-ramadhany-yc1ui68rkne-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Some of the biggest gains in AI performance over the past year have come from improvements</strong> to the harness, not the model itself. But Vercel CEO <a href="https://www.linkedin.com/in/rauchg/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Guillermo Rauch</a> believes that as models become more capable, some implementation details developers have spent months refining will become less visible, and the infrastructure that executes agents will become more important.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;As AI gets smarter, implementation details blur away: permissions, code diffs, commands, tool calls. &hellip; The harness itself blurs away.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;As AI gets smarter, implementation details blur away: permissions, code diffs, commands, tool calls,&rdquo; Rauch wrote in a <a href="https://x.com/rauchg/status/2125650675665432995" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">post on X</a>. &ldquo;The harness itself blurs away.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Rauch doesn&#8217;t expect the harness to disappear entirely. He sees its role shifting toward executing agents and preserving their state.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel offered a glimpse of what that architecture could look like on Wednesday with the release of <a href="https://vercel.com/changelog/workflows-speculative-execution" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Workflow SDK 5.8</a>, which introduces a rebuilt execution engine that substantially reduces the infrastructure overhead associated with running durable agents.</p>
+
+
+
+<h2 id="h-latency-between-the-model-calls" class="wp-block-heading">Latency between the model calls</h2>
+
+
+
+<p class="wp-block-paragraph">Inference speed accounts for only part of an agent&#8217;s total execution time. Much of the latency can accumulate in the infrastructure that handles work between model calls.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel&#8217;s new execution engine addresses that overhead through speculative execution of retryable workflow steps.</p>
+
+
+
+<p class="wp-block-paragraph">In its <a href="https://vercel.com/changelog/workflows-speculative-execution" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">benchmarks</a>, Vercel reported that p75 step-to-step overhead fell from 85 milliseconds to 7 milliseconds between Workflow SDK versions 5.2 and 5.8.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">A five-turn agent loop involving durable token streaming and tool calls incurred just 900 milliseconds of infrastructure overhead&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A five-turn agent loop involving durable token streaming and tool calls incurred just 900 milliseconds of infrastructure overhead, compared with three seconds in the previous version.</p>
+
+
+
+<p class="wp-block-paragraph">The performance gains are particularly noticeable when agents run multiple tasks in parallel. In Vercel&#8217;s benchmark of 256 parallel steps, execution overhead dropped from 13.5 seconds to 2.5 seconds. The time functions spent outside the application&#8217;s step code also decreased by a factor of nearly 14.</p>
+
+
+
+<p class="wp-block-paragraph">None of those improvements requires switching models, modifying prompts, or giving an agent additional reasoning capabilities.</p>
+
+
+
+<p class="wp-block-paragraph">As inference becomes faster, the overhead of persisting state, scheduling execution and resuming workflows can account for a larger share of an agent&#8217;s end-to-end latency.</p>
+
+
+
+<h2 id="h-speculative-execution-and-its-limits" class="wp-block-heading">Speculative execution and its limits</h2>
+
+
+
+<p class="wp-block-paragraph">Vercel&#8217;s implementation of speculative execution requires idempotent steps. For operations that cannot safely be repeated, developers can disable speculation and retries by setting <code>maxRetries = 0</code>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Even as models get better at orchestrating their own work, they still depend on the underlying infrastructure for durable execution and recovery from failures.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Even as models get better at orchestrating their own work, they still depend on the underlying infrastructure for durable execution and recovery from failures.</p>
+
+
+
+<h2 id="h-a-6-mb-coding-harness" class="wp-block-heading">A 6 MB coding harness</h2>
+
+
+
+<p class="wp-block-paragraph">Rauch&#8217;s vision for the agent harness is reflected in the design of fx. Despite supporting subagents, MCP, skills, sessions, durable execution, ACP, a terminal user interface, and network transport, Rauch said the harness still fits within 6 MB.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel has applied a similar architectural approach to <a href="https://thenewstack.io/vercel-launches-eve-an-open-source-framework-that-treats-agents-as-directories/" class="local-link">eve, an open source framework that treats agents as directories</a> and uses durable workflows to preserve state across interruptions.</p>
+
+
+
+<p class="wp-block-paragraph">Other infrastructure providers are separating agent orchestration from the resources required to sustain execution. OpenAI <a href="https://thenewstack.io/openai-agents-sdk-sandboxes/?" class="local-link">separated the agent harness from the compute environment in its Agents SDK</a>, while Render <a href="https://thenewstack.io/render-vercel-ai-sandboxes?" class="local-link">introduced AI sandboxes capable of running indefinitely</a>, with durable workflows and persistent file storage.</p>
+
+
+
+<h2 id="h-where-harness-engineering-goes-next" class="wp-block-heading">Where harness engineering goes next</h2>
+
+
+
+<p class="wp-block-paragraph">Much of harness engineering today involves working around model limitations. As models become better at managing their own work, developers may need less application-specific orchestration.</p>
+
+
+
+<p class="wp-block-paragraph">Execution guarantees are harder to abstract away. Even highly capable models depend on infrastructure that can manage concurrent processes, preserve state, and recover from failures.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel&#8217;s latest benchmarks lend weight to Rauch&#8217;s bet that the competitive advantage will shift from making agents smarter to building infrastructure that makes them faster and more reliable.</p>
+<p>The post <a href="https://thenewstack.io/vercel-workflow-sdk-harness/">Vercel’s CEO thinks the next big AI speedup won’t come from smarter models</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

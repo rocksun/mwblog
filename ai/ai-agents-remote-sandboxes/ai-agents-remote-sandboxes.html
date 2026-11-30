@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head><title>A developer ran 50 agents at once. Then his Mac became the bottleneck.</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/6882ae6f-sara-oliveira-mxjjirhgzfu-unsplash-1024x682.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agents-remote-sandboxes/"></head><body><article><img width="1024" height="682" src="https://cdn.thenewstack.io/media/2026/11/6882ae6f-sara-oliveira-mxjjirhgzfu-unsplash-1024x682.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/6882ae6f-sara-oliveira-mxjjirhgzfu-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>As developers move from working with individual AI coding agents to orchestrating dozens</strong> of concurrent sessions, the hardware they use to develop software is becoming a potential bottleneck.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://x.com/fazxes/status/2124929574802690180" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">post on X</a> Monday, a developer named Pranit described how running more than 50 concurrent agent sessions exposed the biggest bottleneck in his development workflow: his Mac.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel CTO <a href="https://www.linkedin.com/in/malteubl/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Malte Ubl</a> responded that he had encountered the same limitations in his own development workflow.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;No single computer is fast enough to keep up with dozens of agents working on parallel.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;No single computer is fast enough to keep up with dozens of agents working on parallel,&rdquo; Ubl <a href="https://x.com/cramforce/status/2124942772969099752" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">writes</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Rather than moving the agents themselves to the cloud, Ubl keeps them running locally and offloads builds and tests to remote sandboxes. Developers can retain their existing tools and workflows without being constrained by the compute capacity of a single machine.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Dozens of agents can all decide to run a build at the same time,&rdquo; Ubl tells <em>The New Stack</em>. &ldquo;They&rsquo;re competing for the same machine, and everything slows down.&rdquo;</p>
+
+
+
+<h2 id="h-when-agents-outrun-one-machine" class="wp-block-heading">When agents outrun one machine</h2>
+
+
+
+<p class="wp-block-paragraph">Even when model inference runs in the cloud, compilation, dependency management, and test execution initiated by coding agents can place significant demands on local CPU and memory.</p>
+
+
+
+<p class="wp-block-paragraph">Separating agent orchestration from code execution lets developers scale those workloads independently of their local hardware.</p>
+
+
+
+<h2 id="h-separating-orchestration-from-execution" class="wp-block-heading">Separating orchestration from execution</h2>
+
+
+
+<p class="wp-block-paragraph">Developers can install the <a href="https://vercel.com/docs/agent-resources/vercel-plugin" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vercel Plugin</a> by running npx plugins add vercel/vercel-plugin and then instruct their coding agents to offload builds and tests to remote sandboxes.</p>
+
+
+
+<p class="wp-block-paragraph">One technical challenge of remote execution is maintaining consistency between the local workspace and the sandbox, particularly when agents modify code that hasn&#8217;t been committed.</p>
+
+
+
+<p class="wp-block-paragraph">Ubl tells <em>The New Stack</em> that execution begins from a snapshot with dependencies already installed. The current source code, including uncommitted edits and new files that aren&#8217;t excluded by Git ignore rules, is then copied to the sandbox. Dependencies persist in the remote environment and are updated when they change.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;You shouldn&rsquo;t have to commit and push just to test what an agent is working on.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;You shouldn&rsquo;t have to commit and push just to test what an agent is working on,&rdquo; Ubl says.</p>
+
+
+
+<p class="wp-block-paragraph">Unlike conventional CI workflows triggered by repository events, this approach brings remote execution into the development feedback loop itself.</p>
+
+
+
+<p class="wp-block-paragraph">Agents can validate changes before committing, and computationally expensive tasks no longer need to compete for the same local resources.</p>
+
+
+
+<h2 id="h-when-remote-execution-pays-off" class="wp-block-heading">When remote execution pays off</h2>
+
+
+
+<p class="wp-block-paragraph">There is no specific number of concurrent agents at which remote execution becomes more efficient than running builds and tests locally.</p>
+
+
+
+<p class="wp-block-paragraph">The crossover depends on the project&#8217;s computational requirements, the frequency of builds and tests, network latency, and the cost of provisioning remote infrastructure.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;You have to weigh the upload, setup time and cloud compute cost against the time saved.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;You have to weigh the upload, setup time and cloud compute cost against the time saved,&rdquo; Ubl tells <em>The New Stack</em>. &ldquo;Warm snapshots help.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">In Seoul, regional image caching brought sandbox startup times down from roughly 3.5 seconds to 1.05 seconds, according to <a href="https://vercel.com/changelog/vercel-sandbox-starts-up-to-four-times-faster" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">benchmarks published by Vercel</a>.</p>
+
+
+
+<p class="wp-block-paragraph">But spinning up a sandbox is only part of the equation. Developers still have to transfer source files and pay for remote compute. Vercel did not provide benchmarks comparing the total time or cost of running builds and tests locally versus remotely.</p>
+
+
+
+<p class="wp-block-paragraph">Local execution may still make more sense when running a handful of agents on a small codebase. The economics could change when dozens of agents compete for CPU and memory to run builds and tests concurrently.</p>
+
+
+
+<h2 id="h-local-development-goes-distributed" class="wp-block-heading">Local development goes distributed</h2>
+
+
+
+<p class="wp-block-paragraph">Remote build systems and cloud-based development environments predate AI coding agents. What&#8217;s changing is the number of concurrent workloads an individual engineer can generate.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;As developers run more agents in parallel, I expect this split to become common,&rdquo; Ubl tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/ai-agents-remote-sandboxes/">A developer ran 50 agents at once. Then his Mac became the bottleneck.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

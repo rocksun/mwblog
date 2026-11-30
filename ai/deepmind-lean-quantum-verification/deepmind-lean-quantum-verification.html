@@ -1,0 +1,115 @@
+<!DOCTYPE html><html><head><title>Google’s AI agents cut quantum computing costs 290-fold — now you can check their work</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/a4389c06-brecht-corbeel-2jyl5vvrheo-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/deepmind-lean-quantum-verification/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/a4389c06-brecht-corbeel-2jyl5vvrheo-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="loating processor, glowing purple ring and geometric structures" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/a4389c06-brecht-corbeel-2jyl5vvrheo-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Google DeepMind has open-sourced the Lean 4 framework</strong> used to verify quantum algorithms developed by its Gemini 4 agents, including one that reduced estimated computational costs by 290 times.</p>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://github.com/google-deepmind/formal-quantum-computation" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">GitHub repository</a> contains the mathematical definitions, specifications, and verified solutions, but Google has kept the system that coordinated the agents&#8217; work internal.</p>
+
+
+
+<p class="wp-block-paragraph">Monday&rsquo;s release follows &ldquo;<a href="https://arxiv.org/abs/2611.09822" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Discovering Formally Verified Quantum Programs with AI</a>,&rdquo; a paper Google posted to arXiv on November 6 that describes how it combined multi-agent algorithm discovery with machine-checked proofs. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The agents used a theorem prover to check whether their quantum programs met predefined requirements for correctness and computational cost. </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The agents used a theorem prover to check whether their quantum programs met predefined requirements for correctness and computational cost. Google recently took a similar approach when it used <a href="https://thenewstack.io/gemini-4-carbon-swarm/" class="local-link">Gemini 4 Carbon to prove properties of Signal&rsquo;s encryption</a> in Lean.</p>
+
+
+
+<h2 id="h-inside-the-lean-4-framework" class="wp-block-heading">Inside the Lean 4 framework</h2>
+
+
+
+<p class="wp-block-paragraph">Google built the framework on <a href="https://lean-lang.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Lean 4</a>, extending the Mathlib and Physlib libraries to support quantum programming and verify its computational costs; the same theorem prover underpins code-focused projects such as <a href="https://thenewstack.io/leanstral-formal-verification-code/" class="local-link">Mistral&rsquo;s Leanstral</a>.</p>
+
+
+
+<p class="wp-block-paragraph">QuantumComputation contains the core quantum programming tools and mathematical definitions, while QuantumComputationSpecs defines the problems the agents were tasked with solving and the requirements their solutions had to meet.</p>
+
+
+
+<p class="wp-block-paragraph">The framework supports both classical control flow and quantum operations, using quantum Hoare logic to prove that programs behave as expected. It also calculates the resources each algorithm requires, with Google measuring computational cost by multiplying the number of logical qubits by the number of T gates.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can build the repository using Lean&rsquo;s Lake build system.</p>
+
+
+
+<pre class="wp-block-preformatted">lake exe cache getlake build</pre>
+
+
+
+<p class="wp-block-paragraph"><br>The company keeps the verified algorithms in a separate discoveries branch and has released the software under Apache 2.0. Google also plans to expand its cost models to account for classical computation and control flow.</p>
+
+
+
+<h2 id="h-how-the-agent-teams-coordinated" class="wp-block-heading">How the agent teams coordinated</h2>
+
+
+
+<p class="wp-block-paragraph">Independent teams of Gemini 4 Carbon agents worked on optimization problems with fixed mathematical specifications. The agents refined their algorithms in response to Lean&#8217;s verification results. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The most collaborative effort involved a non-Born-Oppenheimer photochemistry simulation, with as many as seven teams working in parallel.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The most collaborative effort involved a non-Born-Oppenheimer photochemistry simulation, with as many as seven teams working in parallel.</p>
+
+
+
+<p class="wp-block-paragraph">The teams maintained a shared wiki of verified results and met virtually every four hours to compare their progress and build on one another&#8217;s discoveries.</p>
+
+
+
+<h2 id="h-stopping-agents-from-gaming-proofs" class="wp-block-heading">Stopping agents from gaming proofs</h2>
+
+
+
+<p class="wp-block-paragraph">Because the agents could modify files in their own environments, there was a risk they might weaken specifications or introduce assumptions simply to make their proofs pass. Submissions were therefore checked in clean sandboxes against fixed specifications, with Lean Comparator flagging changes to definitions and theorems and rejecting proofs containing placeholders or unauthorized axioms.</p>
+
+
+
+<p class="wp-block-paragraph">The separation resembles the approach Anthropic&rsquo;s Claude Code team uses, relying on <a href="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link">automated checks rather than human review to evaluate AI-written code</a>. Google has published the formal verification libraries and solutions, but not the infrastructure that coordinates the Gemini agents.</p>
+
+
+
+<h2 id="h-what-the-algorithms-save" class="wp-block-heading">What the algorithms save</h2>
+
+
+
+<p class="wp-block-paragraph">The largest gain came from a fixed-point arcsin algorithm, where estimated resource costs fell by a factor of 290. The revised circuit requires 100 logical qubits and 3,698 T gates, compared with 245 qubits and at least 440,576 T gates in the original implementation. Classical testing produced the initial improvements, with formal verification enabling more complex circuit designs that cut costs by another 11%.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Photochemical simulation costs fell roughly eightfold, while a simulation involving cytochrome P450 saw a 2.5-fold improvement.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">For an inertial confinement fusion simulation, the agents reduced estimated costs by a factor of 11.8 and lowered the logical qubit requirement from 5,650 to 4,338. Photochemical simulation costs fell roughly eightfold, while a simulation involving cytochrome P450 saw a 2.5-fold improvement.</p>
+
+
+
+<p class="wp-block-paragraph">These are formally verified resource estimates, not performance measurements from quantum hardware; scientific simulations remain beyond the capabilities of current quantum computers.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can independently check the published proofs using the repository&#8217;s pinned Lean, Mathlib and Physlib dependencies, with the verified algorithms available in a separate branch. Reproducing the discovery process is another matter, since Google&#8217;s agent orchestration system remains proprietary.</p>
+
+
+
+<p class="wp-block-paragraph">The framework&#8217;s resource model also has limitations. As noted in Google&#8217;s <a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">research announcement</a>, it does not yet fully account for classical computation and control flow, which the team plans to address in future updates.</p>
+<p>The post <a href="https://thenewstack.io/deepmind-lean-quantum-verification/">Google&#8217;s AI agents cut quantum computing costs 290-fold — now you can check their work</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><title>CloudBolt wants to show which Kubernetes pods run up the GPU bill</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/528741cf-thumbnail-26-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/cloudbolt-gpu-cost-kubernetes/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/528741cf-thumbnail-26-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026, Matt Burns speaks with CloudBolt CEO, Alexander Thomson and CloudBolt COO, Yasmin Rajabi about GPU optimization, Kubernetes resource management and building trust in AI-driven automation." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/528741cf-thumbnail-26.png" />
+<p class="wp-block-paragraph"><strong>A cloud bill can tell you what you spent on GPUs.</strong> It&rsquo;s less helpful when finance asks which workload drove the increase, or when an engineer wants to know whether the cluster can handle another job without adding a node. A GPU can look spoken for at the device level while some of the capacity allocated to a workload goes unused.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Those are different problems to solve, even if they show up on the same line item.</p>
+
+
+<p><div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/LCMdOAUgzIg?si=wI5sz7ThP98faWzT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></p>
+
+
+<p class="wp-block-paragraph">At the <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon</a> conference in Salt Lake City, <em>The New Stack&rsquo;s</em> Matt Burns talked with CloudBolt CEO <a href="https://www.linkedin.com/in/adthomson7/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Alexander Thomson</a> and COO <a href="https://www.linkedin.com/in/yasminrajabi/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Yasmin Rajabi</a> about why growing AI infrastructure costs are getting more attention from executives and boards. </p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+<p><iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/45ff4c93-b9b2-48ac-a965-806d31e8537a?dark=true"></iframe></p>
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">A question that once stayed with the infrastructure team now comes with a deadline and, quite possibly, a calendar invite from the CFO. &ldquo;We have to be more efficient with what we&rsquo;re spending,&rdquo; Thomson told TNS.</p>
+
+
+
+<h2 id="h-follow-the-cost-to-the-pod" class="wp-block-heading">Follow the cost to the pod</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.cloudbolt.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CloudBolt</a> used KubeCon to announce <a href="https://www.cloudbolt.io/blog/kubecon-2026-ai-kubernetes-optimization/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">GPU optimization for Kubernetes</a>. Rajabi said the product collects pod-level usage metrics and maps them to cloud cost data at minute-level granularity. That lets platform engineers see which workloads are increasing spending, where GPU capacity goes unused, and how much power the GPUs draw. It also recommends changes, such as moving a workload to a different node type.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We map that back to the cloud cost so that you have per-pod accurate GPU cost,&rdquo; Rajabi said.</p>
+
+
+
+<p class="wp-block-paragraph">That detail changes the conversation with an application team. Instead of asking everyone to use fewer GPUs, an engineer can point to a workload and ask whether its current placement makes sense. If some jobs can run on another node type, that may free up scarce capacity for jobs that need it. </p>
+
+
+
+<p class="wp-block-paragraph">Our interview also covers CloudBolt&rsquo;s work to trace network and storage charges to individual containers, which can help explain why the bill keeps rising even when the GPU line looks steady.</p>
+
+
+
+<h2 id="h-a-cheaper-cluster-still-has-to-survive-monday-morning" class="wp-block-heading">A cheaper cluster still has to survive Monday morning</h2>
+
+
+
+<p class="wp-block-paragraph">Rajabi says recommendations start appearing within a few minutes of deploying CloudBolt&rsquo;s agent. Teams can preview changes before enabling automation. That matters because the same cluster can have workloads sitting on spare capacity and others already under strain. Rajabi describes a capability that detects CPU pressure so a team can give a workload more resources before it runs into trouble.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;When the agent does something wrong, do you have the failsafes, the automatic rollbacks, the pieces in place to govern that?&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The stakes go up when an agent can act on those recommendations. Thomson told TNS he&rsquo;d let an agent book a hotel, since he could rebook if things went sideways. A production outage offers considerably less flexibility. Rajabi framed the engineering question around what happens after a bad decision.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;When the agent does something wrong, do you have the failsafes, the automatic rollbacks, the pieces in place to govern that?&rdquo; Rajabi said.</p>
+
+
+
+<p class="wp-block-paragraph">The two discuss how policies can constrain recommendations and how an audit trail can help teams see what happened as they delegate more work. The same question applies in the other direction. If an agent can provision infrastructure, who sets its budget? CloudBolt sees that as part of a broader effort to govern what agents can do, which credentials they can use, and how they can communicate.</p>
+
+
+
+<p class="wp-block-paragraph">Watch the <strong>full interview</strong> on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack&rsquo;s</em> YouTube channel</a> for Rajabi&rsquo;s walkthrough of what platform engineers see after installing the tool, Thomson&rsquo;s take on when customers start seeing a return on AI spending, and their discussion of how to reclaim capacity while keeping enough headroom for the next rush.</p>
+<p>The post <a href="https://thenewstack.io/cloudbolt-gpu-cost-kubernetes/">CloudBolt wants to show which Kubernetes pods run up the GPU bill</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

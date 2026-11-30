@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><title>Move fast, don’t break 100 apps: Dan Garfield on keeping AI-powered coding on the rails</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/b1ec37cf-thumbnail-22-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/ai-coding-delivery-bottleneck/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/b1ec37cf-thumbnail-22-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Matt Burns speaks with Dan Garfield, VP of Open Source at Octopus Deploy, about improving software delivery, evolving GitOps practices, and managing the growing impact of AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/b1ec37cf-thumbnail-22.png" />
+<p class="wp-block-paragraph"><strong>An AI coding agent can give a product manager a working prototype</strong> before the next planning meeting. Which is great! But someone still has to decide whether any interactions make sense, the new features solve a problem, or &#8212; most importantly &#8212; whether the team can ship it safely.&nbsp;</p>
+
+
+<div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/qc94J4nL4qE?si=-9664fYiuk4ozpL_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+
+<p class="wp-block-paragraph">At Octopus Deploy, that&rsquo;s changing how product managers pitch new features. The company is asking them to bring a prototype in place of a written requirements document and keep refining how the feature works, says <a href="https://www.linkedin.com/in/dan-garfield" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dan Garfield</a>, its VP of Open Source. A developer can then take it the rest of the way to production.</p>
+
+
+<iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/4bb01878-9e88-4f7d-9db0-7e7ce8c718be?dark=true"></iframe>
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;The ultimate differentiator now seems to be care, attention to detail, and taste.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The ultimate differentiator now seems to be care, attention to detail, and taste,&rdquo; Garfield told <em>The New Stack&#8217;s</em> Matt Burns at <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon</a> this month in Salt Lake City. Their conversation moves from talking about a free tool that catches risky Argo CD configurations to a bigger question facing developers who use AI to write code. For example, what happens when the team can produce changes faster than it can verify and deliver them?</p>
+
+
+
+<h2 id="h-a-checkup-for-argo-cd" class="wp-block-heading">A checkup for Argo CD</h2>
+
+
+
+<p class="wp-block-paragraph">Garfield, an Argo CD maintainer, recalls a community member whose instance suddenly deleted 100 applications. They recovered quickly, but figuring out what happened took some digging. Two settings that were fine on their own could, together, let a network error trigger the deletions.</p>
+
+
+
+<p class="wp-block-paragraph">That&rsquo;s the sort of surprise <a href="https://octopus.com/docs/best-practices/self-hosted-octopus/disaster-recovery" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Octo Doctor</a>, a free, open-source tool announced at <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/argocon/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ArgoCon</a>, is meant to catch. It scans Argo CD configurations against a deterministic rule set drawn from years of maintenance and customer work. Its report explains what a setting could do and how to address it. Developers can run it from the command line, invoke it as a Claude skill, or add it to CI to catch risky pull-request changes.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;It&rsquo;s a tool that you can run using AI, but it gives you a deterministic output,&rdquo; Garfield told <em>TNS</em>.</p>
+
+
+
+<p class="wp-block-paragraph">The guidance leaves room for judgment. A team might have good reasons to keep a flagged configuration. The report lets developers weigh that choice with a clearer picture of what could go wrong. Ideally, they get to have that conversation before 100 applications make it for them.</p>
+
+
+
+<h2 id="h-when-the-bottleneck-moves-to-delivery" class="wp-block-heading">When the bottleneck moves to delivery</h2>
+
+
+
+<p class="wp-block-paragraph">In Garfield&rsquo;s account, more AI-assisted coding puts pressure on source control and then on CI as teams open and revise more pull requests. Once those changes pass CI, developers still need evidence that the software behaves correctly in an environment that resembles production. <a href="https://octopus.com/devops/continuous-delivery/continuous-delivery-platforms/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Octopus Deploy&rsquo;s continuous delivery platform</a> works with Argo CD and handles steps such as testing, approvals, and promotion from staging to production.</p>
+
+
+
+<p class="wp-block-paragraph">Garfield describes how those steps can work together. A short-lived environment gives a chance somewhere to run its tests. Staging provides another opportunity to validate it. A progressive rollout can expose a change to a small share of users, giving teams a chance to catch trouble and revert before it spreads. Policies can spell out which checks and approvals a production service requires, so developers have a repeatable path to release even as the volume of changes rises.</p>
+
+
+
+<p class="wp-block-paragraph">There&rsquo;s a parallel in how Garfield thinks about GitOps. When he helped write its principles, the group specified versioned, immutable storage. That leaves room to explore how OCI or a versioned database might handle heavier concurrent use while preserving an auditable history.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;There are things that we&rsquo;re going to have to continue to evolve to handle the scale and change rate,&rdquo; Garfield said.</p>
+
+
+
+<p class="wp-block-paragraph">Watch the full interview on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack</em>&rsquo;s YouTube channel</a> to hear Garfield explain how Argo maintainers use AI to triage and review pull requests, why he still wants predictable builds, and how one person used Google Sheets to do GitOps. They called it &ldquo;SheetOps.&rdquo;</p>
+<p>The post <a href="https://thenewstack.io/ai-coding-delivery-bottleneck/">Move fast, don’t break 100 apps: Dan Garfield on keeping AI-powered coding on the rails</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

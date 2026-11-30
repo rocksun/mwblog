@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><title>AWS Nitro Sandboxes give AI agents a place to run</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/d04814c1-thumbnail-25-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/aws-nitro-sandboxes-agents/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/d04814c1-thumbnail-25-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="n this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Frederic Lardinois speaks with Mike Stefaniak, senior manager of product for containers at AWS, about the evolving infrastructure requirements for agentic AI and other containerized workloads." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/d04814c1-thumbnail-25.png" />
+<p class="wp-block-paragraph"><strong>A coding agent has written a script and wants to run it.</strong> The script may do exactly what the developer asked. The next decision, though, belongs to humans.</p>
+
+
+
+<p class="wp-block-paragraph">The team building the system has to answer a slew of questions: Where should that code run? What should it be able to reach once it starts? </p>
+
+
+
+<p class="wp-block-paragraph">The script doesn&#8217;t get a vote.</p>
+
+
+
+<p class="wp-block-paragraph">At the recent <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon</a> conference in Salt Lake City, <em>The New Stack&rsquo;s</em> Frederic Lardinois asked AWS Senior Product Manager <a href="https://www.linkedin.com/in/mike-stefaniak/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Mike Stefaniak</a> what&rsquo;s keeping more teams from running agents in production. </p>
+
+
+<iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/3091db3b-435f-4299-afc2-5a07af9f6178?dark=true"></iframe>
+
+
+<p class="wp-block-paragraph">Stefaniak said he&rsquo;s seen a handful of large customers commit in a big way. Many others are still figuring out security and identity. <a href="https://aws.amazon.com/blogs/compute/nitro-sandboxes-hardware-isolation-for-every-eks-pod-ecs-task-and-ec2-workload/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AWS Nitro Sandboxes</a>, announced at the conference, address one part of that problem by giving developers an isolated place to run container workloads.</p>
+
+
+
+<h2 id="h-keep-the-image-change-where-it-runs" class="wp-block-heading">Keep the image, change where it runs</h2>
+
+
+
+<p class="wp-block-paragraph">Stefaniak describes Nitro Sandboxes as a way to bring the isolation of the Nitro hypervisor to multiple workloads within one <a href="https://aws.amazon.com/pm/ec2/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">EC2</a> instance. Each sandbox draws CPU and memory from the parent instance. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;You don&#8217;t have to change your container image.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">On <a href="https://aws.amazon.com/containers/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">EKS Auto Mode</a> or <a href="https://aws.amazon.com/ecs/managed-instances/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ECS Managed Instances</a>, Stefaniak says, a runtime configuration tells AWS to place the workload in a sandbox.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;You don&rsquo;t have to change your container image.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s important to a developer with an existing build pipeline who wants to change how a workload runs without rebuilding the application around a new packaging model. Teams operating standard EC2 instances can also use the sandboxes, Stefaniak says, with more setup to wire up the runtime.</p>
+
+
+
+<p class="wp-block-paragraph">The use case extends beyond agents. A SaaS provider might otherwise put customers on separate nodes or clusters to isolate their workloads. Stefaniak sees an opportunity to run multiple tenants on the same node while keeping their workloads isolated. That could mean fewer clusters to look after, a benefit that anyone who has spent an afternoon coordinating upgrades can appreciate.</p>
+
+
+
+<h2 id="h-decide-what-can-leave-the-sandbox" class="wp-block-heading">Decide what can leave the sandbox</h2>
+
+
+
+<p class="wp-block-paragraph">Stefaniak distinguishes between isolated and confidential modes. In confidential mode, he says, the parent instance can&rsquo;t inspect what&rsquo;s inside the sandbox. Attestation also opens up a distribution option for a software vendor or model provider. It can ship encrypted code or model artifacts to a customer and use policy to control where they can be decrypted and run.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Isolation is one piece of the puzzle when it comes to running agents.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A workload with no need for network access can run in a confidential sandbox configured without a network interface. An agent that needs to call a model or query a service raises a different set of questions.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Isolation is one piece of the puzzle when it comes to running agents,&rdquo; Stefaniak said.</p>
+
+
+
+<p class="wp-block-paragraph">Stefaniak identifies workload identity and egress controls as two other pieces. Teams need to decide what identity an agent uses and which destinations it can reach. He describes customers who want model calls to go through an approved gateway, where they can apply governance policies and track spending. AWS is exploring how to enforce that path, including a possible role for <a href="https://aws.amazon.com/marketplace/pp/prodview-b25gyv774ip44" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Envoy</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;I think the tipping point is close.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The interview also gets into what AWS contributed to Linux and containerd and why the company wants <a href="https://aws.amazon.com/blogs/compute/nitro-sandboxes-hardware-isolation-for-every-eks-pod-ecs-task-and-ec2-workload/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Nitro Sandboxes</a> to work with emerging open source orchestration projects. </p>
+
+
+
+<p class="wp-block-paragraph">Stefaniak says the integration with Agent Sandbox is already working and describes the Agent Substrate work as an early proof of concept. &ldquo;I think the tipping point is close,&rdquo; Stefaniak said.</p>
+
+
+
+<p class="wp-block-paragraph">Watch the <strong>full interview</strong> on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack&rsquo;s</em> YouTube channel</a> for Stefaniak&rsquo;s take on what would make teams comfortable moving agents into production, how SaaS developers might use the same isolation, and why some of the hardest work starts when an agent needs to reach outside its sandbox.</p>
+<p>The post <a href="https://thenewstack.io/aws-nitro-sandboxes-agents/">AWS Nitro Sandboxes give AI agents a place to run</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

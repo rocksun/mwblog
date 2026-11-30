@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><title>Confluent spent 3 months rewriting Kafka’s Java client in Rust with AI — and had to start over</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/028e7f98-getty-images-7ag-cmu7_fw-unsplash-1024x682.jpg">
+<link rel="canonical" href="https://thenewstack.io/confluent-kafka-rust-agents/"></head><body><article><img width="1024" height="682" src="https://cdn.thenewstack.io/media/2026/11/028e7f98-getty-images-7ag-cmu7_fw-unsplash-1024x682.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Person pushing a boulder up a steep hill" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/028e7f98-getty-images-7ag-cmu7_fw-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Confluent spent nearly three months using AI coding agents to translate Apache Kafka&#8217;s Java client into Rust. </strong>The engineers discarded their first implementation, uncovered performance problems that slipped past automated tests, and eventually settled on a multi-agent workflow they believe could keep non-Java clients in step with Kafka as it evolves.</p>
+
+
+
+<p class="wp-block-paragraph">The work, detailed Tuesday in a <a href="https://developer.confluent.io/blog/using-agentic-ai-to-create-non-java-clients" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">technical blog post</a> by Confluent principal engineer and Apache Kafka committer <a href="https://www.linkedin.com/in/andrewjschofield/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Andrew Schofield</a>, began with Anthropic&#8217;s Claude Opus 4.6 and progressed through several model upgrades. Confluent has since released its first generally available <a href="https://docs.confluent.io/kafka-clients/rust/current/overview.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Rust client</a> translated from Apache Kafka 4.4.0 alongside a preview of a new Python client.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The engineers applied 191 upstream Kafka commits representing several months of development to the translated codebase in less than two working days.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The engineers applied 191 upstream Kafka commits representing several months of development to the translated codebase in less than two working days. Confluent plans to build a continuous translation pipeline to keep its non-Java clients aligned with future Kafka releases.</p>
+
+
+
+<h2 id="h-kafka-s-java-client-problem" class="wp-block-heading">Kafka&rsquo;s Java client problem</h2>
+
+
+
+<p class="wp-block-paragraph">Apache Kafka provides only a Java client, yet Confluent Cloud handles nearly as many connections from non-Java clients. Confluent&#8217;s existing non-Java clients rely on librdkafka, whose threading and memory management differ from the Java implementation.</p>
+
+
+
+<p class="wp-block-paragraph">With more than 100 active Kafka contributors and typically more than 20 Kafka Improvement Proposals per release, Confluent wants to derive its non-Java clients directly from the Java source through AI-assisted translation and maintain feature parity through a shared Rust core.</p>
+
+
+
+<h2 id="h-three-agents-one-translation" class="wp-block-heading">Three agents, one translation</h2>
+
+
+
+<p class="wp-block-paragraph">Two engineers each devoted about 75% of their time to the experiment. Within two weeks, they had a working Rust producer without secure connections. TLS and authentication followed by week four, and a basic consumer was running by week six.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">After several weeks, the team scrapped its original translation and started over with more specific instructions.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The agents frequently turned to engineers for guidance on Kafka&#8217;s architecture. After several weeks, the team scrapped its original translation and started over with more specific instructions.</p>
+
+
+
+<p class="wp-block-paragraph">Under Confluent&#8217;s translation workflow, a Project Manager agent coordinates the Actor and Critic. Engineers approve both milestone and phase plans and weigh in on architectural decisions, such as mapping Java threads to Tokio tasks.</p>
+
+
+
+<p class="wp-block-paragraph">The Actor and Critic communicate through Git. The Actor commits translated code and addresses the Critic&#8217;s findings until no further issues are raised. Schofield says the review cycle typically takes about five iterations.</p>
+
+
+
+<h2 id="h-when-tests-pass-anyway" class="wp-block-heading">When tests pass anyway</h2>
+
+
+
+<p class="wp-block-paragraph">Although the generated code passed the translated Kafka tests, performance testing revealed a sleep operation on every iteration of the networking loop.</p>
+
+
+
+<p class="wp-block-paragraph">Confluent subsequently refined its translation instructions to specify the intended behavior rather than rely solely on the original source code and translated tests. Passing tests alone was insufficient to <a href="https://thenewstack.io/ship-code-without-verification/" class="local-link">verify the quality of agent-generated code</a>.</p>
+
+
+
+<p class="wp-block-paragraph">While the agents translated the code, engineers worked with Rust experts to design interfaces that preserved Kafka compatibility without imposing Java conventions on Rust developers. The team went through six candidate designs to ensure the Rust core could handle timeouts without interfering with signal handling in other language runtimes.</p>
+
+
+
+<h2 id="h-toward-continuous-kafka-translation" class="wp-block-heading">Toward continuous Kafka translation</h2>
+
+
+
+<p class="wp-block-paragraph">When Apache Kafka 4.4.0 came out, the team opted to bring its existing Rust implementation up to date instead of starting from scratch. It took less than two working days to incorporate 191 upstream commits.</p>
+
+
+
+<p class="wp-block-paragraph">Confluent has yet to show whether it can keep multiple client implementations in sync as Kafka evolves or how much work engineers will need to do along the way. Schofield expects the continuous translation pipeline to begin doing that work in mid-2027.</p>
+
+
+
+<p class="wp-block-paragraph">The source code is available under the <a href="https://github.com/confluentinc/kafka-clients/tree/master/rust" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Apache License 2.0</a>. While Confluent joins a <a href="https://thenewstack.io/github-copilot-anthropic-rust-migration/" class="local-link">broader wave of agent-driven Rust rewrites</a>, its goal is to maintain the translated code over successive Kafka releases.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Getting code quickly was only the beginning; making it useful across languages was the real engineering work.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Getting code quickly was only the beginning; making it useful across languages was the real engineering work,&rdquo; Schofield wrote.</p>
+<p>The post <a href="https://thenewstack.io/confluent-kafka-rust-agents/">Confluent spent 3 months rewriting Kafka’s Java client in Rust with AI — and had to start over</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

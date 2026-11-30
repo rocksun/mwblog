@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head><title>JetBrains’ latest Mellum coding model uses 45% fewer tokens. It got there by not thinking.</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/1381c9a4-vecto-vecto-oysxhuljwhq-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/jetbrains-mellum2-1-instruct-coding-model/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/1381c9a4-vecto-vecto-oysxhuljwhq-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of a pile of tokens." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/1381c9a4-vecto-vecto-oysxhuljwhq-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><a href="https://www.jetbrains.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">JetBrains</a> has launched a new variant of its open source coding model, one designed to tackle quick code edits, tool calls and all the smaller tasks that AI coding agents perform in the course of solving bigger problems.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Mellum2.1 Instruct</a>, as it&#8217;s called, is the latest installment in JetBrains&#8217; in-house coding model lineup. The original Mellum, which <a href="https://blog.jetbrains.com/blog/2024/10/22/introducing-mellum-jetbrains-new-llm-built-for-developers/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">debuted back in 2024</a>, was a proprietary model built specifically for low-latency code completion in JetBrains&#8217; IDEs. </p>
+
+
+
+<p class="wp-block-paragraph">Then in June this year, <a href="https://thenewstack.io/jetbrains-mellum2-open-source-coding-model/" class="local-link">JetBrains introduced Mellum2</a>, a more versatile, 12-billion-parameter mixture-of-experts (MoE) model released under an Apache 2.0 license in both reasoning (Thinking) and non-reasoning (Instruct) variants. While Mellum2 was trained to handle individual coding tasks and tool calls, the next iteration would focus more specifically on how agents operate across entire code repositories.</p>
+
+
+
+<p class="wp-block-paragraph">That came <a href="https://blog.jetbrains.com/ai/2026/10/mellum2-1-gets-to-work-a-fast-open-model-for-coding-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">last month with Mellum2.1 Thinking</a>, which retained the same underlying architecture as Mellum2, but with an additional stage of reinforcement learning (RL) in which the model learned to navigate repositories, use shell and file tools, and make changes that would pass hidden tests.</p>
+
+
+
+<p class="wp-block-paragraph">With Mellum2.1 Instruct, JetBrains is now extending that same repository-level training to its non-reasoning model, which generates answers without an explicit chain-of-thought. As with its Thinking sibling, the company used Nvidia&#8217;s open source <a href="https://docs.nvidia.com/nemo/rl/0.7.0/index.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NeMo RL</a> and <a href="https://docs.nvidia.com/nemo/megatron-bridge/latest/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NeMo Megatron-Bridge</a> libraries to train the model using infrastructure capable of running 10,000 sandboxes concurrently.</p>
+
+
+
+<p class="wp-block-paragraph">The result is a leaner coding model fine-tuned for speed and token efficiency, capable of handling many of the same agentic tasks as its Thinking counterpart, with about half the token consumption, according to JetBrains&#8217; testing.</p>
+
+
+
+<h2 id="h-the-cost-of-overthinking" class="wp-block-heading">The cost of overthinking</h2>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a> published on Wednesday, <a href="https://www.linkedin.com/in/gleb-ingman/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Gleb Ingman</a>, who works on the Mellum model team at JetBrains, notes that Mellum2.1 Instruct was built specifically for &#8220;sub-agents, tool loops, and chat.&#8221; </p>
+
+
+
+<p class="wp-block-paragraph">In real terms, this means that while Mellum2.1 Thinking is better suited to investigative tasks such as diagnosing why a unit test is failing, much of a coding agent&#8217;s day-to-day work involves more straightforward operations, such as modifying a few lines of code or retrieving information from a codebase. It&#8217;s these kinds of tasks that Mellum2.1 Instruct is geared toward, either operating independently or handling assignments delegated to it by a more powerful model.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Every extra thinking token adds to the time you&rsquo;re waiting.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;In these cases, reasoning adds time and computing resources without adding quality,&#8221; Ingman writes. &#8220;This is especially true when the model runs locally &#8212; every extra thinking token adds to the time you&rsquo;re waiting.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Indeed, in the wake of the Thinking release, Ingman says that JetBrains fielded numerous requests from developers running models locally for a less verbose alternative capable of handling &#8220;moderately hard tasks.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">In its own benchmarking, JetBrains pits Mellum2.1 Instruct against the previous <a href="https://huggingface.co/JetBrains/Mellum2-12B-A2.5B-Instruct" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Mellum2 Instruct model</a>, as well as Alibaba&#8217;s <a href="https://huggingface.co/Qwen/Qwen3.5-9B" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Qwen3.5 9B</a> and <a href="https://huggingface.co/google/gemma-4-E4B-it" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Google&#8217;s Gemma 4 E4B</a>, with reasoning disabled in both competing models. The six benchmarks cover agentic coding, multilingual code generation, tool use, instruction following and mathematical problem-solving.</p>
+
+
+
+<p class="wp-block-paragraph">Mellum2.1 Instruct doubled its predecessor&#8217;s score on SWE-bench Verified, which measures a model&#8217;s ability to resolve real-world software issues, jumping from 20.2% to 40.4%. It also outperformed all three models on the MultiPL-E code generation benchmark and broadly matched Qwen3.5 9B on ToolHop, which evaluates multi-step tool use.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/11/9435507b-benchmarkoverview-1024x768.webp" alt="Mellum2.1 Instruct vs Thinking: Benchmark overview" class="wp-image-22844655"/><figcaption class="wp-element-caption"><em>Mellum2.1 Instruct: Comparative benchmark performance</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Qwen3.5 9B, it&#8217;s worth noting, still came out ahead on SWE-bench Verified, scoring 49.8%. However, JetBrains points to Mellum&#8217;s MoE architecture, which activates just 2.5 billion of its 12 billion parameters for each token. According to the company&#8217;s earlier testing, this enables Mellum2.1 to generate tokens around 1.4 times as fast as Qwen3.5 9B for individual requests and 1.8 times as fast under load.</p>
+
+
+
+<p class="wp-block-paragraph">Perhaps more pertinent to this particular release, though, is how Mellum2.1 Instruct compares with its Thinking sibling in terms of token generation. In JetBrains&#8217; agentic coding tests, the new model generated an average of 5,600 tokens per task, compared with 10,100 for Thinking &#8212; a reduction of 45%.</p>
+
+
+
+<p class="wp-block-paragraph">When tokens associated with tool calls were excluded, that reduction rose to 73%.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/11/0acdb4c4-tokensgeneratedpertask-1024x768.webp" alt="Mellum2.1 Instruct vs Thinking: Tokens per task" class="wp-image-22844656"/><figcaption class="wp-element-caption"><em>Mellum2.1 Instruct vs Thinking: Tokens per task</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">There are trade-offs, of course. While the two variants perform almost equally well on SWE-bench Verified, the gap widens on benchmarks that draw on competitive programming and mathematics competitions.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;On hard algorithmic and math problems, such as those in LiveCodeBench and AIME, thinking is crucial, and so Mellum2.1 Thinking remains the better choice,&#8221; Ingman writes.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;On hard algorithmic and math problems&#8230;. thinking is crucial, and so Mellum2.1 Thinking remains the better choice.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Mellum2.1 Instruct is available on Hugging Face under an Apache 2.0 license, including a GGUF version for running the model locally on hardware with limited memory. JetBrains is also releasing a multi-token prediction (MTP) head alongside the model, which predicts multiple tokens ahead to accelerate generation by up to 1.8 times, according to the company.</p>
+
+
+
+<h2 id="h-a-model-for-the-multi-agent-era" class="wp-block-heading">A model for the multi-agent era</h2>
+
+
+
+<p class="wp-block-paragraph">Mellum2.1 Instruct arrives as JetBrains increasingly focuses its core developer tools on agent orchestration. In September, the company <a href="https://thenewstack.io/jetbrains-air-agents-ide/" class="local-link">introduced a revamped version of Air</a>, its development environment for working with multiple coding agents. JetBrains has also been expanding the capabilities of Junie, the <a href="https://blog.jetbrains.com/junie/2025/01/meet-junie-your-coding-agent-by-jetbrains/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">coding agent it launched last year</a>, with a renewed <a href="https://thenewstack.io/jetbrains-junie-local-agent/" class="local-link">emphasis on local execution</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">As developers delegate more work to agents, and those agents in turn delegate tasks to other agents, there is clear scope for using different models according to the complexity of the job at hand.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">As developers delegate more work to agents, and those agents in turn delegate tasks to other agents, there is clear scope for using different models according to the complexity of the job at hand. A more token-efficient model such as Mellum2.1 Instruct, therefore, could help keep inference costs and latency in check across such a system.</p>
+
+
+
+<p class="wp-block-paragraph">Whether JetBrains intends to deploy Mellum2.1 Instruct in its own agentic products, such as Air or Junie, remains unclear.</p>
+<p>The post <a href="https://thenewstack.io/jetbrains-mellum2-1-instruct-coding-model/">JetBrains&#8217; latest Mellum coding model uses 45% fewer tokens. It got there by not thinking.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

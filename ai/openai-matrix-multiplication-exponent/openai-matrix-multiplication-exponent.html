@@ -1,0 +1,115 @@
+<!DOCTYPE html><html><head><title>OpenAI claims to have solved a 57-year-old math problem at the heart of AI computation</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/91f0c755-getty-images-anlxx3-ywe8-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/openai-matrix-multiplication-exponent/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/91f0c755-getty-images-anlxx3-ywe8-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract matrix grid" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/91f0c755-getty-images-anlxx3-ywe8-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>OpenAI claims to have solved a problem that has occupied theoretical computer scientists since 1969.</strong> In a preprint published Tuesday on GitHub, the company presents a lower bound for the exponent of square matrix multiplication that matches the upper bound of 2.25 it reported in October.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">OpenAI claims to have solved a problem that has occupied theoretical computer scientists since 1969.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">If the proof holds, developers working on numerical libraries and AI infrastructure will know where the mathematical limit lies and can focus on other ways to improve performance.</p>
+
+
+
+<p class="wp-block-paragraph">The paper is one of <a href="https://github.com/openai/math/blob/main/history.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">nine manuscripts OpenAI released Tuesday</a>, seven of which apply a new geometric theory of tensors to problems in arithmetic complexity and combinatorics.</p>
+
+
+
+<h2 id="h-bounding-the-exponent-at-2-25" class="wp-block-heading">Bounding the exponent at 2.25</h2>
+
+
+
+<p class="wp-block-paragraph">In 1969, <a href="https://en.wikipedia.org/wiki/Volker_Strassen" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Volker Strassen</a> showed that two n &times; n matrices could be multiplied with an arithmetic exponent below three, prompting researchers to see how close they could get to two.</p>
+
+
+
+<p class="wp-block-paragraph">The previous record was approximately 2.371 before OpenAI claimed an upper bound of 2.25 over the complex numbers in an <a href="https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">October 2 preprint</a>.</p>
+
+
+
+<h2 id="h-independent-researchers-weigh-in" class="wp-block-heading">Independent researchers weigh in</h2>
+
+
+
+<p class="wp-block-paragraph">Researchers Mahmut Levent Do&#287;an, Vladimir Lysikov, Keiya Sakabe, and Michael Walter from LMU Munich in Germany published their own <a href="https://arxiv.org/abs/2611.09716" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">exposition of the proof</a> earlier this month.</p>
+
+
+
+<p class="wp-block-paragraph">The researchers arrived at the same upper bound over arbitrary fields by substituting a variant of the tensor value introduced by IBM researchers Don Coppersmith and Shmuel Winograd for the spectral points used in OpenAI&#8217;s original proof.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">OpenAI approaches the problem through a computational lower bound for determining whether the entries in several independent lists are distinct.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In Tuesday&#8217;s 111-page manuscript, &#8220;The matrix multiplication exponent is nine fourths,&#8221; OpenAI approaches the problem through a computational lower bound for determining whether the entries in several independent lists are distinct.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">companion paper on tensor geometry</a>, OpenAI develops the mathematical framework for its argument that bringing the exponent below 2.25 would allow certain tensor networks to be compressed in violation of the lower bound for the distinctness problem.</p>
+
+
+
+<p class="wp-block-paragraph">The authors put the lower bound for multiplying two n &times; n matrices at &lceil;n&sup2;&middot;&sup2;&#8309;/2&rceil; nonscalar multiplications or divisions in a formal arithmetic circuit, even if linear operations are free and for any n &ge; 2.</p>
+
+
+
+<h2 id="h-what-lean-actually-verifies" class="wp-block-heading">What Lean actually verifies</h2>
+
+
+
+<p class="wp-block-paragraph">OpenAI released a Lean formalization alongside the manuscript as developers explore AI-assisted <a href="https://thenewstack.io/leanstral-formal-verification-code/" class="local-link">formal verification</a> in software engineering.</p>
+
+
+
+<p class="wp-block-paragraph">The LMU Munich researchers also published their own <a href="https://github.com/qit-lmu/omega" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Lean formalization</a> of the upper-bound proof in November. Their implementation establishes the bound in terms of asymptotic tensor rank but does not formalize the arithmetic computational model discussed in their paper.</p>
+
+
+
+<p class="wp-block-paragraph">One limitation noted in OpenAI&#8217;s documentation is that the Lean proofs cover formal polynomial identities over arbitrary fields using division-free arithmetic programs. The lower bound for circuits that permit division has not been formalized in Lean as part of this release.</p>
+
+
+
+<p class="wp-block-paragraph">In OpenAI&#8217;s <a href="https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Lean source code</a>, the square exponent theorem relies on two imported theorems that connect the formal arithmetic model to the matrix multiplication exponent.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI presents an exact formula for rectangular matrix multiplication exponents and puts the dual exponent at 0.5, which would mean that multiplying an n &times; n matrix by an n &times; &lceil;n&#7511;&rceil; matrix has an arithmetic exponent of two for values of t between zero and 0.5.</p>
+
+
+
+<p class="wp-block-paragraph">On October 7, OpenAI <a href="https://github.com/openai/math/blob/main/history.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">withdrew three manuscripts and revised 14 others</a>. The withdrawals followed the discovery of a sign error in a paper on algebraic geometry that invalidated a construction used in two dependent papers. None of the three concerned matrix multiplication.</p>
+
+
+
+<h2 id="h-gpu-performance-in-practice" class="wp-block-heading">GPU performance in practice</h2>
+
+
+
+<p class="wp-block-paragraph">The rectangular matrix multiplication results are worth a closer look considering how much activation matrix dimensions vary with batch size and token count in transformer workloads.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Given the different computational demands of prefill and autoregressive decoding, the rectangular exponent may be a more useful result for inference optimization than the square exponent of 2.25.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Given the different computational demands of prefill and autoregressive decoding, the rectangular exponent may be a more useful result for inference optimization than the square exponent of 2.25.</p>
+
+
+
+<p class="wp-block-paragraph">GPU utilization also depends on implementation. Nvidia&#8217;s <a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">GEMM performance documentation</a> explains how larger tiles can improve data reuse while leaving fewer thread blocks available to keep the GPU busy.</p>
+
+
+
+<p class="wp-block-paragraph">Any claims about lower training or inference costs will have to wait until researchers can benchmark new algorithms against existing <a href="https://thenewstack.io/nvidia-wants-more-programming-languages-to-support-cuda/" class="local-link">CUDA implementations</a> at production matrix sizes and precisions.</p>
+<p>The post <a href="https://thenewstack.io/openai-matrix-multiplication-exponent/">OpenAI claims to have solved a 57-year-old math problem at the heart of AI computation</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

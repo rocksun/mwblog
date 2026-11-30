@@ -1,0 +1,135 @@
+<!DOCTYPE html><html><head><title>Vercel will make AI providers prove they don’t keep prompts. Here’s why it matters for developers.</title>
+<meta name="author" content="Luke James"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/366bd3b9-alex-shuper-nacmb7m2rhi-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/vercel-audited-zdr-inference/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/366bd3b9-alex-shuper-nacmb7m2rhi-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Pixelated 3D mouse cursors and pointing hands piled in a dense layer, evoking AI prompts routed across inference providers" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/366bd3b9-alex-shuper-nacmb7m2rhi-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Since April, developers using Vercel&rsquo;s AI Gateway have been able to request</strong> provider-level zero data retention (ZDR). Vercel says its existing provider-level ZDR routing relies on providers&rsquo; policies and agreements with the company; the new tier adds a requirement for published independent audits.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">On Monday, <a href="https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vercel announced Audited ZDR</a>, a tier that will admit providers only after independent security firms test their retention claims against their code, infrastructure, and live traffic and publish the reports. Vercel says a planned team-wide toggle will restrict routing and failover to providers with qualifying published audits. The announcement does not give a separate general-availability date for the toggle.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel says launch partners <a href="https://www.baseten.co/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Baseten</a>, <a href="https://modal.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Modal</a>, and <a href="https://www.wafer.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Wafer</a> have begun their audits, with reports expected by December 8. Each provider will enter the tier once its qualifying report is published.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The announcement follows research published November 19 by industrial cybersecurity firm <a href="https://www.dragos.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dragos</a>, which sent about 2 million prompts containing trackable credentials and URLs to AI services. Vercel&rsquo;s announcement does not cite that research. On Sunday, OpenRouter said it&#8217;d removed three providers and stripped 125 endpoints of their ZDR eligibility as a result.</p>
+
+
+
+<h2 id="h-singing-like-a-canary" class="wp-block-heading">Singing like a canary</h2>
+
+
+
+<p class="wp-block-paragraph">Dragos&rsquo;s prompts carried canary tokens: AWS keys (real ones, tied to empty, fully logged accounts) and unique links that alert whoever planted them when they&rsquo;re subsequently used. The company says that data from &ldquo;at least three AI providers was exposed,&rdquo; and none of the three knew until Dragos told them.&nbsp;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The company says that data from &#8216;at least three AI providers was exposed,&#8217; and none of the three knew until Dragos told them.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Dragos also reported cases in which privacy settings appeared not to be honored. </p>
+
+
+
+<p class="wp-block-paragraph">According to Chief Research Officer <a href="https://www.linkedin.com/in/hdmoore/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">HD Moore</a>, an unnamed Chinese AI lab&rsquo;s systems fetched unique URLs from more than half the prompts sent to its models between July and October, including roughly two-thirds of requests marked for no data collection or ZDR. Moore attributes such failures to deliberate practices or processing bugs; those findings do not establish that every provider ignores ZDR settings.</p>
+
+
+
+<p class="wp-block-paragraph">Routers can add further intermediaries between an application and the provider running a model, complicating the task of tracing where prompts go. &ldquo;Some routers are open marketplaces where the seller with the lowest price gets the request,&#8221; Moore writes, and a privacy flag &ldquo;only binds the first hop.&rdquo;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Vercel has also offered free stealth models, including <a href="https://vercel.com/changelog/cat-jam-is-now-available-in-stealth-for-free-on-ai-gateway" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Cat Jam</a>, but its announcement explicitly said ZDR was unavailable and prompts could be retained for safety reasons.</p>
+
+
+
+<p class="wp-block-paragraph">OpenRouter, <a href="https://thenewstack.io/stripe-acquires-openrouter-tokens/" class="local-link">which Stripe agreed to buy in August</a>, published a notice Sunday. It says it off-boarded three providers, pulled 125 endpoints from ZDR eligibility (some purely as a precaution), and notified affected customers. <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">The notice</a> does not identify the three off-boarded providers. It separately links to statements from Atlas Cloud, Novita, Phala, and Together, without identifying them as the three removed providers. </p>
+
+
+
+<p class="wp-block-paragraph">OpenRouter says the findings did not show a breach or unauthorized access of OpenRouter itself. The providers&rsquo; statements describe different issues: <a href="https://www.atlascloud.ai/blog/ai-updates/security-and-privacy-commitment" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Atlas Cloud</a> and <a href="https://novita.ai/blog/minimax-requests-privacy-notice/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Novita</a> discuss upstream MiniMax request handling, while <a href="https://phala.com/posts/phala-november-preliminary-incident-report" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Phala</a> and <a href="https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Together</a> describe security incidents.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">It&rsquo;s also planning to run its own Dragos-style canary tests, &ldquo;adapting the researchers&#8217; testing approach so we can run these checks on an ongoing basis,&rdquo; and will require validation before any endpoint gets ZDR status back.&nbsp;</p>
+
+
+
+<h2 id="h-receipts-not-promises" class="wp-block-heading">Receipts, not promises</h2>
+
+
+
+<p class="wp-block-paragraph">In its Audited ZDR announcement, Vercel says contracts and self-attestation aren&rsquo;t enough for proprietary code or regulated data. It asks, among other things, whether prompts end up in debug logs or crash dumps, and whether support tools can find them. Vercel presents Audited ZDR as the next step after April&rsquo;s team-wide ZDR and its own ISO/IEC 42001:2023 certification.&nbsp;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Vercel says contracts and self-attestation aren&#8217;t enough for proprietary code or regulated data.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">An audit would cover everything from request logs, traces, and crash dumps to prompt caches and support tools. The audit would also cover any training, fine-tuning, or eval datasets. To qualify for the audited tier, a provider must also demonstrate that ZDR requests do not fail over to non-ZDR endpoints, tools, or features.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Auditors review the provider&rsquo;s serving-path source code and infrastructure configuration, then send marked prompts through the gateway and search logging, caching, and storage systems for traces. Published reports must disclose exceptions and fix status, with redactions limited to exploit detail.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://vercel.com/changelog/ai-gateway-now-runs-canary-zdr-audits" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vercel is also running its own canaries</a>. The gateway creates unique URLs connected to a model, slips them into ZDR-flagged prompts, and logs any request that comes back.&nbsp;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Any request to a canary URL triggers an investigation into the provider and model involved,&rdquo; a Vercel spokesperson tells <em>The New Stack</em>.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Any request to a canary URL triggers an investigation into the provider and model involved,&rdquo; a Vercel spokesperson tells <em>The New Stack</em>, though &ldquo;a URL fetch does not by itself establish that a provider retained data.&rdquo;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The canaries have limits, and Vercel says so: they can&rsquo;t detect prompts written to disk and never read. Independent audits examine a provider&rsquo;s systems at a point in time; canaries add monitoring between audits. Neither should be presented as an unconditional guarantee against future breaches.</p>
+
+
+
+<h2 id="h-where-your-prompts-end-up" class="wp-block-heading">Where your prompts end up</h2>
+
+
+
+<p class="wp-block-paragraph">Teams can already use ZDR either <a href="https://vercel.com/docs/ai-gateway/security-and-compliance/zdr" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">per request</a> (<code>zeroDataRetention: true in providerOptions.gatewa<strong>y</strong></code>) or through the team-wide setting, which costs $0.10 per 1,000 requests. Both require a Pro or Enterprise plan or purchased AI Gateway credits. The planned Audited ZDR tier would further restrict routing to providers with qualifying published audits. Its announcement does not specify a separate surcharge. </p>
+
+
+
+<p class="wp-block-paragraph">Existing ZDR also has scope limits: provider-run tools and short-lived prompt caches can be treated differently under provider policies, so teams should check what their chosen route covers.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">With open-weight models, the inference host may be a different company from the model developer, so teams need to check who actually processes their requests; open-weight models <a href="https://thenewstack.io/open-weight-anthropic-spend/" class="local-link">handled 56% of tokens on Vercel&rsquo;s gateway in August</a>.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Coding agents add another potential exposure: their requests can include credentials and other sensitive material available in their context. Dragos recommends choosing upstream providers explicitly rather than accepting a router&rsquo;s default pool.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Dragos also recommends planting canaries as an additional detection measure. Separately, Vercel&rsquo;s gateway offers routing controls: teams can filter routing by the country where a provider&rsquo;s parent company is headquartered, or pin inference to the US, Europe, Australia, or Japan. Provider headquarters and inference location are separate controls.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Vercel&rsquo;s announcement does not name the firms auditing the three launch partners, though each report is to be published under its auditor&rsquo;s name. Each provider &ldquo;engages an independent security firm to run the audit,&rdquo; the spokesperson said.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The firm then tests the provider&rsquo;s zero data retention policy across the serving path for every model, endpoint, feature, and tool that handles AI Gateway traffic.&rdquo; The announcement does not specify when other existing ZDR providers might join the audited tier. Providers engage the independent firms; Vercel is not describing audits conducted by its own staff.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Vercel says it expects the launch partners&rsquo; audit reports by December 8. That is an expected report-publication date, rather than a confirmed general-availability date for the entire tier.&nbsp;</p>
+<p>The post <a href="https://thenewstack.io/vercel-audited-zdr-inference/">Vercel will make AI providers prove they don&#8217;t keep prompts. Here&#8217;s why it matters for developers.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

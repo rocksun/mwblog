@@ -1,0 +1,277 @@
+<!DOCTYPE html><html><head><title>As MCP turns two, Claude gets Skills over MCP and better support for long-running tasks</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/03/2777d715-img_2911-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/mcp-skills-tasks-claude/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/03/2777d715-img_2911-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/03/2777d715-img_2911-scaled.jpg" />
+<p class="wp-block-paragraph">Anthropic on Tuesday marked the <a href="https://thenewstack.io/wp-admin/post.php?post=22844591&amp;action=edit" class="local-link">second anniversary</a> of the Model Context Protocol (MCP) by bringing support for skills, long-running tasks, and file uploads over MCP to Claude.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://modelcontextprotocol.io/extensions/skills/overview" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Skills over MCP</a>, which lets MCP servers publish skills alongside their tools, is now available in public beta, while Tasks, which&nbsp;<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">first landed in Claude Code</a>&nbsp;as a beta in October, and Elicitation are now generally available. File uploads will roll out soon.</p>
+
+
+
+<p class="wp-block-paragraph">All three are meant to help agents work more autonomously and for longer stretches of time, which, according to the protocol&#8217;s maintainers, is also where the project focused much of its second year. In its announcement, Anthropic says these features let Claude treat an MCP server more like another agent that it can learn from and delegate work to.</p>
+
+
+
+<p class="wp-block-paragraph">Den Delimarsky, a lead maintainer of MCP at Anthropic, tells The New Stack, &#8220;You have long-running tasks, you have events, you have file uploads and downloads, you have skills over MCP, and all of them working together now enable a completely different spectrum of scenarios.&#8221;</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="913" src="https://cdn.thenewstack.io/media/2026/11/32b12756-mcp-timeline-1024x913.png" alt="" class="wp-image-22844599"/><figcaption class="wp-element-caption">Credit: MCP project.</figcaption></figure>
+
+
+
+<h3 id="h-from-early-adoption-to-agents" class="wp-block-heading">From early adoption to agents</h3>
+
+
+
+<p class="wp-block-paragraph">When Anthropic&nbsp;<a href="https://www.anthropic.com/news/model-context-protocol" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">first launched MCP</a>&nbsp;in November 2024, it wasn&#8217;t clear whether the protocol would pan out, says David Soria Parra, who co-created MCP at Anthropic and remains one of its lead maintainers. That first year was mostly about adoption, he says.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic says the MCP SDKs now see more than 700 million downloads per month (up from the&nbsp;<a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">400 million it reported in July</a>) and that there are now more than 10,000 MCP connectors for Claude.&nbsp;<a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">claude</a></p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s no secret that MCP saw an impressive adoption curve, and by its first birthday, it had become clear that there was a need for an open protocol, but also that it still had a lot of pain points, especially for companies that deployed it in production at scale.</p>
+
+
+
+<p class="wp-block-paragraph">In reaction to this, the MCP team released the&nbsp;<a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">2026-07-28 version of the spec</a>&nbsp;earlier this year, which&nbsp;<a href="https://thenewstack.io/mcp-release-candidate-rewrite/" class="local-link">removed sessions from the protocol</a>&nbsp;and made it stateless &mdash; and with that, a lot easier to run behind a standard load balancer, for example.</p>
+
+
+
+<p class="wp-block-paragraph">At the same time, Claude Code also kept getting more popular, and it became clear that the industry wanted agents, Soria Parra says. MCP, though, had launched without any primitives built specifically for agents. But as Soria Parra notes, that is part of the development philosophy behind MCP.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;MCP never tries to predict where the future goes, but tries to pick up people where they currently are, which is why we did not have agentic primitives from the very beginning, but just tools and resources,&#8221; Soria Parra tells The New Stack.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/f6ad4a03-agntcon-mcpcon-amsterdam-1024x683.jpg" alt="" class="wp-image-22844600"/><figcaption class="wp-element-caption">Anthropic&#8217;s David Soria Parra at AGNTCon+MCPCon Europe 2026. Credit: AAIF. </figcaption></figure>
+
+
+
+<h3 id="h-building-for-autonomous-agents" class="wp-block-heading">Building for autonomous agents</h3>
+
+
+
+<p class="wp-block-paragraph">Now, however, agents are everywhere and the MCP community is reacting to that.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We&#8217;ve seen in the past year the world shift from the expectation that somebody&#8217;s always in front of the keyboard to a world where agents are now autonomously doing things,&#8221; Delimarsky says.</p>
+
+
+
+<p class="wp-block-paragraph">When MCP first launched, for example, its authorization flow still assumed that a user would be there to always click a consent button. That&#8217;s not the case now that agents have become widely used. With the&nbsp;<a href="https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Enterprise-Managed Authorization extension</a>, which the MCP team worked on with Okta and others, admins can now authorize an MCP server once for all of their users.</p>
+
+
+
+<p class="wp-block-paragraph">The team is now also working on the Workload Authorization Grant (WAG), Delimarsky says, a standard for agents that need to access third-party services on their own.</p>
+
+
+
+<p class="wp-block-paragraph">Like most of the recent additions to MCP, this work didn&#8217;t start with the maintainers deciding what they wanted to build, he says: &#8220;It actually comes from real industry needs that we see shifting.&#8221;</p>
+
+
+
+<h3 id="h-long-running-tasks-and-elicitation" class="wp-block-heading">Long-running tasks and Elicitation</h3>
+
+
+
+<p class="wp-block-paragraph">Among the MCP features that are now generally available in Claude are&nbsp;<a href="https://modelcontextprotocol.io/extensions/tasks/overview" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Tasks</a>&nbsp;and&nbsp;<a href="https://thenewstack.io/how-elicitation-in-mcp-brings-human-in-the-loop-to-ai-tools/" class="local-link">Elicitation</a>. Tasks allow an MCP server to start a long-running job in the background and then report back when it&#8217;s done, while Elicitation lets the server pause and ask the user for input.</p>
+
+
+
+<p class="wp-block-paragraph">Developers have been asking for a way to handle these long-running operations for quite a while, Soria Parra says. &#8220;People effectively use MCP servers not just to provide tools that are singular actions, but effectively expose full-on agents.&#8221;</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="488" src="https://cdn.thenewstack.io/media/2026/11/e9d742ce-screenshot-2026-11-24-at-9.43.06-am-1024x488.png" alt="" class="wp-image-22844593"/><figcaption class="wp-element-caption">Credit: Anthropic.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">This means a developer in Claude Code could, for example, ask an MCP server to investigate a failing CI run. The agent on the other side might then work on this for a few hours, and once it&#8217;s done, the chat session pops back open with the answer.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s also closer to how people tend to work with each other, Soria Parra argues, since they usually kick something off and then wait for the work to get done &#8220;rather than just always sitting there and interacting with something.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Quite a few companies already use Tasks internally, where they control their own harnesses, he says, and he expects that usage will pick up now that Claude supports the feature. ZoomInfo, for example, uses Tasks for account and contact research jobs that previously took users several prompts, Anthropic says.</p>
+
+
+
+<p class="wp-block-paragraph">Servers will mostly use Elicitation to get a user&#8217;s approval, through a form or a link, before they do something that costs money or can&#8217;t easily be undone. Supabase, for example, now confirms the cost with the user before it creates a paid project, while GitHub asks users to type in a repository&#8217;s name before an agent can delete it.</p>
+
+
+
+<p class="wp-block-paragraph">Both features are now generally available in Claude and Claude Code for users on Anthropic&#8217;s Pro, Max, and Ultra plans and are still rolling out to Team and Enterprise users.</p>
+
+
+
+<h3 id="h-skills-over-mcp" class="wp-block-heading">Skills over MCP</h3>
+
+
+
+<p class="wp-block-paragraph">Skills over MCP, which became an official MCP extension in September, brings the&nbsp;<a href="https://thenewstack.io/agent-skills-anthropics-next-bid-to-define-ai-standards/" class="local-link">Agent Skills format</a>&nbsp;to MCP servers. A server can now provide not only its tools but also the instructions for how to best use them.</p>
+
+
+
+<p class="wp-block-paragraph">Since these skills live on the server, developers can update them whenever they update their tools, and users don&#8217;t have to install anything. Claude also only loads a skill into its context when it actually needs it.</p>
+
+
+
+<p class="wp-block-paragraph">Soria Parra believes this is one of the most exciting features to come to MCP in a long time.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;If you are a Figma MCP server, you could &mdash; and I don&#8217;t know if they do it, but you could hypothetically support a skill for designers and a skill for engineers,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Since many MCP servers already require users to log in, they can now also serve skills that are highly personalized for a specific user or organization. That&#8217;s something a plugin can&#8217;t do, Soria Parra says.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;You can totally imagine an MCP server that just generates a skill that&#8217;s only for you,&#8221; he says.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="577" src="https://cdn.thenewstack.io/media/2026/11/ae88878e-screenshot-2026-11-24-at-9.42.51-am-1024x577.png" alt="" class="wp-image-22844594"/><figcaption class="wp-element-caption">Credit: Anthropic.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Shopify, HubSpot, and Atlassian are among the first companies to offer skills through their MCP servers. Shopify&#8217;s skills, for example, walk Claude through building and updating a merchant&#8217;s online store.</p>
+
+
+
+<p class="wp-block-paragraph">Adding skills to an MCP server is quite easy, Soria Parra notes, but supporting them in a client like Claude Code is a bit harder.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Skills are text that steers the model, and that comes with security and approval implications, and those are the difficult part,&#8221; Soria Parra says. &#8220;Reading a file over MCP and giving it to a context is the easy part. Making sure that it&#8217;s done safely and securely is a much harder piece.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Skills over MCP is now available in Claude and Claude Code and turned on by default for users on the Pro, Max, and Ultra plans. Admins on the Team plan have to enable it first, and support for Enterprise plans is coming soon.</p>
+
+
+
+<p class="wp-block-paragraph">It&rsquo;s worth noting that Anthropic isn&#8217;t the only company working on this, though. The extension is also already available in preview in Microsoft&#8217;s Foundry.</p>
+
+
+
+<h3 id="h-file-uploads-are-coming-soon" class="wp-block-heading">File uploads are coming soon</h3>
+
+
+
+<p class="wp-block-paragraph">File uploads remain the most experimental of these new features.</p>
+
+
+
+<p class="wp-block-paragraph">In Claude and Claude Code, they&#8217;ll roll out soon to users on the Pro, Max, and Ultra plans (and eligible Team and Enterprise plans), and at first, they&#8217;ll only work with the MCP servers from Intuit and Dropbox.</p>
+
+
+
+<p class="wp-block-paragraph">The MCP extension itself is also still a draft that Delimarsky and Google&#8217;s Wil St. Charles&nbsp;<a href="https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">first published earlier this month</a>.</p>
+
+
+
+<p class="wp-block-paragraph">It was already possible to send files to an MCP server before, Delimarsky says, but that was &#8220;a little hacky&#8221; because it involved encoding the file in base64 and embedding it in a tool call. That doesn&#8217;t work for the large audio and video files that some of his favorite MCP servers handle.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I can&#8217;t rely on base64 and loading a 1.2 gigabyte file,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">With the new extension, the file never passes through the model&#8217;s context. Instead, the server provides an upload target (typically a pre-signed URL) and the client then sends the file there directly over HTTPS.</p>
+
+
+
+<p class="wp-block-paragraph">The team built this on top of existing HTTP conventions because it&#8217;s &#8220;trying not to reinvent the wheel unless we absolutely have to,&#8221; Delimarsky says. The protocol also doesn&#8217;t set any limits on file sizes (though servers can set their own).</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We inherently did not bake any limits because we don&#8217;t know,&#8221; he says.</p>
+
+
+
+<h3 id="h-extensions-as-a-testing-ground" class="wp-block-heading">Extensions as a testing ground</h3>
+
+
+
+<p class="wp-block-paragraph">All three of these features are extensions to MCP and not part of the core protocol. That also means they aren&#8217;t specific to Claude, and Anthropic notes that a server that supports them will work in any other compatible client, too.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s very much by design, Delimarsky says and he credits Soria Parra with the idea that &#8220;adding things is easy, removing them is very hard.&#8221; With so many MCP clients and servers now in production, removing a feature from the core protocol and breaking those servers is &#8220;just not acceptable anymore,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Extensions give the team a way to try new ideas with partners first. Some of them could later become part of the core protocol, but others, like&nbsp;<a href="https://thenewstack.io/anthropic-extends-mcp-with-an-app-framework/" class="local-link">MCP Apps</a>, will always remain extensions because not every client can support them.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;You need an HTML rendering interface, so terminals are out,&#8221; Soria Parra says.</p>
+
+
+
+<p class="wp-block-paragraph">The team has some experience with features that didn&#8217;t take off. Soria Parra says he was a big proponent of sampling, for example, which allowed MCP servers to use the client&#8217;s model for inference.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;It turns out people really don&#8217;t want that for a variety of reasons,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">The July spec&nbsp;<a href="https://modelcontextprotocol.io/seps/2577-deprecate-roots-sampling-and-logging" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">deprecated sampling</a>&nbsp;(though it will keep working for at least another 12 months), and Soria Parra notes that prompts, another early MCP feature, have mostly fallen out of use as well.</p>
+
+
+
+<p class="wp-block-paragraph">MCP&#8217;s popularity also means that the maintainers now get a lot of proposals for new features. &#8220;Everybody wants to fit their tiny little use case in and comes with proposals exactly perfect for that, and it&#8217;s a selection choice,&#8221; Soria Parra says.</p>
+
+
+
+<p class="wp-block-paragraph">The&nbsp;<a href="https://thenewstack.io/mcp-maintainers-enterprise-roadmap/" class="local-link">core maintainers</a>, who work at Anthropic, Microsoft, Google, OpenAI, and Amazon, have been good at picking the features that the major harnesses then adopt, he belives. He does acknowledge, though, that the group has been &#8220;a bit slow&#8221; to finalize the&nbsp;<a href="https://modelcontextprotocol.io/seps/3415-events-extension" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Events extension</a>, for example, which lets MCP servers notify an agent when something happens.</p>
+
+
+
+<p class="wp-block-paragraph">Both Delimarsky and Soria Parra stressed that all of this work happens in public working groups. The file uploads group, for example, was led by Delimarsky and two Google engineers, with others from Microsoft and Dropbox (which will be one of the launch partners for the feature in Claude) also participating.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic&nbsp;<a href="https://thenewstack.io/anthropic-donates-the-mcp-protocol-to-the-agentic-ai-foundation/" class="local-link">donated MCP</a>&nbsp;to the Linux Foundation&#8217;s Agentic AI Foundation (AAIF) last December. Soria Parra says little has changed in how the project is steered since then, but that the neutral governance has helped with adoption.</p>
+
+
+
+<p class="wp-block-paragraph">Angie Jones, the foundation&#8217;s vice president, says in a statement that she has &#8220;watched independent developers and engineers from competing companies bring real problems back to the project and solve them together.&#8221;</p>
+
+
+
+<h3 id="h-what-s-next-for-mcp" class="wp-block-heading">What&#8217;s next for MCP</h3>
+
+
+
+<p class="wp-block-paragraph">As for what&#8217;s next, Soria Parra stresses that the team isn&#8217;t trying to predict where things are going. Streaming is on the list, as are voice and other modalities, but the general idea is to keep &#8220;carefully observing what the industry is doing&#8221; and then standardize that.</p>
+
+
+
+<p class="wp-block-paragraph">The team will likely also add better support for what Anthropic calls programmatic tool calling (and what others often call &#8220;code mode&#8221;), where an agent writes code that calls its tools and doesn&#8217;t have to call them one at a time. That idea has been around for more than a year and a half, Soria Parra notes, but it&#8217;s only now becoming widely known.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Things are moving fast, but they are also at the same time slower than you expect,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Delimarsky expects that real-world usage will shape the new extensions, too. Events, for example, supports push, poll, and webhook delivery. &#8220;We don&#8217;t know which one of these three would be the most popular,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Soria Parra notes that while the major harnesses continue to invest in MCP, they&#8217;re picky about which features they support. It remains to be seen how quickly clients beyond Claude will pick up these new extensions.</p>
+<p>The post <a href="https://thenewstack.io/mcp-skills-tasks-claude/">As MCP turns two, Claude gets Skills over MCP and better support for long-running tasks</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

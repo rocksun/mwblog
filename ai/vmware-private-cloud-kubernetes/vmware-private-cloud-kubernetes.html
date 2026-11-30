@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><title>A year from now, VMware wants AI troubleshooting your private cloud</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/53dcd10c-thumbnail-21-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/vmware-private-cloud-kubernetes/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/53dcd10c-thumbnail-21-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Mark, senior director of product marketing for VMware Cloud Foundation (VCF) at Broadcom, discusses the benefits of running virtual machines, containers and AI workloads on a unified private cloud platform." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/53dcd10c-thumbnail-21.png" />
+<p class="wp-block-paragraph"><strong>A developer who needs two containers </strong>to test a change or modification has a different problem from a platform engineer running an application across several Kubernetes clusters. </p>
+
+
+
+<p class="wp-block-paragraph">Both need infrastructure, preferably before the ticket asking for it becomes old enough to have a birthday. <a href="https://www.broadcom.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Broadcom&rsquo;s</a> pitch for <a href="https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-5-2-and-earlier/5-2/getting-started-with-vcf-5-2/natively-integrated-stack.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">VMware Cloud Foundation</a> is that the same private cloud can serve both teams, along with the people who still need virtual machines.</p>
+
+
+<div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/1gGkG387D7E?si=hQvd_9MqtSMzGGsM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+
+<p class="wp-block-paragraph">In an interview recorded recently at <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon 2026</a> in Salt Lake City, <em>The New Stack&rsquo;s</em> Nick Lucchesi asked <a href="https://www.linkedin.com/in/chuangmark/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Mark Chuang</a>, senior director of product marketing for VMware Cloud Foundation at Broadcom, what developers and operators notice when they mix a cocktail of VMs, containers, and AI workloads onto one platform.&nbsp;</p>
+
+
+<iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/4ea2868a-7c41-4783-91e4-39e8d4dbaecc?dark=true"></iframe>
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;They get a public cloud-like experience when it comes to self-service.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;They get a public cloud-like experience when it comes to self-service,&rdquo; Chuang told TNS, starting with the experience of asking for resources. &#8220;Platform teams still set the policies that govern those resources.&#8221;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">This indeed matters when an AI application depends on services running in both containers and VMs. Operators can apply common security policies, manage the lifecycle of those workloads, and decide where they run. Developers can use self-service to get the infrastructure they need and continue working with their existing CI/CD tools, Chuang said.</p>
+
+
+
+<h2 id="h-how-much-orchestration-do-you-need" class="wp-block-heading">How much orchestration do you need?</h2>
+
+
+
+<p class="wp-block-paragraph">Chuang describes direct container deployment as an option for lightweight edge applications or quick developer checks. Kubernetes makes sense when an application needs automated orchestration across clusters. For a team testing a small change, spinning up a couple of containers directly can save setup work. For a platform team, both approaches fit into the same operating environment.</p>
+
+
+
+<p class="wp-block-paragraph">Lucchesi also asks what Broadcom means when it says a partner application has been validated for <a href="https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/managing-vsphere-kubernetes-service/installing-and-upgrading-the-tkg-service/using-the-tkg-serivce.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">vSphere Kubernetes Service (VKS)</a>. Chuang explains that Broadcom provides test environments and automated tools, while the software vendors define the tests appropriate to their applications. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;We&#8217;re just trying to lighten some of the load that&#8217;s on the plate of our customers.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The checks can cover initial deployment, recovery from failure, security, and even a clean uninstall. Broadcom reviews the results, and partners use them to produce reference architectures and technical guidance.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We&rsquo;re just trying to lighten some of the load that&rsquo;s on the plate of our customers,&rdquo; Chuang said.</p>
+
+
+
+<p class="wp-block-paragraph">What if an update breaks a partner application anyway? Chuang says customers can contact either Broadcom or the software vendor. If they call Broadcom, its support team starts by trying to determine whether the problem came from the platform or the application update. That&rsquo;s a practical detail for a developer who knows exactly when something stopped working and has several plausible explanations.</p>
+
+
+
+<h2 id="h-the-tools-teams-already-reach-for" class="wp-block-heading">The tools teams already reach for</h2>
+
+
+
+<p class="wp-block-paragraph">Broadcom also packages frequently used tools such as Prometheus, Argo CD and Harbor as VKS add-ons. Chuang says the company looks at usage and customer feedback when deciding what to include. Handling installation and updates through VKS takes work off teams that would otherwise have to maintain those integrations themselves. </p>
+
+
+
+<p class="wp-block-paragraph">The conversation touches on a change Chuang has noticed among customers. Some are increasingly willing to accept a curated set of tools if it gets them to a working environment faster.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Is it a storage issue? Is it a network issue? Is it a CPU contention issue?&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">TNS also asked Chuang which job a private cloud might take off an operator&rsquo;s hands a year from now. Chuang&rsquo;s answer starts with a familiar complaint about a slow application.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Is it a storage issue? Is it a network issue? Is it a CPU contention issue?&rdquo; Chuang asked, rhetorically. A year from now, Chuang expects AI to do more of the diagnostic work across those layers. </p>
+
+
+
+<p class="wp-block-paragraph"><strong>Watch the full interview</strong> on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack&rsquo;s</em> YouTube channel</a> for his take on what that could look like, what partner validation actually buys a developer, and why the quickest path to testing a container sometimes starts with a smaller deployment.</p>
+<p>The post <a href="https://thenewstack.io/vmware-private-cloud-kubernetes/">A year from now, VMware wants AI troubleshooting your private cloud</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

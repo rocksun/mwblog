@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><title>Anthropic’s Claude Ship lets Claude approve routine pull requests</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/04/4ee2d757-img_0972-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/anthropic-claude-ship-approvals/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/04/4ee2d757-img_0972-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/04/4ee2d757-img_0972-scaled.jpg" />
+<p class="wp-block-paragraph">Anthropic on Monday launched&nbsp;<a target="_blank" rel="noopener external nofollow" href="https://code.claude.com/docs/en/claude-ship" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Claude Ship</a>, a set of three agents that can review pull requests (PRs), fix them, and approve them &mdash; if the team&#8217;s policy allows.</p>
+
+
+
+<p class="wp-block-paragraph">The first of these three agents,&nbsp;<a href="https://thenewstack.io/anthropic-launches-a-multi-agent-code-review-tool-for-claude-code/" target="_blank" rel="noopener" class="local-link">Code Review</a>, already became generally available in October. The other two are new and in beta.</p>
+
+
+
+<p class="wp-block-paragraph">PR Steward pushes fixes for failing CI checks, merge conflicts, and review feedback, while Claude Approvals reads a policy in the team&#8217;s GitHub repository to determine whether a PR still needs a human reviewer.</p>
+
+
+
+<p class="wp-block-paragraph">For a while now, Anthropic has been saying that&nbsp;<a href="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link">Claude already writes most of the code</a>&nbsp;for Claude Code. The slow part, the company argues, now comes after a developer opens a PR. By the time the review comes back, that developer may have already moved on to something else. This means even a minor change means putting that work aside to push a fix, wait for the checks to run again, and track down someone to approve it.</p>
+
+
+
+<p class="wp-block-paragraph">Most companies don&#8217;t work at the pace of Anthropic, but the&nbsp;<a target="_blank" rel="noopener" href="https://thenewstack.io/harness-ai-code-review/" class="local-link">bottleneck of code reviews</a>&nbsp;&mdash; and the DevOps lifecycle in general &mdash; is something that slows down virtually all businesses at this point.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="521" src="https://cdn.thenewstack.io/media/2026/11/b9880e31-claude-ship-1-1024x521.png" alt="" class="wp-image-22844480"/><figcaption class="wp-element-caption">Credit: Anthropic.</figcaption></figure>
+
+
+
+<h2 id="h-who-has-to-sign-off" class="wp-block-heading">Who has to sign off?</h2>
+
+
+
+<p class="wp-block-paragraph">Most companies won&#8217;t be willing to completely trust AI to review all code, but as Anthropic notes, maybe it means not every change needs two reviewers to agree, for example. </p>
+
+
+
+<p class="wp-block-paragraph">In practice, this could mean a change to a mission-critical billing service would still need two reviewers besides the author, including someone from the payments team. But for most other code, a clean review from Claude could cut the number of necessary human approvals to just one. And, if the change only touches documentation, that same review lets Claude approve it on its own.</p>
+
+
+
+<p class="wp-block-paragraph">To set all of this up, teams write those rules in .claude/approvals.yml, where they can also define their own classifiers in natural language. Anthropic recommends running the policy in observe-only mode first to see which PRs Claude would approve, before making its sign-off a required check.</p>
+
+
+
+<p class="wp-block-paragraph">PR Steward does its work before a PR gets to that point. It can act on feedback from people and other review tools, but it can&#8217;t approve or merge a PR. After each push, it comments on what it changed and how to undo it. </p>
+
+
+
+<p class="wp-block-paragraph">Admins can enable Claude Ship for a whole repository, and developers can also run <code>/ship</code> in Claude Code to push a change, open a PR, and work through feedback and failing checks. The command runs locally for up to seven days, so the session has to stay open and the computer awake.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="902" src="https://cdn.thenewstack.io/media/2026/11/ae33c083-claude-ship-2-1024x902.png" alt="" class="wp-image-22844481"/><figcaption class="wp-element-caption">Credit: Anthropic.</figcaption></figure>
+
+
+
+<h2 id="h-how-github-cursor-and-coderabbit-handle-approvals" class="wp-block-heading">How GitHub, Cursor, and CodeRabbit handle approvals</h2>
+
+
+
+<p class="wp-block-paragraph">Unsurprisingly, other coding tool vendors are&nbsp;<a target="_blank" rel="noopener" href="https://thenewstack.io/entire-trails-agentic-code-review/" class="local-link">tackling the same bottleneck</a>. GitHub, for example,&nbsp;<a target="_blank" rel="noopener" href="https://thenewstack.io/github-reviewbench-code-review/" class="local-link">introduced approvals for Copilot code review</a>&nbsp;on Sept. 1 and made them generally available on Oct. 28. Admins can restrict which paths Copilot can approve.</p>
+
+
+
+<p class="wp-block-paragraph">Cursor&#8217;s PR Routing &amp; Approval agent applies a team&#8217;s risk threshold and reads the APPROVAL_POLICY.md file closest to the changed file.&nbsp;<a target="_blank" rel="noopener" href="https://thenewstack.io/the-new-bottleneck-ai-that-codes-faster-than-humans-can-review/" class="local-link">CodeRabbit</a>&nbsp;lets teams set separate limits for merge risk and security risk in .coderabbit.yaml.</p>
+
+
+
+<p class="wp-block-paragraph">GitHub&#8217;s Max review level, now in public preview, also uses models from different providers and reconciles their findings. In Claude Ship, all three agents use Claude.</p>
+
+
+
+<h2 id="h-how-anthropic-uses-claude-ship" class="wp-block-heading">How Anthropic uses Claude Ship</h2>
+
+
+
+<p class="wp-block-paragraph">Anthropic says the Claude Code team uses Claude Ship on many of its own PRs. When a customer flagged a misleading passage in the Analytics API docs, for example, a product manager asked&nbsp;<a href="https://thenewstack.io/anthropic-claude-tag-slack/" target="_blank" rel="noopener" class="local-link">Claude </a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/anthropic-claude-tag-slack/" target="_blank" rel="noopener" class="local-link">Tag</a>, the company&#8217;s Slack agent, about it. Tag opened a PR, Code Review found nothing blocking it, and a docs reviewer signed off. The fix merged that evening.</p>
+
+
+
+<p class="wp-block-paragraph">From June to September, the company says, the team&nbsp;<a target="_blank" rel="noopener" href="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link">more than doubled the number of PRs it merged</a>&nbsp;while the share it reverted fell by more than 40 percent.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting, though, that Claude Ship covers only part of that overall process. The team&#8217;s own engineering post from October, for example, also describes a separate security review that can block a merge. </p>
+
+
+
+<p class="wp-block-paragraph">TELUS Digital and Carvana are among the early customers. In a statement Anthropic provided, Vatsal Bhatt, director of engineering at TELUS Digital, says, &#8220;We keep a human in the loop.&#8221; He adds that PR Steward has helped contributors fix issues Code Review caught before a person got to the PR.</p>
+
+
+
+<p class="wp-block-paragraph">Carvana&#8217;s pilot uses PR Steward to work through review feedback, according to Alex Devkar, its senior vice president of engineering and analytics. Neither customer describes using Claude to approve a PR on its own.</p>
+
+
+
+<h2 id="h-pricing-and-availability" class="wp-block-heading">Pricing and availability</h2>
+
+
+
+<p class="wp-block-paragraph">Team and Enterprise customers can enable Claude Ship for GitHub repositories unless they use Zero Data Retention, Anthropic&#8217;s HIPAA configuration, or customer-managed encryption keys.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic bills by the token. At Code Review&#8217;s launch in March, the company put the average cost at $15 to $25 per review (which isn&#8217;t exactly cheap, but cheaper than shipping broken code&hellip;).</p>
+
+
+
+<p class="wp-block-paragraph">Running <code>/ship</code> counts as regular Claude Code usage, and while Claude Approvals has no base charge of its own, classifiers consume billable tokens just like any other model use. Policies that call for Code Review trigger a paid review, even in observe-only mode. </p>
+
+
+
+<p class="wp-block-paragraph">There is a bit of a trial period, though. Eligible Enterprise customers have until Jan. 15, 2027, to claim &#8220;at least&#8221; $10,000 in Claude Ship credits, Anthropic says, but they have to use them within 30 days of claiming those credits.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/anthropic-claude-ship-approvals/">Anthropic&#8217;s Claude Ship lets Claude approve routine pull requests</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
