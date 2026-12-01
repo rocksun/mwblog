@@ -1,0 +1,198 @@
+<!DOCTYPE html><html><head><title>AWS’s Kiro Crew goes multiplayer with shared AI agent crews</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/acd32442-aws_reinvent_2026_005-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/aws-kiro-crew-shared-teams/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/acd32442-aws_reinvent_2026_005-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/acd32442-aws_reinvent_2026_005-scaled.jpg" />
+<p class="wp-block-paragraph">AWS&#8217;s <a href="https://kiro.dev/crew/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Kiro Crew</a> already lets developers give work to a group of AI coding agents. But until now, it&#8217;s only ever been a single-player tool &#8212; and what one developer&#8217;s crew learned stayed with that individual developer.</p>
+
+
+
+<p class="wp-block-paragraph">On Monday, the first day of AWS&#8217;s annual <a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">re:Invent</a> conference in Las Vegas, AWS launched shared Kiro Crew, which let an entire team (of humans) work with the same agent crew.</p>
+
+
+
+<p class="wp-block-paragraph">Each shared crew gets its own identity, its own permissions, and its own budget for inference, and when a developer corrects it, that knowledge becomes part of a shared memory and set of skills that everyone on the team can then use.</p>
+
+
+
+<p class="wp-block-paragraph">In addition to launching shared crews, AWS also made two related features generally available on Monday. Kiro&#8217;s memory now syncs across all of its apps, and a set of new enterprise controls let administrators create policies for every agent in their organization and forward usage data to their existing observability tools.</p>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b0ed84c86317&quot;}" data-wp-interactive="core/image" data-wp-key="6b0ed84c86317" class="wp-block-image size-large wp-lightbox-container"><img loading="lazy" decoding="async" width="1024" height="513" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/11/57142490-kiro_crews_shared-1024x513.png" alt="" class="wp-image-22845034"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption">Credit: AWS.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">AWS originally <a href="https://github.com/kirodotdev/KiroCrew" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">open-sourced Kiro Crew</a> on Aug. 4, about a year after it first launched <a href="https://thenewstack.io/kiro-is-awss-specs-centric-answer-to-windsurf-and-cursor/" class="local-link">Kiro</a>, its spec-driven development environment.</p>
+
+
+
+<p class="wp-block-paragraph">Kiro Crew actually started as MeshClaw, a side project by three Amazon engineers, and AWS says more than 39,000 Amazon employees had adopted it before the public release. In early November, the company added <a href="https://thenewstack.io/kiro-bots-agent-memory/" class="local-link">Kiro bots</a>, which are long-running agents with their own memory that manage their own worker sessions.</p>
+
+
+
+<p class="wp-block-paragraph">More recently, it added a <a href="https://kiro.dev/changelog/crew/0-13/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">conductor mode</a> that splits a one-off request across parallel agent sessions.</p>
+
+
+
+<h2 id="h-from-sessions-to-bots" class="wp-block-heading">From sessions to bots</h2>
+
+
+
+<p class="wp-block-paragraph">David Yanacek, a senior principal engineer for agentic AI at AWS, says developers used to act like the executive officer (XO) on a naval ship, managing each agent session by hand, often in a stack of tmux windows.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Now people were starting to act as more of a commanding officer, where they have all of these XOs,&#8221; he tells <em>The New Stack</em>. &#8220;The bots are sort of the XOs, the executive officers, and they are managing the sub sessions.&#8221;</p>
+
+
+
+<h2 id="h-why-single-player-agents-stall" class="wp-block-heading">Why single-player agents stall</h2>
+
+
+
+<p class="wp-block-paragraph">&#8220;What we found is, people were doing this as a team, but then they were maybe stepping on each other&#8217;s toes,&#8221; Yanacek says of how Kiro Crew spread inside Amazon. &#8220;They weren&#8217;t taking advantage of the things that they had already learned automatically in their own local instance of it.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">A bot that keeps a team&#8217;s CI/CD pipeline unblocked, for example, by retrying or patching flaky integration tests, can only run as long as the credentials of the developer who set it up stay valid.</p>
+
+
+
+<p class="wp-block-paragraph">Keeping that pipeline moving has &#8220;always been a struggle&#8221; throughout his more than 20-year career, Yanacek says. With a shared crew, teams &#8220;don&#8217;t have to agree upon ahead of time, &#8216;Hey, which of us is going to have it running tonight?'&#8221;</p>
+
+
+
+<h2 id="h-how-shared-crews-work" class="wp-block-heading">How shared crews work</h2>
+
+
+
+<p class="wp-block-paragraph">At its core, a shared crew is a Kiro Crew instance that runs under a machine identity instead of an individual developer&#8217;s account. Its pull requests show up under the crew&#8217;s name in GitHub, and any team member can chat with it and assign work to it.</p>
+
+
+
+<p class="wp-block-paragraph">It also keeps a record of who asked for what, so teams can &#8220;trace back to why it did the things that it did,&#8221; Yanacek says.</p>
+
+
+
+<p class="wp-block-paragraph">New teammates can&#8217;t widen the crew&#8217;s access, AWS says, repository approval rules still apply, and a human still makes the final call on merges.</p>
+
+
+
+<p class="wp-block-paragraph">Teams can give a crew ongoing jobs (think reviewing all incoming pull requests or triaging customer feature requests) and those jobs then run on a schedule &#8212; or whenever an event, such as a newly opened pull request, triggers them.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Whenever you steer it or tell it you want it to do something or whenever it does anything, it&#8217;s remembering and growing its skills there too,&#8221; Yanacek says of the crew&#8217;s shared memory.</p>
+
+
+
+<p class="wp-block-paragraph">Joining a shared crew works the same way as connecting to a remote crew today, through a picker in the top-left corner of the Kiro Crew app. Teammates can see when someone else is typing, Google Docs-style, so they don&#8217;t end up giving the crew the same instruction twice.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;It&#8217;s actually a fairly simple evolution of things from a user experience standpoint,&#8221; Yanacek says. &#8220;You don&#8217;t have to learn a whole new thing.&#8221;</p>
+
+
+
+<h2 id="h-memory-and-governance" class="wp-block-heading">Memory and governance</h2>
+
+
+
+<p class="wp-block-paragraph">Kiro Crew used to keep its own memory, and the IDE and CLI kept theirs on a single machine. </p>
+
+
+
+<p class="wp-block-paragraph">AWS says memories now follow developers no matter whether they are working in the IDE, the CLI, the web or mobile apps, or Kiro Crew. Developers can also pull in their existing Claude Code and Codex memories. </p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting that personal memories in Kiro Crew always stay separate from a shared crew&#8217;s team memory.</p>
+
+
+
+<p class="wp-block-paragraph">For enterprises, AWS is launching the Kiro Governance Language. Administrators use it to define, in code, which models, tools, and <a href="https://thenewstack.io/one-year-of-mcp-looking-back-and-forward/" class="local-link">Model Context Protocol</a> (MCP) servers agents are allowed to use in Kiro&#8217;s IDE, CLI, and web app, as well as in Kiro Crew, either org-wide or for individual teams and users. AWS <a href="https://kiro.dev/changelog/general/enterprise-management-preview/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">previewed those controls</a> earlier this month.</p>
+
+
+
+<p class="wp-block-paragraph">Usage and cost data can be streamed in the <a href="https://opentelemetry.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenTelemetry</a> format, stripped of any prompts, model responses, or code, to tools like Grafana Cloud and Jellyfish, which many teams already use.</p>
+
+
+
+<p class="wp-block-paragraph">Yanacek, who has worked on one of AWS&#8217;s own central platform teams, says those teams will get the most out of that data.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Using these traces, you can really have your ear to the ground as a central team to say, well, where are the agents getting tripped up in using this tool, because then I can smooth out those rough edges,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Yanacek says administrators who want to take a more conservative approach can also ban Kiro&#8217;s YOLO mode, which skips approvals entirely, or require developers to use Kiro&#8217;s <a href="https://kiro.dev/blog/introducing-approve-for-me/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">automatic approver</a>.</p>
+
+
+
+<h2 id="h-a-workspace-not-a-chat-room" class="wp-block-heading">A workspace, not a chat room</h2>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting that plenty of vendors are already putting their agents into team chat channels and new projects like <a href="https://thenewstack.io/block-buzz-agent-workspace" class="local-link">Block&#8217;s Buzz</a> are looking into what dedicated chat tools for agent/human communication could look like.</p>
+
+
+
+<p class="wp-block-paragraph">Yanacek agrees that agents need to be reachable wherever developers are, including mobile apps, Slack, and GitHub pull requests, but he doesn&#8217;t think that&#8217;s where the productivity gains come from.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;But I find the real productivity boost I get is from having just a workspace, a surface that lets me visualize and interact with the output of the agent,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">The IDE, he says, now &#8220;might just be like a view if you really need to zoom in on something.&#8221;</p>
+
+
+
+<h2 id="h-reviews-are-still-the-bottleneck" class="wp-block-heading">Reviews are still the bottleneck</h2>
+
+
+
+<p class="wp-block-paragraph">Individual developers can get big speedups by running agents in parallel, but &#8220;for teams to get that speed up, they have to step back and think about really how they operate as a team,&#8221; Yanacek says.</p>
+
+
+
+<p class="wp-block-paragraph">With a shared crew, for example, a team can standardize how its agents work by setting up a review bot that checks every developer&#8217;s agent-written code and sends its feedback back to the coding agent, which keeps iterating until the reviewer is satisfied. Review bots deliberately run as separate agents with their own context and memory, Yanacek says, to keep them impartial.</p>
+
+
+
+<p class="wp-block-paragraph">AWS calls this practice <a href="https://kiro.dev/topics/frontier-engineering/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">&#8220;frontier engineering&#8221;</a> and has published a 10-principle manifesto about it. Human code review remains the bottleneck for most teams, and Yanacek says the most successful ones are deliberate about where a person actually needs to look.</p>
+
+
+
+<p class="wp-block-paragraph">When he does end up reviewing something himself, he says that, unless he&#8217;s being lazy, he also updates the team&#8217;s skills, steering files, or the review bot&#8217;s configuration.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;You review every piece of feedback and steering you give to the agent as a defect, not of the agent, but of the configuration we&#8217;ve fed the agent,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">For the architectural rules that matter most, like which layers of a codebase are allowed to talk to each other, he recommends turning them into linting rules.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;It&#8217;s a deterministic check that will not let it continue, and then accompanied by the steering that says never change those deterministic rules unless a human approves,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Without that discipline, he warns, teams risk ending up with &#8220;unmaintainable slop.&#8221;</p>
+<p>The post <a href="https://thenewstack.io/aws-kiro-crew-shared-teams/">AWS&#8217;s Kiro Crew goes multiplayer with shared AI agent crews</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

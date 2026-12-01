@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><title>AWS says its new tool finds the bugs the best AI models miss</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/ad6fe451-img_5814-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/aws-c2-automated-reasoning/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/11/ad6fe451-img_5814-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="AWS logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/ad6fe451-img_5814-scaled.jpg" />
+<p class="wp-block-paragraph">AWS on Monday announced Project C2, a service that uses large language models to write mathematical proofs about code in order to catch the rare bugs that the company says even today&#8217;s best frontier models miss.</p>
+
+
+
+<p class="wp-block-paragraph">AWS says it has already used C2 (short for Code Confidence) to find more than 800 bugs across 22 popular open source projects. It&#8217;s running the system against its own services like Amazon Aurora, Amazon DynamoDB, and Amazon Elastic Block Store (EBS), too.</p>
+
+
+
+<p class="wp-block-paragraph">For now, though, you likely won&#8217;t be able to test your own code with it. Only a limited number of customers will get access at this point.</p>
+
+
+
+<h3 id="h-proofs-instead-of-tests" class="wp-block-heading">Proofs instead of tests</h3>
+
+
+
+<p class="wp-block-paragraph">In the announcement, AWS Distinguished Engineer Marc Brooker and Principal Applied Scientist Soonho Kong, who worked on the earliest versions of the Lean theorem prover at Microsoft Research, note that a single round of agreement between three machines running the Paxos consensus protocol can play out in more than 90,000 different orders. Add dropped packets and retries, and that number grows exponentially. That&#8217;s far more than any developer or model can reason through, they argue.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Just like we can know that a proof of Pythagoras&#8217;s theorem is correct without trying every possible triangle, the proofs this approach writes can generalize to all orderings without trying them all,&#8221; they write.</p>
+
+
+
+<h2 id="h-how-project-c2-works" class="wp-block-heading">How Project C2 works</h2>
+
+
+
+<p class="wp-block-paragraph">C2 starts by reading a project&#8217;s code and documentation to figure out what the system is supposed to do. Then, it tries to prove that the code actually does that.</p>
+
+
+
+<p class="wp-block-paragraph">When a proof fails, C2 either refines its understanding of the system or, if there really is a mismatch, flags a bug.</p>
+
+
+
+<p class="wp-block-paragraph">To complete the process, it then also writes a test that triggers the bug, rates its severity, and drafts a fix that it also proves correct.</p>
+
+
+
+<p class="wp-block-paragraph">AWS says it has spent about a decade using automated reasoning on its own infrastructure, and earlier this year, it brought the technique to developers through <a target="_blank" rel="noopener" href="https://thenewstack.io/kiro-requirements-analysis-automated-reasoning/" class="local-link">Kiro&#8217;s requirements analysis feature</a>, for example.</p>
+
+
+
+<h3 id="h-security-scanners-and-simulators" class="wp-block-heading">Security scanners and simulators</h3>
+
+
+
+<p class="wp-block-paragraph">Most of the AI bug hunters that launched over the last year focus on security.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic&#8217;s Claude Security, OpenAI&#8217;s Codex Security (formerly Aardvark), and Google DeepMind&#8217;s CodeMender all rely mostly on having a model reason about code, mimicking the work a security researcher would do &#8212; only faster.</p>
+
+
+
+<p class="wp-block-paragraph">C2 is trying something different, and it&#8217;s important to note that it is going after a different class of problem. </p>
+
+
+
+<p class="wp-block-paragraph">AWS explicitly notes that these aren&#8217;t the kind of vulnerabilities attackers exploit, but reliability bugs that tend to hide in the error- and failure-handling code that rarely runs.</p>
+
+
+
+<p class="wp-block-paragraph">One tool that may be a better comparison is probably <a href="https://antithesis.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Antithesis</a>, a startup that runs entire distributed systems inside a deterministic hypervisor and injects faults until something breaks. Testing only covers the orderings it explores, though, while a proof covers all of them, AWS argues.</p>
+
+
+
+<p class="wp-block-paragraph">etcd <a target="_blank" rel="noopener" href="https://thenewstack.io/how-etcd-solved-its-knowledge-drain-with-deterministic-testing/" class="local-link">already runs its robustness tests on Antithesis</a>, and one of the bugs AWS highlights, though without naming the project, matches an <a target="_blank" rel="noopener external nofollow" href="https://github.com/etcd-io/etcd/issues/22714" class="ext-link" onclick="this.target=&#039;_blank&#039;;">issue Brooker filed against etcd</a> in early November. A leader that loses its status mid-batch can keep revoking leases that clients already renewed with the new leader.</p>
+
+
+
+<p class="wp-block-paragraph">Another example AWS is highlighting involves an in-memory database that cleared a disk-error flag after a successful retry, even though on Linux, that retry doesn&#8217;t guarantee earlier writes made it to disk.</p>
+
+
+
+<h3 id="h-finding-bugs-is-the-easy-part" class="wp-block-heading">Finding bugs is the easy part</h3>
+
+
+
+<p class="wp-block-paragraph">The bigger bottleneck may be on the receiving end. Anthropic says it has disclosed 5,087 vulnerabilities across 680 open source projects, but <a href="https://red.anthropic.com/2026/cvd/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">only 629 of those had been patched</a> as of early November</p>
+<p>The post <a href="https://thenewstack.io/aws-c2-automated-reasoning/">AWS says its new tool finds the bugs the best AI models miss</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

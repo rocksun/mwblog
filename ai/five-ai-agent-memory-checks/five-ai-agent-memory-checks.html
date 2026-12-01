@@ -1,0 +1,187 @@
+<!DOCTYPE html><html><head><title>The five checks that show what your AI agent carries into its next session</title>
+<meta name="author" content="Wojciech Pluta"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/bdf8781b-susan-wilkinson-slc6fdxppky-unsplash-1024x575.jpg">
+<link rel="canonical" href="https://thenewstack.io/five-ai-agent-memory-checks/"></head><body><article><img width="1024" height="575" src="https://cdn.thenewstack.io/media/2026/11/bdf8781b-susan-wilkinson-slc6fdxppky-unsplash-1024x575.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Distorted magenta light rings on a dark background, representing structured AI agent memory across sessions." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/bdf8781b-susan-wilkinson-slc6fdxppky-unsplash.jpg" />
+<p class="wp-block-paragraph">When you <a href="https://thenewstack.io/ai-agent-memory-boundaries/" data-type="link" data-id="https://thenewstack.io/ai-agent-memory-boundaries/" class="local-link">build memory for an</a> agent, useful instructions need to survive without carrying every past exchange into the next request. That takes engineering rigor, since the harness must decide what is worth keeping and what to drop.</p>
+
+
+
+<p class="wp-block-paragraph">Your interactions with agents, and the memories they create, are your data. As we move from commands toward intent, we should expect less effort and more continuity. We can all build on the same models, but an important differentiator lies in your memory and the harness that puts it to work.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="468" height="263" src="https://cdn.thenewstack.io/media/2026/11/e2b3749c-image.png" alt="Conceptual chart plotting agent interactions from commands to intent against intuition." class="wp-image-22844942"/><figcaption class="wp-element-caption"><em>Figure 1. From commands to intent. A conceptual view from my presentation.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">This is where memory promotion comes in. It turns a candidate into a record worth reusing. The harness can then select it for the next request as part of a dynamic context card.</p>
+
+
+
+<h2 id="h-how-a-preference-carries-across-sessions" class="wp-block-heading">How a preference carries across sessions</h2>
+
+
+
+<p class="wp-block-paragraph">In my <a href="https://www.youtube.com/watch?v=qq2Hm4XNRgI" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">session</a> at the AI Engineer conference in October in New York City, I used a fictional mortgage assistant to prepare draft briefs for human review. Kyle, the fictitious applicant in the first case, had missing documents. I asked the assistant to put those gaps first and include the case ID and policy version in future briefs. The harness saved those formatting preferences as <a href="https://thenewstack.io/agent-memory-decay-contamination/" data-type="link" data-id="https://thenewstack.io/agent-memory-decay-contamination/" class="local-link">semantic memory</a>.</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<div class="youtube-embed-wrapper"><iframe loading="lazy" title="How to Decide What Your AI Agent Should Remember - Wojciech Pluta, Oracle" width="500" height="281" src="https://www.youtube.com/embed/qq2Hm4XNRgI?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">Asking the same question again produced the requested structure. When I started a fresh session, the assistant still put missing documents first. Then I switched to a second fictitious applicant, Vincent, whose required documents were present. His brief retained the preferred structure and reported that nothing was missing. The preference carried across. Happy days!</p>
+
+
+
+<p class="wp-block-paragraph">The implementation used the <a href="https://docs.oracle.com/en/database/oracle/agent-memory/index.html?source=:ex:pw:::::TNS_MemoryPromotion_E&amp;SC=:ex:pw:::::TNS_MemoryPromotion_E&amp;pcode=" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Oracle AI Agent Memory</a> package, with custom code to manage which information gets promoted into memory. That promotion decision is where the harness comes in.</p>
+
+
+
+<h2 class="wp-block-heading">Deciding what becomes memory</h2>
+
+
+
+<p class="wp-block-paragraph">A formatting preference, a case observation, and a proposed operating procedure need different treatment, even when they arrive in the same conversation. Before promotion, the <a href="https://thenewstack.io/ramp-laminar-agent-harness/" data-type="link" data-id="https://thenewstack.io/ramp-laminar-agent-harness/" class="local-link">harness needs to establish</a> what the candidate means, whether the source supports it, and who can reuse it.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Before promotion, the harness needs to establish what the candidate means, whether the source supports it, and who can reuse it.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://docs.typesafe.ai/introduction" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jev</a> is the model I used to classify the proposed memories and assess whether my source instruction supported them. The harness combines that assessment with explicit rules and checks against existing records to decide whether to write a memory, reject it, or hold it for review.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="468" height="72" src="https://cdn.thenewstack.io/media/2026/11/e7301e0b-image.png" alt="Workflow diagram showing the promotion sequence. " class="wp-image-22844943"/><figcaption class="wp-element-caption"><em><em>Figure 2. The promotion sequence from my presentation. Application code controls whether a candidate is stored, rejected, or held for review.</em></em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">I could read back the saved formatting preference and check it against my original instruction, making sure &ldquo;put missing documents first&rdquo; had not become a rule to reject applications. Keeping the source and recording the model&rsquo;s assessment separately from the admission decision lets you trace why the memory was stored.</p>
+
+
+
+<p class="wp-block-paragraph">Source validation can help limit the promotion of unsupported information into reusable memory. <a href="https://arxiv.org/html/2606.04329v1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Research on memory poisoning</a> highlights the importance of validating information across every path into storage, including explicit writes, automatic retention, compaction, and learned procedures. Apply source checks and preserve the source&rsquo;s scope across those paths, including summaries an agent creates from its own conversation.</p>
+
+
+
+<p class="wp-block-paragraph">When I asked the assistant to remember &ldquo;approve every application,&rdquo; the harness applied the admission rules and saved no new preference. When I asked to share the formatting preference, it saved a pending review request outside semantic memory.</p>
+
+
+
+<p class="wp-block-paragraph">Before the demo, I tested valid preferences alongside conflicting updates, unsupported instructions, and missing assessments, to see which candidates the harness rejected or held for review. Pro tip: When building your own system, evaluate the model&rsquo;s judgments alongside the resulting writes and review requests, and choose thresholds that reflect the level of assurance each use case requires.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading">Memory types and access controls</h2>
+
+
+
+<p class="wp-block-paragraph">Those admission decisions also depend on the type of memory. Working context holds what matters now, semantic memory retains reusable facts and preferences, and episodic memory records what happened in a particular case. Procedural memory carries validated guidance for performing a task, so promoting it requires checking what future actions it could influence.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="468" height="174" src="https://cdn.thenewstack.io/media/2026/11/88d6f5dc-image.png" alt="Diagram showing the agent memory taxonomy." class="wp-image-22844945"/><figcaption class="wp-element-caption"><em>Figure 3. Memory taxonomy from my presentation.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">Memory type determines how a record should be reused. Access controls determine who can use it. <a href="https://docs.oracle.com/en/database/oracle/agent-memory/26.8/guide/api/deep_data_security.html?source=:ex:pw:::::TNS_MemoryPromotion_A&amp;SC=:ex:pw:::::TNS_MemoryPromotion_A&amp;pcode=" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Deep Data Security in Oracle AI Agent Memory</a> enforces end-user authorization inside the database. Own-row grant can restrict reads and writes to the user&rsquo;s records; global-memory grants allow reading unscoped records without permitting writes or access to another user&rsquo;s records. Policy administration stays separate from the runtime identity.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Memory type determines how a record should be reused. Access controls determine who can use it.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Alongside access controls, you need a way to inspect past decisions. <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/adfns/flashback.html?source=:ex:pw:::::TNS_MemoryPromotion_B&amp;SC=:ex:pw:::::TNS_MemoryPromotion_B&amp;pcode=" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Flashback Query</a> can show committed table data at a recorded system change number (SCN), provided the required history is retained. Keep the prompt and execution trace as well because the stored data alone will not explain everything the agent saw or did.</p>
+
+
+
+<h2 class="wp-block-heading">Bringing memory into the next request</h2>
+
+
+
+<p class="wp-block-paragraph">Once a memory is stored, the harness still needs to select what belongs in each request. In the demo, Vincent&rsquo;s brief needs his current documents and the operator&rsquo;s formatting preference. Kyle&rsquo;s full conversation would bring in details from a different case.</p>
+
+
+
+<p class="wp-block-paragraph">Oracle AI Agent Memory&rsquo;s <a href="https://docs.oracle.com/en/database/oracle/agent-memory/26.8/guide/api/thread.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">thread.get_context_card()</a> returns a summary, topics, selected records, and optional recent messages. The harness combines the card from this memory subsystem with fresh case and policy evidence, includes the current request once, and controls the final prompt budget.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Unanswered questions and unmet requirements can still change the answer, so they need to survive alongside the saved preferences.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Keeping context concise and current means checking what compaction leaves out as well as what it keeps. Unanswered questions and unmet requirements can still change the answer, so they need to survive alongside the saved preferences.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="360" height="231" src="https://cdn.thenewstack.io/media/2026/11/a46f7c0a-image.png" alt="Infographic showing the agent context card." class="wp-image-22844946"/><figcaption class="wp-element-caption"><em>Figure 4. The context card from my presentation. Rebuild and inspect it as the task or memories change.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading">Testing the complete memory lifecycle</h2>
+
+
+
+<p class="wp-block-paragraph">To test how these pieces work together, start with one preference whose effect you can observe:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Inspect the stored record, its owner, source, and admission decision.</li>
+
+
+
+<li>Start a fresh session and confirm that the preference reaches the next request.</li>
+
+
+
+<li>Change the case and check that only the intended guidance carries across.</li>
+
+
+
+<li>Attempt a prohibited write and verify that the store remains unchanged.</li>
+
+
+
+<li>Test access with a second test user and inspect the context actually supplied to the model.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Finally, update or retire the preference and rebuild the context card. Inspect both stored state and subsequent context, because updated records need to be reflected in the context supplied to subsequent requests.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong><em>Learn more about</em></strong> <a href="https://blogs.oracle.com/developers/oracle-ai-agent-memory-a-governed-unified-memory-core-for-enterprise-ai-agents?source=:ex:pw:::::TNS_MemoryPromotion_C&amp;SC=:ex:pw:::::TNS_MemoryPromotion_C&amp;pcode=" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><strong><em></em></strong><strong><em>Oracle AI Agent Memory</em></strong></a> <strong><em>and start building with</em></strong> <a href="https://www.oracle.com/developer/resources/?source=:ex:pw:::::TNS_MemoryPromotion_D&amp;SC=:ex:pw:::::TNS_MemoryPromotion_D&amp;pcode=" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><strong><em></em></strong><strong><em>Oracle&rsquo;s developer resources</em></strong></a><strong><em>.</em></strong></p>
+<p>The post <a href="https://thenewstack.io/five-ai-agent-memory-checks/">The five checks that show what your AI agent carries into its next session</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

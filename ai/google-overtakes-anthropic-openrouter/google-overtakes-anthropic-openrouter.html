@@ -1,0 +1,175 @@
+<!DOCTYPE html><html><head><title>Google overtook Anthropic in OpenRouter spend — for just one day</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/126ddd24-getty-images-mhz5eewnoms-unsplash-1024x607.jpg">
+<link rel="canonical" href="https://thenewstack.io/google-overtakes-anthropic-openrouter/"></head><body><article><img width="1024" height="607" src="https://cdn.thenewstack.io/media/2026/11/126ddd24-getty-images-mhz5eewnoms-unsplash-1024x607.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="A neck and neck race" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/126ddd24-getty-images-mhz5eewnoms-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Google overtook Anthropic in daily spending on OpenRouter on Sunday</strong> for the first time in 2026, following a series of Gemini releases that appear to be changing how developers distribute inference workloads across frontier model providers.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://x.com/openrouter/status/2127441848339988867" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Data published Monday by OpenRouter</a> shows Google led all model developers in spending on the platform on November 29. Google&#8217;s share of combined spending between Google and Anthropic has been climbing since October, with gains following the releases of Gemini 4 Argon, Carbon, Hydrogen, and Neon.</p>
+
+
+
+<p class="wp-block-paragraph">The milestone comes just one week after OpenRouter <a href="https://x.com/openrouter/status/2124925631012209137" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">reported</a> that weekly spending on Google&#8217;s models exceeded OpenAI&#8217;s, crediting the reception of Gemini 4 Neon and Carbon.</p>
+
+
+
+<p class="wp-block-paragraph">Competitive inference costs, renewed confidence in Gemini&#8217;s capabilities and the adoption of multi-model agent architectures could help explain Google&#8217;s gains, particularly among developers who have already built their workflows around Claude.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;For a long time, many developers simply weren&#8217;t seriously evaluating Gemini because they assumed it was no longer competitive at the frontier.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;For a long time, many developers simply weren&#8217;t seriously evaluating Gemini because they assumed it was no longer competitive at the frontier,&rdquo; <a href="https://www.linkedin.com/in/jayagupta10/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jaya Gupta</a>, a partner at Foundation Capital, tells <em>The New Stack</em>. &ldquo;Recent usage suggests that assumption is being revisited.&rdquo;</p>
+
+
+
+<h2 id="h-neon-undercuts-claude-on-cost" class="wp-block-heading">Neon undercuts Claude on cost</h2>
+
+
+
+<p class="wp-block-paragraph">The November 18 release of Gemini 4 Neon gives engineering teams an alternative to Anthropic&#8217;s frontier models at a substantially lower cost in some coding agent evaluations.</p>
+
+
+
+<p class="wp-block-paragraph">In <a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">testing conducted by Artificial Analysis</a>, Neon running at xhigh reasoning within Google&#8217;s Antigravity CLI scores 59 on the Coding Agent Index, ahead of Gemini 4 Carbon at 55 and Claude Opus 5.5 and Claude Fable 5.2 at 58.</p>
+
+
+
+<p class="wp-block-paragraph">Neon averages $6.86 per task, compared with $12.61 for <a href="https://thenewstack.io/claude-opus-5-5-lifecycle/" class="local-link">Claude Opus 5.5</a> at maximum reasoning and $15.47 for Claude Fable 5.2 at xhigh, both running within Claude Code.</p>
+
+
+
+<p class="wp-block-paragraph">The cost difference gives teams running concurrent agents a financial incentive to evaluate Gemini, although additional verification and remediation could offset those savings.</p>
+
+
+
+<p class="wp-block-paragraph">One developer <a href="https://www.reddit.com/r/ClaudeAI/comments/1y63opq/claude_opus_55_vs_gemini_4_neon_for_coding/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">writing in the ClaudeAI subreddit</a> describes analyzing 14 days of agent transcripts, including approximately 410 Neon turns, 350 Opus turns and nine sessions involving mid-thread handoffs between the models.</p>
+
+
+
+<p class="wp-block-paragraph">The developer, posting under the username rollfaster, reports that Neon was approximately 30% faster and averaged $0.67 per coding turn compared with $1.57 for Opus. However, Opus performed substantially more repository searches, inspected more complete files and ran more builds and tests.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;My gut feeling was that Neon is more creative and faster, while Opus is just more thorough and doesn&rsquo;t quit early.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;My gut feeling was that Neon is more creative and faster, while Opus is just more thorough and doesn&#8217;t quit early,&rdquo; the developer writes.</p>
+
+
+
+<p class="wp-block-paragraph">Rather than abandon Neon&#8217;s cost and speed advantages, the developer began experimenting with prompt hooks that require more extensive repository searches and verification before the agent completes a task.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;More broadly, this is a reminder that benchmarks only go so far,&rdquo; Gupta tells <em>The New Stack</em>. &ldquo;Developers ultimately trust what works in production and in their day-to-day workflows. A model&#8217;s position in benchmark rankings matters far less than firsthand experience with quality, reliability, and output.&rdquo;</p>
+
+
+
+<h2 id="h-gemini-finds-a-place-in-claude-workflows" class="wp-block-heading">Gemini finds a place in Claude workflows</h2>
+
+
+
+<p class="wp-block-paragraph">Google&#8217;s spending gains may also reflect changes in agent architecture that enable the company to capture inference workloads without displacing Anthropic as a team&#8217;s primary model provider.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I do believe this reflects a durable shift toward multi-model and multimodal agent architectures,&rdquo; Gupta tells<em> The New Stack</em>. &ldquo;As models become more specialized, developers are increasingly willing to route different tasks to different systems rather than relying on a single provider for every workflow.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">The developer who analyzed Neon and Opus transcripts describes using both models within the pi agent harness.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We&#8217;ve been using Gemini Neon to start sessions and plan, then switching to Claude Opus to do the heavy coding (both in the same harness, pi),&rdquo; the developer writes.</p>
+
+
+
+<p class="wp-block-paragraph">In the developer&#8217;s testing, Opus caught implementation issues Neon missed, including initialization order, key collisions and UI label mappings. Neon performed better on open-ended research, architecture and prototyping.</p>
+
+
+
+<h2 id="h-gemini-audits-claude-s-output" class="wp-block-heading">Gemini audits Claude&rsquo;s output</h2>
+
+
+
+<p class="wp-block-paragraph">Other developers are assigning Gemini to review Claude&#8217;s implementations. In a <a href="https://www.reddit.com/r/ClaudeCode/comments/1y86v51/neoncarbon_auditing_claude_and_finding_a_lot_of/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">discussion in the ClaudeCode subreddit</a>, one contributor describes running both Neon and Carbon against work produced by Claude Opus 5.5.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I&rsquo;m having Neon/Carbon extensively audit work done by Opus 5.5 and boy does it keep catching it out/overstating its achievements,&rdquo; the contributor writes.</p>
+
+
+
+<p class="wp-block-paragraph">The user reports finding discrepancies across several projects, including application development, and game development in Unreal Engine 5.</p>
+
+
+
+<p class="wp-block-paragraph">Gupta believes interest in Gemini could persist beyond Neon&#8217;s release for several reasons, including capabilities beyond code generation.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;First, many developers are commenting on Gemini&#8217;s writing quality, which is one of the hardest capabilities for model providers to improve and differentiate on,&rdquo; Gupta tells <em>The New Stack</em>. &ldquo;Second, workflows such as using Gemini Neon to audit Claude outputs have created a practical reason for teams to test Gemini in real-world environments.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Finally, some developers are reassessing model-provider choices based not just on technical performance, but also on alignment with how they want to build and operate their products,&rdquo; Gupta adds.</p>
+
+
+
+<h2 id="h-model-churn-could-reverse-this" class="wp-block-heading">Model churn could reverse this</h2>
+
+
+
+<p class="wp-block-paragraph">Less than two weeks after Neon&#8217;s release, Google&#8217;s spending gains could still reflect a temporary redistribution of inference budgets as teams evaluate the model.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://vercel.com/blog/ai-gateway-production-index-november-2026" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vercel&#8217;s November AI Gateway Production Index</a> reports that approximately half of the teams processing at least 10 million tokens per month changed their primary model by token volume in October. Among those teams, 80% moved to a newer model and 60% switched model developers.</p>
+
+
+
+<p class="wp-block-paragraph">Vercel estimates that models have an effective usage half-life of approximately six weeks. A typical model reaches peak adoption within a month of release, but 75% of the teams using it at that peak stop using it within the following four weeks.</p>
+
+
+
+<p class="wp-block-paragraph">Google has experienced this pattern before. Vercel&#8217;s <a href="https://vercel.com/blog/ai-gateway-production-index-september-2026" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">September production index</a> reports that Gemini 3 Flash lost 95% of its share of gateway tokens between May and August, with more than three-quarters of that lost volume moving to models from competing AI labs.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic continues to lead spending on Vercel&#8217;s AI Gateway, accounting for approximately 32% of October spending compared with nearly 15% for OpenAI. Through October, Anthropic also accounted for 42.7% of new paid teams&#8217; initial provider choices, compared with 24% for OpenAI and 16.5% for Google. Anthropic led that measure in nine of the previous 11 months.</p>
+
+
+
+<p class="wp-block-paragraph">OpenRouter&#8217;s announcement does not disclose whether Anthropic&#8217;s absolute spending has declined, how much of Google&#8217;s growth is attributable to Neon or whether existing customers are responsible for the change. The company was contacted for comment.</p>
+
+
+
+<p class="wp-block-paragraph">Gupta believes Google can convert auditing workloads into primary execution workloads if developers keep seeing favorable results in their own environments.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Once developers adopt a model and experience strong results firsthand, there&#8217;s a natural path toward broader deployment.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Once developers adopt a model and experience strong results firsthand, there&#8217;s a natural path toward broader deployment,&rdquo; Gupta says.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic&#8217;s investment in Claude Code and its supporting agent ecosystem gives Google a competitor with established integrations across repository management, tool execution and agent orchestration. Gemini&#8217;s performance may justify a change in model routing, but replacing an established development environment carries a greater engineering cost.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The key challenge isn&#8217;t model quality so much as product execution: Google still has work to do around the developer experience, tooling, and infrastructure layer,&rdquo; Gupta says. &ldquo;If it moves aggressively there, I think the market may be underestimating the scale of the opportunity.&rdquo;</p>
+<p>The post <a href="https://thenewstack.io/google-overtakes-anthropic-openrouter/">Google overtook Anthropic in OpenRouter spend — for just one day</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

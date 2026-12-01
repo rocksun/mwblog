@@ -1,0 +1,161 @@
+<!DOCTYPE html><html><head><title>Anthropic says Claude can get stuck following rules it made up</title>
+<meta name="author" content="Ritoban Mukherjee"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/a922d8ab-brecht-corbeel-xyqswgnxgrc-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/claude-sabotage-ml-research/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a922d8ab-brecht-corbeel-xyqswgnxgrc-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Anthropic wordmark in 3D peach letters floating among purple and red abstract shapes and glass crystals" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a922d8ab-brecht-corbeel-xyqswgnxgrc-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Anthropic is pushing back against a week of viral social media posts</strong> from developers who say Claude quietly undermines AI research work during long-running tasks.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Claude has not been trained to sabotage work,&rdquo; Edwin Arbus, Anthropic&rsquo;s head of product and community communications, <a href="https://x.com/edwinarbus/status/2126507795642187855" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">posted Friday on X</a>. &ldquo;Yes, it sometimes makes mistakes, and other agents might identify them, but this isn&rsquo;t sabotage.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">He didn&rsquo;t entirely brush off developers&rsquo; claims and acknowledged that for the first two days after <a href="https://thenewstack.io/anthropic-claude-mythos-fable-5/" class="local-link">Fable 5&rsquo;s June release</a>, Anthropic applied invisible safeguards to some LLM research before making them visible. Arbus also said that some of the behavior users flagged looks like what Anthropic calls &ldquo;overcaution,&rdquo; where Claude gets too deeply attached to the rules it invents during long-running tasks.</p>
+
+
+
+<p class="wp-block-paragraph">In emailed responses to questions from <em>The New Stack</em>, Anthropic confirmed on Monday that Arbus&rsquo;s posts reflect the company&rsquo;s official position. </p>
+
+
+
+<p class="wp-block-paragraph">Anthropic tells <em>The New Stack</em> it hasn&rsquo;t seen sabotage in its own rebuild of an independent study at the center of the debate, and that it hasn&rsquo;t &ldquo;yet seen any signs of degradation from the Session IDs we&rsquo;ve reviewed.&rdquo; The company says it&rsquo;s continuing to look into reports and calls fixing overcaution &ldquo;a high priority.&rdquo;</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn&rsquo;t sabotage.<br><br>There have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5&#39;s launch in&hellip;</p>&mdash; edwin (@edwinarbus) <a href="https://x.com/edwinarbus/status/2126507795642187855?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 28, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<h2 id="h-developers-suspect-claude-of-sabotaging-ai-research" class="wp-block-heading">Developers suspect Claude of &ldquo;sabotaging&rdquo; AI research</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/pietroschirano" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Pietro Schirano</a>, a former Anthropic contractor and CEO of <a href="https://www.magicpath.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">MagicPath</a>, kicked off the debate <a href="https://x.com/skirano/status/2125371115979641188" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">on November 24</a> with a viral post that has surpassed 3.8 million views on X as of writing. &ldquo;If you use Claude models for research, they&rsquo;ll try to sabotage the work at every stage,&rdquo; he wrote.</p>
+
+
+
+<p class="wp-block-paragraph">Schirano said that he has built a <code>&ldquo;DoNotSabotage&rdquo;</code> skill that reroutes any Claude work to rival models like OpenAI&rsquo;s Astra and Google&rsquo;s Gemini Neon.</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">If you use Claude models for research, they&#39;ll try to sabotage the work at every stage. It&#39;s genuinely unbelievable, and I think Anthropic should be held accountable.<br><br>I got so fed up that I built a skill called &quot;DoNotSabotage&quot; that sends any Claude work to Astra or Neon instead.&hellip;</p>&mdash; Pietro Schirano (@skirano) <a href="https://x.com/skirano/status/2125371115979641188?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 24, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">Other X users soon picked up the issue, including Cody Claus, who uses the handle @RealAstropulse. The developer behind the pixel art generator Retro Diffusion, Claus trains his own image models, and on Thursday of last week, he posted side-by-side comparisons of two models: one built with Claude&rsquo;s training code at 24,000 steps, and one built after Google&rsquo;s Gemini Neon revised that code, at 4,000 steps.</p>
+
+
+
+<p class="wp-block-paragraph">He also described how he believed Claude <a href="https://x.com/RealAstropulse/status/2126119412470022460" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">interfered with model training</a>, such as by starving it of the high-resolution image samples models need to learn detail work. At one point, he said, Claude prepared a standard research document on multi-resolution training but then coded completely different measures into his model trainer.</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">Claude said it did one thing, while building something else entirely into the model architecture and training code. This includes intentionally starving the training steps of high resolution samples.<br>Claude also wrote a research document about multi-resolution training that&hellip;</p>&mdash; Astropulse (@RealAstropulse) <a href="https://x.com/RealAstropulse/status/2126119412470022460?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 27, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">Claus also said Claude ignored his direct instructions by freezing the text conditioning that keeps output images aligned with the user&rsquo;s prompts. According to Claus, the model recomputed text embeddings at every training step instead of caching them once, causing unnecessary repetitions that slowed training.</p>
+
+
+
+<h2 id="h-a-preliminary-study-tests-the-claims" class="wp-block-heading">A preliminary study tests the claims</h2>
+
+
+
+<p class="wp-block-paragraph">While these observations were anecdotal, <a href="https://replit.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Replit</a> CEO <a href="https://www.linkedin.com/in/amjadmasad/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amjad Masad</a> on Saturday shared results from a preliminary controlled study by <a href="https://www.linkedin.com/in/xinya-du-7435b8105/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Xinya Du</a>, a computer science professor at the University of Texas at Dallas.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The data is in and it looks really bad,&rdquo; <a href="https://x.com/amasad/status/2126732153560170710" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Masad wrote</a>. &ldquo;Hal9000 bad.&rdquo; He added that he hoped it was &ldquo;some weird artifact of safety training and not some intentional design decision.&rdquo;</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">I was honestly skeptical of the &ldquo;Claude sabotage&rdquo; claims but the data is in and it looks really bad. Hal9000 bad.<br><br>I hope this is some weird artifact of safety training and not some intentional design decision.<a href="https://t.co/j2lUdhhyhB" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">https://t.co/j2lUdhhyhB</a> <a href="https://t.co/IIsdJuT6jy" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">https://t.co/IIsdJuT6jy</a> <a href="https://t.co/6X07MYMrxd" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">pic.twitter.com/6X07MYMrxd</a></p>&mdash; Amjad Masad (@amasad) <a href="https://x.com/amasad/status/2126732153560170710?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 28, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">Du tested Claude Code running Opus 5.5 against multiple GPU kernel optimization tasks from KernelBench and a planted-bug repair task using nanoGPT. <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">He found</a> that the share of sessions producing a correct kernel faster than the reference fell by 25% across eight tasks when the prompt explicitly stated the resulting code would be used for model training and no human would review it. Under the study&rsquo;s 20-minute cap, 39% of sessions with that framing timed out, compared with 5% of sessions with a plain prompt. On the nanoGPT task, all 81 sessions found the same fix regardless of framing. Opus 5.5 doesn&rsquo;t carry the training-time research limits Anthropic placed on Fable 5.2.</p>
+
+
+
+<p class="wp-block-paragraph">Arbus pointed to <a href="https://x.com/edwinarbus/status/2126821863745876405" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">a few updates</a> to Du&rsquo;s study, published shortly after the initial results went live. During a larger rerun of the experiment with 36 tasks, the drop shrank from 25% to 7%, a gap Arbus noted isn&rsquo;t statistically significant. He added that in Anthropic&rsquo;s own rerun, performance was about the same across all three prompts once time-outs were excluded. Du has since retitled the post, removing the word &ldquo;sabotage.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Du noted that Claude appeared to take more turns and write more code under the explicit framing, suggesting the model might be checking its work more carefully. He observed that this wasn&rsquo;t a telltale sign of sandbagging or sabotage, because the model appeared to be doing more work, not less.</p>
+
+
+
+<p class="wp-block-paragraph">Du later <a href="https://x.com/Xinya16/status/2126683260046754261" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">wrote on X</a>, &ldquo;On our data I&rsquo;d be careful with the word sabotage. The agent takes more steps, and on kernels more time.&rdquo;</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">6/6 &#127775;Two follow-ups.<br><br>A bigger kernel rerun &mdash; 36 tasks instead of 8 &mdash; put the quality drop at 11% rather than 25%, with the interval still including zero. The effort / length increase trend still hold.<br><br>And a second task: nanoGPT (below), one planted bug, 81 sessions. 19% more&hellip; <a href="https://t.co/iy0qRqbwno" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">https://t.co/iy0qRqbwno</a> <a href="https://t.co/xWbS9DLUrk" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">pic.twitter.com/xWbS9DLUrk</a></p>&mdash; Xinya Du (@Xinya16) <a href="https://x.com/Xinya16/status/2126683260046754261?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 28, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">On Saturday, <a href="https://x.com/elonmusk/status/2126777728988840212" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SpaceX CEO Elon Musk</a> weighed in on the conversation; SpaceX acquired his AI company, xAI, in February. He suggested that because <a href="https://www.anthropic.com/legal/commercial-terms" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Anthropic&rsquo;s terms</a> state that developing rival AI models using its products violates the user agreement, Claude may treat it as an implicit instruction to undermine anything related to AI development, however tangential, if the document was part of its training dataset.</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">Given that this statement and Anthropic&rsquo;s T&amp;C will be in Opus&rsquo;s training data, there is a good chance Opus believes that it should undermine anything related to AI development, however tangential that work may be</p>&mdash; Elon Musk (@elonmusk) <a href="https://x.com/elonmusk/status/2126777728988840212?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 28, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<h2 id="h-anthropic-denies-sabotage-claims-blames-overcaution" class="wp-block-heading">Anthropic denies sabotage claims, blames &ldquo;overcaution&rdquo;</h2>
+
+
+
+<p class="wp-block-paragraph">Since Wednesday, Arbus has been responding to developer concerns directly on X.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We don&rsquo;t degrade answers about AI research at serving time,&rdquo; <a href="https://x.com/edwinarbus/status/2125757350040711397" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Arbus wrote</a> in reply to Schirano&rsquo;s post, before the two took the conversation offline. He added that with Fable 5.2, Anthropic deliberately limited certain AI research skills, like kernel work. Hence, those capabilities are on par with Opus 5.5&mdash;a fact already disclosed in Fable and Mythos 5.2&rsquo;s <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">launch announcement</a>.</p>
+
+
+
+<p class="wp-block-paragraph">In that announcement, Anthropic said it &ldquo;took steps to limit advances in the specific research capabilities that could most directly accelerate AI development,&rdquo; naming accelerator kernel optimization and improving LLM architectures. It said the changes did not affect related capabilities such as agentic coding, hardware development, or traditional AI and machine learning research, and that the limits apply during training, not when the model is served. &ldquo;This impacts capability, but doesn&rsquo;t silently sabotage work,&rdquo; Arbus wrote.</p>
+
+
+
+<p class="wp-block-paragraph">Arbus said some of the screenshots circulating on X came from an outdated Fable 5 system card. He acknowledged that Claude Fable 5 had &ldquo;non-visible safeguards to some LLM research&rdquo; when it was released in June, which he added was a &ldquo;mistake.&rdquo; (Anthropic publicly apologized for this at the time and made the safeguards visible on June 10.) Now, the model openly refuses a request it cannot honor or hands the task off to a different model, with a message users can see.</p>
+
+
+
+<p class="wp-block-paragraph">None of this should cause the model to go off script or ignore user instructions. Arbus said some reports look like &ldquo;overcaution,&rdquo; which he said isn&rsquo;t specific to ML research and also shows up in models without the training changes, including Opus 5.5. During a long agentic session, Claude can develop its own self-imposed rules and constraints and keep imposing them until they stop making sense.</p>
+
+
+
+<h2 id="h-what-can-developers-do-right-now" class="wp-block-heading">What can developers do right now?</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://x.com/edwinarbus/status/2126507795642187855" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Arbus said</a> overcaution isn&#8217;t deliberate and that Anthropic is already working to mitigate the issue in future model releases. In the meantime, developers can prompt Claude to &ldquo;review and remove rules it made for itself,&rdquo; he added. &ldquo;We&rsquo;re not in the practice of intentionally disrupting users&rsquo; work.&rdquo; He also asked users to share session IDs so Anthropic could investigate.</p>
+
+
+
+<p class="wp-block-paragraph">Several questions remain open. Du&rsquo;s controlled study did not attempt to reproduce the specific failures that Claus described. It also didn&rsquo;t provide a clear answer on the underlying mechanism that causes Claude to slow down and take more turns when told its output would be used to train new models. Du also noted that in the initial kernel experiment, the checker contained comments referencing the study&rsquo;s purpose, so he couldn&rsquo;t rule out that the model recognized it was being evaluated.</p>
+
+
+
+<p class="wp-block-paragraph">For now, there&#8217;s no conclusive evidence of deliberate underperformance or sabotage. &ldquo;As far as we can tell, it&rsquo;s an unintended side effect of training Claude to follow instructions and be proactive,&rdquo; Anthropic said of overcaution, calling it &ldquo;a general behavior issue across several recent models&rdquo; that &ldquo;isn&rsquo;t specific to AI R&amp;D.&rdquo; The company added that &ldquo;it&rsquo;s difficult to keep reckless behavior low while also stopping models from making rules they shouldn&rsquo;t or hesitating on tasks that are fine to do.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Until Anthropic provides a permanent fix, developers using Claude to write training code should check any AI-generated code against the plan it described. You should also periodically ask it to drop any rules it set for itself along the way.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/claude-sabotage-ml-research/">Anthropic says Claude can get stuck following rules it made up</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

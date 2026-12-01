@@ -1,0 +1,230 @@
+<!DOCTYPE html><html><head><title>The bill for agentic AI: Why agent-ready schemas are a cost strategy</title>
+<meta name="author" content="Jenny Morris"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/88f9baf3-allison-saeng-t-lff4owiz4-unsplash-1024x717.jpg">
+<link rel="canonical" href="https://thenewstack.io/agent-ready-schemas-cost-strategy/"></head><body><article><img width="1024" height="717" src="https://cdn.thenewstack.io/media/2026/11/88f9baf3-allison-saeng-t-lff4owiz4-unsplash-1024x717.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Minimalist 3D render of concentric orange line waves and translucent green peaks mirrored against a deep purple background, illustrating agentic AI workload variance." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/88f9baf3-allison-saeng-t-lff4owiz4-unsplash.jpg" /><p class="wp-block-paragraph"><strong>Nvidia reported a record quarter on November 17</strong>, posting $115.8 billion in revenue for its fiscal third quarter, up 103% from a year earlier, and raising next year’s growth outlook to about 75%. Yet the broader semiconductor and AI sector has faced selling pressure amid concerns about whether AI infrastructure spending will generate sufficient returns.</p>
+
+
+
+<p class="wp-block-paragraph">In Bank of America’s November fund manager survey, a record net 38% of respondents believed companies were overinvesting in AI, and 52% expect a major hyperscaler to announce a reduction in capital spending within six months (<a href="https://stocktwits.com/news-articles/markets/equity/bofa-says-ai-euphoria-is-over-after-fund-managers-cut-tech-exposure-by-most-since-2006/cNbawnMR9WF" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Stocktwits</a>). Nvidia’s CFO, Colette Kress, told investors that the company is “rigorously evaluating future investments, commitments, and guarantees.”</p>
+
+
+
+<p class="wp-block-paragraph">This matters to companies building agents. Chipmakers are paid by cloud providers, cloud providers by enterprises, and enterprises keep spending only as long as AI pays for itself. If the companies at the end of the chain cannot show a return, the spending stops there first.</p>
+
+
+
+<h2 id="h-what-companies-are-actually-afraid-of" class="wp-block-heading">What companies are actually afraid of</h2>
+
+
+
+<p class="wp-block-paragraph">Enterprises fear spending heavily on AI without knowing whether it delivers enough business value to justify the cost.</p>
+
+
+
+<p class="wp-block-paragraph">McKinsey’s July 2026 article, “<a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/is-that-ai-agent-worth-it-agentic-economics-and-the-modern-operating-model" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Is that AI agent worth it?</a>”, lays out the paradox. The inference cost of GPT-3.5-level capability fell from $20 to $0.07 per million tokens through 2024. Yet enterprise LLM spending tripled in the 12 months to the end of 2025. In McKinsey’s surveys, 93% of respondents report exceeding their AI budgets, and one in five organizations has limited its AI use because of operating costs.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Tokens are not value; tokens are the bill.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The view from the CEO’s office is no better. In PwC’s 2026 Global CEO Survey, only 12% of CEOs said AI had delivered both cost and revenue benefits, and 56% reported no significant financial benefit so far, reported <a href="https://www.business-standard.com/technology/artificial-intelligence/technology-tech-news-enterprise-ai-cost-token-prices-agentic-workflows-business-returns-126081101190_1.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>Business Standard</em></a><em>.</em></p>
+
+
+
+<p class="wp-block-paragraph">David Tepper, CEO of Pay-i, put it plainly in that McKinsey article: “Tokens are not value; tokens are the bill.” McKinsey recommends measuring the cost of completing a business task and comparing it with the outcome’s value.</p>
+
+
+
+<p class="wp-block-paragraph">Writing in <a href="https://www.ey.com/en_us/insights/ai/agentic-ai-token-costs" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>EY</em></a>, Shawn Smith put it another way: “Optimizing tokens without understanding <a href="https://thenewstack.io/finops-ai-token-economics/" data-type="link" data-id="https://thenewstack.io/finops-ai-token-economics/" class="local-link">total cost of ownership</a> is like managing a factory by watching the electricity bill.”</p>
+
+
+
+<p class="wp-block-paragraph">The cost of an agentic task depends on how many calls it takes and whether it completes successfully. An agent may be cheap per call, but repeated calls and human intervention when it fails can make the overall task expensive. Better retrieval can reduce the number of calls an agent needs and improve its chances of completing the task successfully.</p>
+
+
+
+<h2 class="wp-block-heading">The workload changed shape</h2>
+
+
+
+<p class="wp-block-paragraph">Token prices fell while bills rose because teams moved from chatbots that answer once to agents that search, call tools, check results, and try again before finishing a task.</p>
+
+
+
+<p class="wp-block-paragraph">In his <a href="https://www.ey.com/en_us/insights/ai/agentic-ai-token-costs" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>EY</em></a> piece, Smith offers an example: A customer-service chat that once cost $0.04 may now be a $1.20 orchestration, about 30 times more, once a single request turns into a <a href="https://thenewstack.io/jetbrains-central-ai-agents/" data-type="link" data-id="https://thenewstack.io/jetbrains-central-ai-agents/" class="local-link">multistep agent workflow</a>. EY notes that agentic workflows can consume hundreds of thousands of tokens in a single session, where a chat needed hundreds.</p>
+
+
+
+<p class="wp-block-paragraph">McKinsey names six drivers of that cost. Four of them describe what happens around retrieval:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Long-lived context.</strong> Models are stateless, so an agent resends what it has gathered at every step. As a task progresses, the repeated context can substantially increase token consumption.</li>
+
+
+
+<li><strong>Refinement is the sink.</strong> About 60% of an agentic task’s cost goes to checking, repairing, and reverifying answers, not to the first answer.</li>
+
+
+
+<li><strong>Autonomy creates variance.</strong> The same task can cost 30 times more on one run than another, depending on the path the agent takes.</li>
+
+
+
+<li><strong>Information structure.</strong> How information is presented to the model changes how many tokens it consumes.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Search results can remain in the agent’s context for later steps, while irrelevant results lead to additional searches or verification. An agent that guesses how to query unfamiliar data may repeat the process several times.</p>
+
+
+
+<p class="wp-block-paragraph">And agents search far more than people do. Perplexity has described single tasks that trigger hundreds or thousands of retrieval operations within a few minutes. At that volume, cost is no longer counted per query. It is counted per task, and the total cost grows with the number of tasks the business runs.</p>
+
+
+
+<h2 class="wp-block-heading">Where the bill comes from: an agent learning your data on the job</h2>
+
+
+
+<p class="wp-block-paragraph">An agent that has never seen your search application has to learn it by trial and error. It sends a broad query, reads the results, guesses at field names, tries a filter, gets nothing back, loosens it and tries again. Each attempt adds to token usage, and any search results the agent retains in its context may be processed again in subsequent model calls.</p>
+
+
+
+<p class="wp-block-paragraph">Take a shopper’s request: “Find me a black dress rated at least 4.0.” The agent needs to understand how product attributes are represented in the catalog before it can construct the right query:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Field names don’t explain how to search them.</strong> A product catalog may have <code>title</code>, <code>description</code>, and <code>tags</code> fields, but an agent needs to know which fields are searchable and how to use them. Without that information, it may search the wrong fields or miss relevant products.</li>
+
+
+
+<li><strong>Categories require exact matches.</strong> An agent can see the <code>category_path</code> field without knowing its valid values. If it guesses <code>"Dresses"</code> when the catalog uses <code>"Women's Clothing"</code>, the query returns no results, forcing the agent to investigate and retry.</li>
+
+
+
+<li><strong>Some attributes aren’t available.</strong> If the shopper adds “I’m 5’3”, the catalog may have no field for garment length or fit. An agent that doesn’t know this may keep searching for information the application cannot provide.</li>
+</ul>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“An agent rediscovers them for every task and user, and pays for each lesson in tokens, queries, and time.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">None of these is hard. The developer who defined the schema knows all three. An agent rediscovers them for every task and user, and pays for each lesson in tokens, queries, and time.</p>
+
+
+
+<h2 class="wp-block-heading">Agent-ready schemas: teach the agent once</h2>
+
+
+
+<p class="wp-block-paragraph">An agent-ready schema captures what the application’s builders know, so the agent doesn’t have to rediscover it. <a href="https://vespa.ai/?utm_source=article&amp;utm_medium=referral&amp;utm_campaign=bill_for_agentic_ai&amp;utm_content=vespa_mention_1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vespa</a> automatically generates an agent skill from the application schema. Developers can enrich it with explanations of what the data contains, what each field means, and which rank profile to use for each request type. The generated skill incorporates those explanations and is served at <code>/skills/v1/</code> on the same endpoint as search. Turning it on requires one element in <code>services.xml</code>, and <a href="https://blog.vespa.ai/introducing-agent-ready-schemas/?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">the skill stays in step with the schema</a> on every deploy.</p>
+
+
+
+<p class="wp-block-paragraph">The agent reads the skill once before it queries. It then knows which fields to search and how to use them, which category names exist and how to find them, and which ranking strategy fits the request.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://vespa.ai/?utm_source=article&amp;utm_medium=referral&amp;utm_campaign=bill_for_agentic_ai&amp;utm_content=vespa_mention_2" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vespa</a>‘s own evaluations, published on November 16, measured the impact of providing agents with schema skills:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Multi-turn agent evaluation:</strong> Using 20 product-discovery task templates, agents with the full schema skill used a quarter as many queries, 30% less model time, and 40% fewer tokens than agents without the skill, while achieving better correctness.</li>
+
+
+
+<li><strong>STaRK-Amazon:</strong> In an evaluation involving approximately one million products, agents with the skill achieved 12% higher relevance (MRR) and 68% lower token cost than agents without it.</li>
+
+
+
+<li><strong>One-shot evaluation:</strong> On tasks requiring knowledge of the data, the full skill achieved 93% correctness, compared with 9% for the skill without explanations. Field names and types alone are not enough: the meaning is what lets the agent write the right query the first time.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">These evaluations show that giving agents access to schema skills improves performance and reduces costs, while developer-written explanations further improve their ability to construct correct queries.</p>
+
+
+
+<h2 class="wp-block-heading">Efficiency is a scale problem</h2>
+
+
+
+<p class="wp-block-paragraph">A 40% reduction in token use can produce substantial savings at production scale.</p>
+
+
+
+<p class="wp-block-paragraph">Consider an illustrative example. Assume a company runs 100,000 agent tasks a day, each using 50,000 tokens and 10 searches without a skill, at a blended $3 per million tokens. Apply the results from the multi-turn agent evaluation above: 40% fewer tokens and a quarter of the queries.</p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><thead><tr><th>Metric</th><th>Without the skill</th><th>With the skill</th></tr></thead><tbody><tr><td>Tokens per task</td><td>50,000</td><td>30,000</td></tr><tr><td>Model cost per day</td><td>$15,000</td><td>$9,000</td></tr><tr><td>Model cost per year</td><td>$5.48M</td><td>$3.29M</td></tr><tr><td>Searches sent to the retrieval layer per day</td><td>1,000,000</td><td>250,000</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">That is about $2.19 million a year saved on model cost, from the same agent doing the same work. </p>
+
+
+
+<p class="wp-block-paragraph">The reduction in search queries matters too.  750,000 fewer searches per day reduce the load on the retrieval infrastructure and reduce the chances of a slow query delaying an agent’s workflow.</p>
+
+
+
+<p class="wp-block-paragraph">More predictable costs may be another benefit. McKinsey found that the same task can cost 30 times more on one run than another. Different paths through trial and error can contribute to that variation. An agent that knows the data from the start may take fewer wrong turns, making its cost easier to predict and budget.</p>
+
+
+
+<h2 class="wp-block-heading">Quality and cost problems have the same solution</h2>
+
+
+
+<p class="wp-block-paragraph">In <a href="https://thenewstack.io/agentic-ai-retrieval-problem/" class="local-link">Agentic AI, it doesn’t have a model problem. It has a retrieval problem</a>; I discussed how <a href="https://thenewstack.io/ai-agents-retrieval-agent-ready-schema/" data-type="link" data-id="https://thenewstack.io/ai-agents-retrieval-agent-ready-schema/" class="local-link">retrieval quality affects</a> an agent’s ability to answer questions correctly. On BrowseComp-Plus, GPT-4.1 answered 93.49% of questions correctly when handed the right documents, and 14.58% when it had to find them with a weak retriever. The difference was in the evidence the retriever supplied.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“In Agentic AI, it doesn’t have a model problem. It has a retrieval problem.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The same retrieval problems also affect cost. An agent that understands the schema can reduce unnecessary queries and token usage while improving its chances of completing the task correctly.</p>
+
+
+
+<p class="wp-block-paragraph">That is what the market is asking for right now. Investors are questioning whether AI infrastructure will pay back. Enterprises will keep spending on agents that demonstrate business value relative to their operating costs and cut the ones that don’t. </p>
+
+
+
+<p class="wp-block-paragraph">If you run agents against your own search application, here are three steps you can take:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Add explanations to your schema: what the data is, what each field means, and when to use each rank profile.</li>
+
+
+
+<li>Turn on the schema skill and point your agent at it before it writes queries.</li>
+
+
+
+<li>Measure per completed task, not per call: tokens, queries, time, and whether the answer was right.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">As your agentic workloads grow, avoiding unnecessary queries becomes increasingly important to keeping your operating costs under control.</p>
+<p>The post <a href="https://thenewstack.io/agent-ready-schemas-cost-strategy/">The bill for agentic AI: Why agent-ready schemas are a cost strategy</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

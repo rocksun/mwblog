@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><title>Runpod can now manage the GPUs you already own</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/adad4c7e-runpod-billboard-768x1024.jpg">
+<link rel="canonical" href="https://thenewstack.io/runpod-hybrid-cloud-gpus/"></head><body><article><img width="768" height="1024" src="https://cdn.thenewstack.io/media/2026/11/adad4c7e-runpod-billboard-768x1024.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/adad4c7e-runpod-billboard-scaled.jpg" />
+<p class="wp-block-paragraph"><a href="https://www.runpod.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Runpod</a> on Tuesday launched <a href="https://www.runpod.io/hybrid-cloud" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Runpod Hybrid Cloud</a>, which brings the GPUs a company already owns or rents under Runpod&#8217;s orchestration layer. Developers deploy to those machines with the same tools they use on Runpod&#8217;s own cloud, with Runpod&#8217;s capacity only kicking in when needed.</p>
+
+
+
+<p class="wp-block-paragraph">Thanks to the global <a href="https://www.runpod.io/blog/the-gpu-supply-supercycle-is-here" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">GPU crunch</a>, AI teams now often run workloads across a variety of clouds and maybe a few racks of their own servers. </p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/runpod-ai-infrastructure-reality/" class="local-link">Runpod</a>, which got its start offering up GPUs from its two <a href="https://www.runpod.io/blog/a-note-to-the-developers-who-built-runpod-with-us" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">founders&#8217; basements</a>, wants to manage all of it.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="515" height="363" src="https://cdn.thenewstack.io/media/2026/11/437c7550-runpod-hybrid-cloud-screenshot.png" alt="" class="wp-image-22845071"/><figcaption class="wp-element-caption">Runpod Hybrid Cloud. Credit: Runpod.</figcaption></figure>
+
+
+
+<h3 id="h-a-seller-s-market" class="wp-block-heading">A seller&#8217;s market</h3>
+
+
+
+<p class="wp-block-paragraph">Runpod co-founder and CEO Zhen Lu tells <em>The New Stack</em> that we&#8217;re now in &#8220;more of a seller&#8217;s market for better or for worse.&#8221; The hyperscalers used to seem to have infinite compute, he notes. But now, providers decide how much you get and what you have to pay &#8212; and they don&#8217;t negotiate.</p>
+
+
+
+<p class="wp-block-paragraph">That, Lu says, has created a &#8220;very, very fragmented compute landscape&#8221; that most companies aren&#8217;t equipped to deal with. Teams that previously relied on a single hyperscaler now wonder, as he puts it, &#8220;why do I have suddenly 10 clouds and like 30 deployments?&#8221;</p>
+
+
+
+<h3 id="h-built-in-a-basement" class="wp-block-heading">Built in a basement</h3>
+
+
+
+<p class="wp-block-paragraph">Runpod has lived with that kind of fragmentation since day one, Lu says, which puts it in a unique position to solve these issues for its customers. </p>
+
+
+
+<p class="wp-block-paragraph">Its first compute partners were other people with GPUs at home, so its software had to cope with consumer internet connections (and the &#8220;really, really crappy upload&#8221; that came with them) and whatever network setup a partner happened to have.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;So we ended up writing our own network layer, right?&#8221; Lu says. &#8220;We have our own overlay.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Today, he stressed, Runpod treats even its <a href="https://thenewstack.io/?p=22816787" class="local-link">neocloud</a> partners as bare-metal providers and doesn&#8217;t give them access to the operating system anymore. &#8220;What we found is that we&#8217;re way better at security than all of these people,&#8221; Lu says.</p>
+
+
+
+<h3 id="h-how-it-works" class="wp-block-heading">How it works</h3>
+
+
+
+<p class="wp-block-paragraph">Runpod Hybrid Cloud now brings that same layer to a customer&#8217;s own hardware. A host agent, installed with a single command, dials out to Runpod&#8217;s control plane over an encrypted overlay network, so there&#8217;s no need to open inbound ports. </p>
+
+
+
+<p class="wp-block-paragraph">Runpod verifies each machine and adds it to a pool that only that specific customer&#8217;s organization can see. Workloads run in standard containers and SSH still works. Customers can pull the agent whenever they want.</p>
+
+
+
+<p class="wp-block-paragraph">Runpod charges an annual fee for managing the hardware, which grows with the size of a customer&#8217;s fleet. </p>
+
+
+
+<p class="wp-block-paragraph">For now, Runpod engineers onboard each customer directly, and the list of early customers is short. Shared roles, budgets, and audit logs across owned and cloud capacity haven&#8217;t shipped yet.</p>
+
+
+
+<p class="wp-block-paragraph">Lu also pushes back on vendors that promise GPUs scattered across data centers can behave like one tightly networked cluster. &#8220;If you ultimately need a nine-node InfiniBand cluster, for example, then you should go try to procure a nine-node InfiniBand cluster,&#8221; he says.</p>
+
+
+
+<h3 id="h-not-a-neocloud" class="wp-block-heading">Not a neocloud</h3>
+
+
+
+<p class="wp-block-paragraph">For a company that makes its money selling GPU hours, putting a customer&#8217;s own machines first is a bit of an odd move. When capacity is tight, Lu says, Runpod sometimes tells prospects to keep their existing hardware and run Runpod on top of it.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Actually, we don&#8217;t care because we&#8217;re only doing the underlying capacity thing because we feel like developers need it,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Lu has &#8220;a lot of respect&#8221; for <a href="https://www.coreweave.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CoreWeave</a>, he says, but running a neocloud at that scale is &#8220;just not what I&#8217;m super interested in.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">The complaint Runpod hears a lot from customers and prospects, Lu says, is that their GPUs are &#8220;so freaking expensive, but they&#8217;re just sitting around doing nothing all the time.&#8221; </p>
+
+
+
+<p class="wp-block-paragraph">Indeed, <a href="https://cast.ai/reports/kubernetes-optimization-report/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Cast AI&#8217;s analysis</a> of tens of thousands of Kubernetes clusters on AWS, Azure, and Google Cloud put average GPU utilization at just 5% earlier this year, while the <a href="https://getdeploying.com/gpu-price-index" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">median on-demand price for an H100</a> is up about a third over the last 12 months. For companies that are already sitting on that much idle hardware, putting it to work may be an easier sell than signing up for yet another GPU reservation.</p>
+<p>The post <a href="https://thenewstack.io/runpod-hybrid-cloud-gpus/">Runpod can now manage the GPUs you already own</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

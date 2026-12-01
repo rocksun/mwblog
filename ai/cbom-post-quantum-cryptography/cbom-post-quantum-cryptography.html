@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><head><title>Your SBOM lists the crypto library. Where does your app actually use RSA?</title>
+<meta name="author" content="Manish Kapur"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/229a3767-getty-images-vlmkazuu6qw-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/cbom-post-quantum-cryptography/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/229a3767-getty-images-vlmkazuu6qw-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark blue abstract digital topographic lines representing hidden RSA cryptography dependencies within application code." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/229a3767-getty-images-vlmkazuu6qw-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>Suppose you own a payments service</strong> and your security team asks where it still uses RSA for encryption. You pull up the <a href="https://thenewstack.io/minimus-open-source-container-security/" data-type="link" data-id="https://thenewstack.io/minimus-open-source-container-security/" class="local-link">software bill of materials</a> (SBOM) for the last release. It lists Bouncy Castle, a cryptography library, right down to the version. Then the question hits you: <em>Do I need to plan a migration?</em></p>
+
+
+
+<p class="wp-block-paragraph">You can&rsquo;t determine the answer from that SBOM. The library supports many algorithms, and its presence doesn&rsquo;t tell you which one the service selected, whether it uses RSA to encrypt data or verify a signature, or where a developer would change that choice. Updating the package could leave the application doing exactly what it did before.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Updating the package could leave the application doing exactly what it did before.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That distinction is key for teams that are preparing for a <a href="https://thenewstack.io/post-quantum-cryptography-deadline-2029/" data-type="link" data-id="https://thenewstack.io/post-quantum-cryptography-deadline-2029/" class="local-link">future of post-quantum cryptography</a>. Before you can decide whether to update a library, change a setting, or revise a protocol, you need to know how the service uses cryptography. A cryptographic bill of materials (CBOM) lets teams <a href="https://www.sonarsource.com/blog/why-you-need-a-cbom/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">inventory those uses</a> without starting a fresh investigation every time an algorithm needs to change. <a href="https://csrc.nist.gov/pubs/ir/8547/final" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NIST</a> plans to deprecate RSA and elliptic-curve algorithms after 2030 and disallow them after 2035.</p>
+
+
+
+<h2 id="h-trace-the-algorithm-from-configuration-to-code" class="wp-block-heading">Trace the algorithm from configuration to code</h2>
+
+
+
+<p class="wp-block-paragraph">How would you find out whether the service actually requests RSA?</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: java; gutter: false; title: ; notranslate">
+Java
+String transform = config.get(&quot;token.cipher&quot;);
+Cipher cipher = Cipher.getInstance(transform);
+cipher.init(Cipher.ENCRYPT_MODE, publicKey);
+</pre></div>
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/java-modernizes-new-tools-for-ai-and-quantum-age/" data-type="link" data-id="https://thenewstack.io/java-modernizes-new-tools-for-ai-and-quantum-age/" class="local-link">Searching this Java code</a> for RSA won&rsquo;t find it. The last line initializes a cipher for encryption, but the first line reads the algorithm and padding from <code>token.cipher</code>. Suppose that setting is <code>RSA/ECB/PKCS1Padding</code>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Searching this Java code for RSA won&rsquo;t find it.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">If the analysis traces that value to <code>Cipher.getInstance</code>, the CBOM can tell you what the package list couldn&rsquo;t: this call requests RSA encryption with PKCS #1 v1.5 padding. That gives the developer a specific place to review, even before a post-quantum migration: the <a href="https://www.rfc-editor.org/info/rfc8017/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">RSA specification</a> retains this encryption scheme for compatibility with existing applications.</p>
+
+
+
+<p class="wp-block-paragraph">A tool can record that finding in <a href="https://cyclonedx.org/guides/OWASP_CycloneDX-Authoritative-Guide-to-CBOM-en.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CycloneDX</a>, an open standard from OWASP for machine-readable bills of materials. Alongside the algorithm, it can include the source file and line so the developer can go straight to the call.</p>
+
+
+
+<h2 class="wp-block-heading">Prioritize by what the cryptography protects</h2>
+
+
+
+<p class="wp-block-paragraph">Two services can both need a post-quantum migration for different reasons. Suppose one sends medical records over a connection that uses a quantum-vulnerable key exchange. Another accepts short-lived access tokens signed with RSA. Which would you move first?</p>
+
+
+
+<p class="wp-block-paragraph">For the medical records, ask how long the contents must stay confidential. Someone could capture the encrypted traffic today and keep it, hoping to decrypt it later. If the records must stay private for 15 years, everything sent before the connection migrates stays exposed for that long. Migrate in year 10, and you have sent 10 years of records that someone could decrypt later. That&rsquo;s the risk <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NIST calls &ldquo;harvest now, decrypt later.&rdquo;</a></p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;If the records must stay private for 15 years, everything sent before the connection migrates stays exposed for that long.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The token&rsquo;s signature protects authenticity, not secrecy. The concern isn&rsquo;t that someone will read an expired token years from now. It&rsquo;s that a service that still trusts a vulnerable signing key could accept a forged token once that key is recovered. A short token lifetime doesn&rsquo;t retire the key. To plan that change, you need to know which services verify the signatures and when they can accept the issuer&rsquo;s new signature scheme.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NIST has standardized</a> ML-KEM for establishing a shared secret and ML-DSA and SLH-DSA for digital signatures. These serve different purposes; none is a drop-in replacement for the Java cipher setting above. The CBOM identifies the cryptographic operation, and the service owner knows what it protects and which other systems must change with it.</p>
+
+
+
+<h2 class="wp-block-heading">Make the inventory part of the build</h2>
+
+
+
+<p class="wp-block-paragraph">I&rsquo;d start with one service and a simple test: give its CBOM to a developer who didn&rsquo;t generate it. Can they trace an entry to the call that uses the algorithm and explain where its parameters came from? If the algorithm comes from deployment configuration the build can&rsquo;t see, the honest result is an unresolved value. Record that gap and check the deployment rather than reporting a default as a production fact.</p>
+
+
+
+<p class="wp-block-paragraph">Then generate the inventory alongside the SBOM in CI. With the same code, configuration, and analysis, the result should be repeatable. On a test branch, change <code>token.cipher</code> in a configuration file the build actually reads. Leave the Java call and dependencies alone. The package list should stay the same. The cryptographic inventory should show the new choice and point to the same call site. That&rsquo;s a small, concrete test of whether your pipeline notices the change you actually care about.</p>
+
+
+
+<p class="wp-block-paragraph">A CBOM won&rsquo;t migrate a service or prove it&rsquo;s compliant. What it can change is the conversation around the next release. Back at the payments service, the package list told you that Bouncy Castle shipped. The CBOM points you to the call that requests RSA encryption and the setting that selects its padding. Now you can ask the team on the other end of that exchange what it can decrypt and plan the change together. A current inventory turns &ldquo;Where do we use RSA?&rdquo; into a decision the software owners can make.</p>
+<p>The post <a href="https://thenewstack.io/cbom-post-quantum-cryptography/">Your SBOM lists the crypto library. Where does your app actually use RSA?</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

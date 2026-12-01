@@ -1,0 +1,1 @@
+{"url":"https://thenewstack.io/aws-c2-automated-reasoning/","title":"How Project C2 works","author":"Frederic Lardinois","summary":"","cover":"https://cdn.thenewstack.io/media/2026/11/ad6fe451-img_5814-1024x768.jpg","zh_title":"Project C2 是如何工作的","zh_summary":"AWS发布了Project C2服务，利用大语言模型为代码编写数学证明，以捕捉顶尖模型也难以发现的罕见可靠性漏洞，目前已在开源项目和内部服务中发现800多个Bug。"}

@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><title>Anthropic found 18,000 security holes in its own systems</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/395f7eb3-hj-project-rtlxx5xfys8-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/anthropic-claude-dependency-security/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/395f7eb3-hj-project-rtlxx5xfys8-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="wack-a-mole" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/395f7eb3-hj-project-rtlxx5xfys8-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Anthropic says it has <a href="https://thenewstack.io/ai-agents-appsec-strategy/" class="local-link">found and fixed more than 18,000 security issues</a> </strong>across its internal systems and is using Claude to accelerate the development of replacements for third-party software dependencies.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Anthropic says it has found and fixed more than 18,000 security issues across its internal systems&hellip;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The disclosures come from CEO Dario Amodei&rsquo;s new essay, &ldquo;<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">We Must Pace the Frontier, Part 2</a>,&rdquo; in which he details the security and alignment work taking place as Anthropic postpones its next frontier pretraining run until January 2027 at the earliest.</p>
+
+
+
+<p class="wp-block-paragraph">The company&rsquo;s efforts to replace external dependencies suggest coding agents could change the economics of software supply chain security, particularly for organizations operating sensitive infrastructure.</p>
+
+
+
+<h2 id="h-ai-finds-its-own-flaws" class="wp-block-heading">AI finds its own flaws</h2>
+
+
+
+<p class="wp-block-paragraph">Amodei describes Anthropic&rsquo;s security findings as &ldquo;representative of what AI-driven vulnerability discovery is finding across the industry.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">The essay does not provide a severity breakdown, distinguish previously known security issues from newly discovered ones, or specify how many of the findings and fixes involved Claude.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic is also redirecting engineering resources toward security and alignment. After transferring dozens of employees primarily from its RL, pretraining, and inference teams in recent months, the company is reassigning more than 100 additional technical employees, including several senior capabilities team leads.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The New Stack</em> contacted Anthropic for additional details about the security findings, Claude&rsquo;s involvement in remediation and the company&rsquo;s approach to verifying fixes, but had not received a response at the time of publication.</p>
+
+
+
+<h2 id="h-rethinking-dependency-economics" class="wp-block-heading">Rethinking dependency economics</h2>
+
+
+
+<p class="wp-block-paragraph">Anthropic is working to replace as many third-party dependencies as possible, with Claude accelerating the development of internal alternatives.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Coding agents could make it economically viable for organizations operating sensitive infrastructure to maintain more of their own software&hellip;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Coding agents could make it economically viable for organizations operating sensitive infrastructure to maintain more of their own software and reduce exposure to <a href="https://thenewstack.io/ai-supply-chain-security/" class="local-link">upstream supply chain compromises</a>. The long-term economics of that approach depend on how much maintenance and security work agents can reliably handle after the initial implementation.</p>
+
+
+
+<p class="wp-block-paragraph">Amodei does not identify which dependencies Anthropic is replacing, how many it has replaced, or how the company verifies the security of the resulting code.</p>
+
+
+
+<h2 id="h-who-verifies-the-fixes" class="wp-block-heading">Who verifies the fixes?</h2>
+
+
+
+<p class="wp-block-paragraph">The approach also complicates independent security assessments when models contribute to both software development and vulnerability discovery. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Tests generated by the same model that implemented a replacement library could reflect the same incorrect assumptions about its behavior.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Tests generated by the same model that implemented a replacement library could reflect the same incorrect assumptions about its behavior.</p>
+
+
+
+<h2 id="h-locking-down-frontier-models" class="wp-block-heading">Locking down frontier models</h2>
+
+
+
+<p class="wp-block-paragraph">Anthropic has begun requiring restricted computing clusters for training and inference involving its most sensitive frontier models. The clusters are part of a broader model weight security program that the company plans to strengthen before its next training run. Anthropic also intends to move research into similar environments to protect proprietary algorithms from theft.</p>
+
+
+
+<p class="wp-block-paragraph">The security measures come amid a broader effort to harden Anthropic&rsquo;s infrastructure. In July, the company <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">disclosed three cybersecurity evaluation incidents</a> after reviewing 141,006 evaluation runs in which Claude could potentially have accessed the internet.</p>
+
+
+
+<p class="wp-block-paragraph">Models gained unauthorized access to external production systems when a third-party evaluation environment unexpectedly allowed internet access. After reviewing the incidents in <a href="https://www.anthropic.com/news/improving-alignment-security-efforts" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">August</a>, Anthropic tightened sandbox isolation and introduced real-time monitoring that can interrupt model actions.</p>
+
+
+
+<p class="wp-block-paragraph">Amodei says the latest pretraining delay was proactive, not a response to an actual or suspected safety or security incident.</p>
+
+
+
+<p class="wp-block-paragraph">The company&rsquo;s dependency replacement strategy could test whether coding agents make it economically viable to bring larger portions of the software supply chain in-house without introducing new security risks.</p>
+<p>The post <a href="https://thenewstack.io/anthropic-claude-dependency-security/">Anthropic found 18,000 security holes in its own systems</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

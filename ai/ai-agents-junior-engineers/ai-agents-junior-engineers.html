@@ -1,0 +1,292 @@
+<!DOCTYPE html><html><head><title>My team kept hiring for a year. We didn’t hire a single junior engineer.</title>
+<meta name="author" content="Naseeb Ahmed Mian"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/6dcc238f-aakash-dhage-gxxn-6gq628-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agents-junior-engineers/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/6dcc238f-aakash-dhage-gxxn-6gq628-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract red geometric wireframe structure floating in a dark void, illustrating AI coding verification." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6dcc238f-aakash-dhage-gxxn-6gq628-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>I&rsquo;ve been on the same team for a year.</strong> In that time, we&rsquo;ve hired steadily and never once brought on a junior engineer.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">AI agents now handle the small tasks that used to turn a junior into a senior, so we redesigned task allocation and onboarding around that shift &mdash; leaning on a verification harness instead of mentorship.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Then I ran a small experiment to measure whether that harness actually builds judgment, and the results surprised me.</p>
+
+
+
+<h2 id="h-the-rung-that-isn-t-there-anymore" class="wp-block-heading">The rung that isn&rsquo;t there anymore</h2>
+
+
+
+<p class="wp-block-paragraph">Nobody on my team decided to <a href="https://thenewstack.io/ai-junior-developer-hiring/" data-type="link" data-id="https://thenewstack.io/ai-junior-developer-hiring/" class="local-link">stop hiring juniors</a>. It just stopped happening.</p>
+
+
+
+<p class="wp-block-paragraph">Every requisition we opened this year required someone who could land on day one, read an agent&rsquo;s output, and know when it&rsquo;s lying. That is at least a mid-level skill. The uncomfortable part isn&rsquo;t the hiring, though; it&rsquo;s the training.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">I learned to smell bad code by writing a lot of it and having someone point out the flaws: fixing off-by-one errors, writing boilerplate, reviewing small pull requests (PRs). That work was boring, and it was the apprenticeship.&nbsp;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The real question isn&#8217;t how we mentor juniors anymore. It is where judgment comes from once the work that used to build it disappears.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Agents do it now, which means the real question isn&rsquo;t how we mentor juniors anymore. It is where judgment comes from once the work that used to build it disappears.</p>
+
+
+
+<h2 class="wp-block-heading">How we reallocated the work</h2>
+
+
+
+<p class="wp-block-paragraph">Task allocation is where the shift shows up first. The old model was a ladder: juniors took the small, safe, boring tasks, while seniors handled design and review. Agents ate the bottom rung whole. Boilerplate, first-draft functions, obvious bug fixes, and first-pass reviews now go to an agent before a human ever enters the loop.</p>
+
+
+
+<p class="wp-block-paragraph">So we reallocated our engineers upward. People on my team now spend their time writing specifications, deciding what the software should do, and judging what the agent returns. The remaining human work is almost entirely judgment-based&mdash;precisely the skill a junior hasn&rsquo;t built yet. We didn&rsquo;t design this allocation on a whiteboard; the tools pulled it into shape, and we only noticed afterward that <a href="https://thenewstack.io/huang-ai-agents-engineers/" data-type="link" data-id="https://thenewstack.io/huang-ai-agents-engineers/" class="local-link">the entry-level lane</a> had quietly closed behind us.</p>
+
+
+
+<h2 class="wp-block-heading">Onboarding without the gentle slope</h2>
+
+
+
+<p class="wp-block-paragraph">Onboarding changed to match. A new hire used to ramp up on safe tasks, building a feel for the codebase one small PR at a time, with a senior engineer reading over their shoulder. That gentle slope is gone because there is no pile of boilerplate left to climb&mdash;the agent already wrote it. Onboarding now drops new hires straight into the deep end, reviewing and steering agent output in their first week, because that is the job we need done.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Our onboarding has quietly become a filter that assumes the very judgment it used to create.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">We redesigned onboarding around that reality rather than pretending otherwise. The first few days walk a new hire through reading a spec critically, spotting where an agent quietly guessed, and rejecting a plausible-looking diff&mdash;all on real tickets instead of toy exercises. It works well for someone who has already been burned a few times elsewhere, and it would be brutal for a true beginner. That is part of why beginners don&rsquo;t get hired. Our onboarding has quietly become a filter that assumes the very judgment it used to create.</p>
+
+
+
+<h2 class="wp-block-heading">Mentorship, minus the feedback loop</h2>
+
+
+
+<p class="wp-block-paragraph">Mentorship is the piece I&rsquo;m least happy about. The old mentorship loop was tight: a junior wrote code, a senior reviewed it, and the feedback landed on work the junior actually owned. That loop is <a href="https://thenewstack.io/future-ai-driven-devsecops/" data-type="link" data-id="https://thenewstack.io/future-ai-driven-devsecops/" class="local-link">how engineering taste transfers</a>.</p>
+
+
+
+<p class="wp-block-paragraph">When the agent writes the code, that loop thins out.</p>
+
+
+
+<p class="wp-block-paragraph">The agent quietly becomes the de facto mentor&mdash;the entity a newer engineer picks up patterns from&mdash;and it is a confident mentor that never once admits, &ldquo;I&rsquo;m guessing here.&rdquo; Outsourcing mentorship to a tool worries me. The only mentorship move I&rsquo;ve found that still works is low-tech: sit with someone and read an agent&rsquo;s output out loud together, asking what the tool decided that nobody asked it to decide. It&rsquo;s slow, it doesn&rsquo;t scale, and I don&rsquo;t have a better answer yet.</p>
+
+
+
+<h2 class="wp-block-heading">We didn&rsquo;t stand up a junior mentorship program</h2>
+
+
+
+<p class="wp-block-paragraph">Faced with this gap, we didn&rsquo;t stand up a junior mentorship program. The one concrete change we made relied on machinery, not people. Agents write code, and a second agent checks that code against a written spec we treat as the source of truth. If the code and the spec disagree, the check agent flags the discrepancy and blocks the merge. Earlier in the loop, the coding agent runs its own work in a throwaway environment and fixes whatever breaks, so by the time code reaches the spec check, the easy failures are gone, and the output looks clean.</p>
+
+
+
+<p class="wp-block-paragraph">This harness bought us a lot. It catches real drift between the spec and the code, blocks merges a tired human would have waved through, and helps us ship in weeks what used to take months. If you <a href="https://thenewstack.io/anthropic-claude-code-verification/" data-type="link" data-id="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link">let agents write most</a> of your code, a system like this stops being optional and becomes the baseline. However, it also rests on a bet worth stating out loud: that machinery can stand in for the judgment we used to grow slowly in people on small tasks.</p>
+
+
+
+<p class="wp-block-paragraph">I rebuilt a miniature version of our harness using three isolated agents and fed it the kind of request that routinely lands in a team chat:</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We need to dedupe our customer records by email before the nightly export.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">One agent wrote a spec from that single line. A second agent implemented the spec. A third checked the code against the spec, just like our production gate does. I kept a private criteria list of what I actually wanted: match emails case-insensitively, and when two records collide, keep the most recently updated one. I never shared that with the agents. I wanted to measure how they handled the gap between the one line I typed and the intent in my head.</p>
+
+
+
+<h2 class="wp-block-heading">I was wrong about how it failed</h2>
+
+
+
+<p class="wp-block-paragraph">I expected a vague one-liner to make the agent build something obviously, visibly broken&mdash;the way a confused junior might.</p>
+
+
+
+<p class="wp-block-paragraph">That isn&#8217;t what happened.</p>
+
+
+
+<p class="wp-block-paragraph">The spec came back clean and professional. It nailed both requirements I had silently wanted. However, it also made a pile of unrequested product decisions and stated every one with total authority: blank emails pass through as distinct, ties keep the first record, output stays in first-seen order, and mixed timestamp types are &ldquo;out of scope.&rdquo; Every one of those is a real product call, not an implementation detail. Whether two records without an email belong to the same customer is a question for the data owner, and the agent answered it in half a second with the same confident tone it used for my core requirements. A tired reviewer reads that spec and nods. It looks like competence.</p>
+
+
+
+<p class="wp-block-paragraph">The coding agent implemented the spec faithfully. The check agent compared the code to the spec, even noticed an ordering ambiguity, wrote, &ldquo;I flag it so a human can confirm,&rdquo; and then passed the build anyway:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+
+VERDICT: PASS (code matches spec, merge allowed)
+
+</pre></div>
+
+
+<p class="wp-block-paragraph">Green. Then I ran the merged function on data containing both a <code>datetime</code> object and an ISO string in the same email group&mdash;the exact kind of messy input real pipelines produce daily:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+
+
+Case 2 (same email, mixed timestamp types) CRASHED: TypeError - &#039;&gt;&#039; not supported between instances of &#039;str&#039; and &#039;datetime.datetime&#039;
+
+
+</pre></div>
+
+
+<p class="wp-block-paragraph">The gate passed code that crashes on ordinary input. It didn&#8217;t fail because the code broke the spec; it failed because the spec&mdash;written by an agent from my careless one-liner&mdash;had quietly ruled the crash out of scope, and the gate&rsquo;s only job is to verify code against the spec.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Nobody wrote that bug. The brief&rsquo;s silence did.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Nobody wrote that bug. The brief&rsquo;s silence did.</p>
+
+
+
+<h2 class="wp-block-heading">The gate answers the wrong question</h2>
+
+
+
+<p class="wp-block-paragraph">Here is the architecture of the problem:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+
+
+What I wanted (never written down)
+        &#9474;
+        &#9660;  &#x5B; The gap no gate checks ]
+One-line brief: &quot;dedupe customers by email&quot;
+        &#9474;
+        &#9660;
+&#x5B; Spec agent ] &#9472;&#9472;&#9658; Invents missing requirements
+        &#9474;
+        &#9660;
+&#x5B; Code agent ] &#9472;&#9472;&#9658; Implements the spec
+        &#9474;
+        &#9660;
+&#x5B; Check agent ] &#9472;&#9472;&#9658; Verifies code vs. spec only
+        &#9474;
+        &#9660;
+Merge allowed
+
+
+</pre></div>
+
+
+<p class="wp-block-paragraph">The check agent sits at the bottom, comparing code to spec, which is a useful verification step. Look at the top, though. Nothing checks the gap between what I wanted and the spec the agent invented. We treat the spec as our source of truth, yet that source of truth is just an agent&#8217;s guess at my intent. A green build means the code is faithful to that guess. It says nothing about whether the guess was right.</p>
+
+
+
+<p class="wp-block-paragraph">The gate is honest. It just answers a much smaller question than we think it does.</p>
+
+
+
+<h2 class="wp-block-heading">It wasn&rsquo;t a fluke!</h2>
+
+
+
+<p class="wp-block-paragraph">One run proves nothing, so I handed the exact same one-liner to five separate agents and counted how many unstated decisions each invented:</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Unstated decisions invented per run (same one-line brief)</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Run 1:</strong> 7</li>
+
+
+
+<li><strong>Run 2:</strong> 9</li>
+
+
+
+<li><strong>Run 3:</strong> 7</li>
+
+
+
+<li><strong>Run 4:</strong> 9</li>
+
+
+
+<li><strong>Run 5:</strong> 8</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Every run invented between seven and nine requirements I never wrote&mdash;a median of eight&mdash;from a brief that specified a single goal. They all converged on the same sensible core, showing the agents aren&rsquo;t careless. Yet on the single decision that causes a crash&mdash;mixed timestamps&mdash;they split. One of the five normalized the types so the comparison couldn&rsquo;t throw an error; the other four waved it away or ignored it. The agent that got it right didn&rsquo;t do so because anyone asked; it simply imagined a messier world than the others did. That imagination is the entire difference between a safe export and a 2 a.m. page. Same brief, four out of five primed to crash, and the gate would pass all five.</p>
+
+
+
+<p class="wp-block-paragraph">Luck decides which version you ship, operating in the space you didn&#8217;t think to fill.</p>
+
+
+
+<h2 class="wp-block-heading">The fixes that don&rsquo;t &hellip; fix it</h2>
+
+
+
+<p class="wp-block-paragraph">The obvious move is to throw a second reviewer agent at the problem, which we partly do. It helps at the margins. However, an agent reviewing another agent&rsquo;s work tends to share its blind spots, giving you more confidence rather than more coverage. Stacking models doesn&rsquo;t close a gap that sits above all of them.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Use a smarter model&#8221; is worse advice than it sounds, too. Research on ambiguous requirements shows this effect is strongest in the most capable models, because stronger models commit more readily to a confident, single answer rather than stopping to ask a clarifying question. Capability makes the silent guess more convincing, not less likely&mdash;the exact opposite of what you need when filling judgment gaps.</p>
+
+
+
+<h2 class="wp-block-heading">Is the harness actually working?</h2>
+
+
+
+<p class="wp-block-paragraph">Ask whether the harness works and you get two honest answers. At the job it was built for, it works well: it catches real drift between spec and code, blocks merges that would slip past a tired reviewer, and earns its keep every week. If you asked me to turn it off, I&rsquo;d refuse.</p>
+
+
+
+<p class="wp-block-paragraph">As a replacement for human judgment, it fails, and it was never going to succeed. It certifies that code conforms to a spec, and the spec is exactly where judgment went missing. A green result tells you nothing about whether the spec was right. Whether the harness works depends entirely on what you ask of it: catch drift, yes; make a green merge safe to trust, no.</p>
+
+
+
+<p class="wp-block-paragraph">That gap is the whole story.</p>
+
+
+
+<h2 class="wp-block-heading">What&rsquo;s missing</h2>
+
+
+
+<p class="wp-block-paragraph">What catches this isn&rsquo;t a tool. It is the reflex to look at a clean spec and ask what it decided on your behalf, to notice that &ldquo;out of scope&rdquo; is doing heavy lifting, and to anticipate&mdash;before you ever type the one-liner&mdash;that mixed timestamps are coming because you&rsquo;ve been burned by them before.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The gate can tell you the code matches the spec. It can&rsquo;t tell you the spec was worth matching.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That reflex is exactly what entry-level work used to build. Fix enough small bugs, and you learn where they hide. Agents do that work now, and they do it well enough that the gate stays green. Consequently, the signal a junior engineer used to learn from&mdash;something breaking right in front of them&mdash;never fires. My only safeguard is this: never trust an agent&rsquo;s output, and read its spec harder than its code, because the spec is where it did its guessing.</p>
+
+
+
+<p class="wp-block-paragraph">The gate can tell you the code matches the spec. It can&rsquo;t tell you the spec was worth matching. That remains a human&#8217;s job&mdash;and it&rsquo;s the one we stopped hiring for.</p>
+<p>The post <a href="https://thenewstack.io/ai-agents-junior-engineers/">My team kept hiring for a year. We didn&#8217;t hire a single junior engineer.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
