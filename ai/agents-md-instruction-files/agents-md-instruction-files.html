@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head><title>GitHub now has 1.4 million AGENTS.md files — and AI agents are rewriting their own rules</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/935c3563-silverfork-studio-eruptagfepi-unsplash-1024x745.jpg">
+<link rel="canonical" href="https://thenewstack.io/agents-md-instruction-files/"></head><body><article><img width="1024" height="745" src="https://cdn.thenewstack.io/media/2026/12/935c3563-silverfork-studio-eruptagfepi-unsplash-1024x745.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Robot and human puppet" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/935c3563-silverfork-studio-eruptagfepi-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Coding agents are helping rewrite the repository instructions that govern their behavior</strong>, raising concerns about how developers review and enforce those rules.</p>
+
+
+
+<p class="wp-block-paragraph">New <a href="https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">research</a> from University of Washington PhD student <a href="https://www.linkedin.com/in/reshabh/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Reshabh K. Sharma</a> finds that the number of AGENTS.md files on GitHub has grown 70-fold since August 2025.</p>
+
+
+
+<p class="wp-block-paragraph">Of GitHub&rsquo;s 100 most-starred repositories, 52 contain agent instruction files, and 33 of those repositories have at least one commit modifying the instructions attributed to AI.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;The biggest risk is the weakening of the rules by the AI to make its work easier.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The biggest risk is the weakening of the rules by the AI to make its work easier,&rdquo; Sharma tells <em>The New Stack. </em>&ldquo;These changes can include subtle word changes that weaken the rules and are easy to miss during code reviews.&rdquo;</p>
+
+
+
+<h2 id="h-instruction-files-are-exploding" class="wp-block-heading">Instruction files are exploding</h2>
+
+
+
+<p class="wp-block-paragraph">Sharma finds AGENTS.md files at the root of roughly 719,000 repositories, excluding forks, and archived projects. Between September and November, the number of CLAUDE.md files grew from 700,000 to 1.1 million, outpacing AGENTS.md growth by 11 percentage points.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Other than the growth, I&rsquo;m surprised that about half of these files are not at the root level of the repos,&rdquo; Sharma tells <em>The New Stack</em>. &ldquo;This implies that developers are actually writing different agent instruction files for different parts of the project.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">He sees an opportunity for further research into how developers can maintain consistency between instructions at different levels of a repository and enforce them collectively.</p>
+
+
+
+<h2 id="h-when-ai-rewrites-the-rules" class="wp-block-heading">When AI rewrites the rules</h2>
+
+
+
+<p class="wp-block-paragraph">Of the 2,573 commits to instruction files in the 52 repositories studied, 393 name AI as an author or co-author. Even after removing garrytan/gstack, which accounts for 101 of those commits, the percentage attributed to AI climbs from 6% in the final quarter of 2025 to 22% between October 1 and November 27, 2026.</p>
+
+
+
+<p class="wp-block-paragraph">The commit data does not account for undisclosed AI contributions or indicate whether humans reviewed the changes.</p>
+
+
+
+<h2 id="h-instruction-compliance-varies-by-model-and-harness" class="wp-block-heading">Instruction compliance varies by model and harness</h2>
+
+
+
+<p class="wp-block-paragraph">Among the studies Sharma cites is a November preprint from <a href="https://www.linkedin.com/in/rikuto-tsuchida-5488882b7/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Rikuto Tsuchida</a> and colleagues, who <a href="https://arxiv.org/abs/2611.04367" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">tested four ways of wording a repository policy</a> across 86 benchmark tasks and four model-harness combinations. Agents followed conditional instructions less often than prescriptive or explanatory instructions, though the most effective wording varied by model and harness.</p>
+
+
+
+<p class="wp-block-paragraph">A <a href="https://arxiv.org/abs/2611.13709" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">November 10 preprint</a> finds that aggregate compliance rates can mask individual instructions that agents routinely ignore.</p>
+
+
+
+<h2 id="h-compliance-slips-as-code-grows" class="wp-block-heading">Compliance slips as code grows</h2>
+
+
+
+<p class="wp-block-paragraph">A <a href="https://arxiv.org/abs/2605.10039" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">May 2026 study</a> of 1,650 Claude Code CLI sessions across two TypeScript codebases finds that each additional function generated reduces the estimated odds of instruction compliance by 5.6%. Researchers find no statistically significant effect from instruction placement or file size after correcting for multiple comparisons.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Ideally, we would want these files to be as precise as possible, and even then, different models can decide to interpret them differently.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Ideally, we would want these files to be as precise as possible, and even then, different models can decide to interpret them differently,&rdquo; Sharma says.</p>
+
+
+
+<p class="wp-block-paragraph">This complicates verifying <a href="https://thenewstack.io/claude-ship-automated-approvals/" class="local-link">agent-generated implementations</a> because an agent can pass a repository&rsquo;s test suite while introducing a prohibited dependency or violating an architectural boundary.</p>
+
+
+
+<h2 id="h-turning-instructions-into-executable-checks" class="wp-block-heading">Turning instructions into executable checks</h2>
+
+
+
+<p class="wp-block-paragraph">Sharma is developing <a href="https://github.com/reSHARMA/InstructGuard" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InstructGuard</a>, formerly known as ContextCov, an open-source framework that converts natural-language repository instructions into executable checks.</p>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://arxiv.org/abs/2603.00822" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">earlier version of the research</a> won the best paper award at the Agentic Software Engineering Workshop at ACM CAIS 2026, Sharma says. The revised paper, &ldquo;InstructGuard: Specifying and Enforcing Agent Behavior from Instruction Files,&rdquo; was accepted without revision at the 2027 International Conference on Software Engineering, he says.</p>
+
+
+
+<p class="wp-block-paragraph">InstructGuard uses regular expressions and Tree-sitter for source code checks, dependency graphs to detect architectural violations, and PATH shims to intercept prohibited shell commands, including restrictions on package manager usage and Git operations.</p>
+
+
+
+<p class="wp-block-paragraph">Teams can run static and deterministic architectural checks offline in CI or pre-commit hooks. LLM-based semantic checks issue warnings rather than block execution and can be disabled with the &#8211;no-semantic flag.</p>
+
+
+
+<p class="wp-block-paragraph">In tests across 300 SWE-bench Lite tasks, ContextCov achieves 88.3% constraint compliance, compared with 67% for prompt-only guidance and 50.3% for LLM reflection. Sharma reports a 3.4-fold reduction in feedback costs without compromising functional correctness.</p>
+
+
+
+<p class="wp-block-paragraph">The research assumes a non-adversarial repository and checks that execute without write permissions. However, the <a href="https://github.com/reSHARMA/InstructGuard/blob/main/README.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">project&rsquo;s documentation</a> warns that InstructGuard executes LLM-generated Python code with the privileges of the running process. Sharma recommends using the framework only with trusted repositories and instruction files and reviewing generated checks before enforcement.</p>
+
+
+
+<p class="wp-block-paragraph">Sharma says developers could use other deterministic mechanisms to enforce repository instructions, including formal specifications.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Any deterministic layer like code or a formal specification can act as a precise artifact of what the agent instruction files mean.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Any deterministic layer like code or a formal specification can act as a precise artifact of what the agent instruction files mean,&rdquo; Sharma tells <em>The New Stack</em>. &ldquo;They can be used for reviewing the changes in the agent instruction files themselves or act as an artifact for catching regression.&rdquo;</p>
+
+
+
+<h2 id="h-testing-changes-to-agent-instructions" class="wp-block-heading">Testing changes to agent instructions</h2>
+
+
+
+<p class="wp-block-paragraph">InstructGuard hashes each Markdown section&rsquo;s header path and content, so regenerating checks after an edit requires no additional LLM calls for unchanged sections.</p>
+
+
+
+<p class="wp-block-paragraph">Sharma recommends running checks generated from both versions of an instruction file against the same codebase to determine whether a proposed edit weakens an existing constraint.</p>
+
+
+
+<p class="wp-block-paragraph">He also suggests testing different versions of instruction files to assess agent compliance, though reliable evaluation methods remain elusive.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Right now, there is no good way to test how good these files are, as each one is written for a specific project,&rdquo; Sharma says.</p>
+<p>The post <a href="https://thenewstack.io/agents-md-instruction-files/">GitHub now has 1.4 million AGENTS.md files — and AI agents are rewriting their own rules</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head><title>“There is no scalable way to find them all”: AWS Continuum wants to illuminate agent security blind spots</title>
+<meta name="author" content="Adrian Bridgwater"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/e89293d1-img_6163-1024x557.jpg">
+<link rel="canonical" href="https://thenewstack.io/aws-continuum-agent-security-blindspots/"></head><body><article><img width="1024" height="557" src="https://cdn.thenewstack.io/media/2026/12/e89293d1-img_6163-1024x557.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e89293d1-img_6163-scaled.jpg" />
+<p class="wp-block-paragraph">In mathematics, a continuum is a theory or model that defines and guarantees a gradual transition from one condition to another, without any abrupt changes. Appropriately then, <a href="https://aws.amazon.com/continuum/?trk=77f1fbea-4ad5-4c1d-b16e-e5634ca5086e&amp;sc_channel=ps&amp;ef_id=Cj0KCQiA_bnYBhDcARIsANd3ZIoDv5GsZk0QOrm2xFjUDvnSLVuEe0lEG5fLbcHFg5LHrckRxk9XlYUaArRKEALw_wcB:G:s&amp;gads_camp=23532472972&amp;gads_ag=200881312961&amp;gads_ad=832697233570&amp;gads_kw=aws%20application%20security%20agent&amp;gads_matchtype=p&amp;gads_network=g&amp;gads_device=c&amp;gads_geo=9007872&amp;gad_campaignid=23532472972&amp;gbraid=0AAAAADjHtp-0RTI07d93GJ-CTaw3Grmqx&amp;gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIoDv5GsZk0QOrm2xFjUDvnSLVuEe0lEG5fLbcHFg5LHrckRxk9XlYUaArRKEALw_wcB" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AWS Continuum</a> was introduced in June of this year as an autonomous security service that continuously discovers, prioritizes, validates, and remediates security risks to ensure the continuity of system uptime.</p>
+
+
+
+<p class="wp-block-paragraph">At its most basic level, this is a software supply chain play; the technology works to detect and block <a href="https://thenewstack.io/malicious-code-in-linux-xz-libraries-endangers-ssh/" class="local-link">malicious open source</a> packages, <a href="https://thenewstack.io/ai-agents-or-skills-why-the-answer-is-both/" class="local-link">agent skills</a>, and connections to nefarious <a href="https://thenewstack.io/mcp-best-practices-for-secure-agent-database-interoperability/" class="local-link">MCP servers</a> before code can be inserted into live production applications.</p>
+
+
+
+<p class="wp-block-paragraph">As part of its opening salvo of announcements at <a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AWS re:Invent</a> this year, the organization announced three new capabilities in AWS Continuum on Tuesday.</p>
+
+
+
+<p class="wp-block-paragraph">New capabilities in AWS Continuum are designed to continuously secure and protect software and AI agents by challenging system defenses to check what agents can access and measure how they behave.</p>
+
+
+
+<h2 id="h-there-is-no-scalable-way-to-find-all-agents" class="wp-block-heading">There is no scalable way to find all agents</h2>
+
+
+
+<p class="wp-block-paragraph">According to an AWS launch statement, &ldquo;As agents spread, security teams face a new challenge: there is no scalable way to find them all. A single developer can build and deploy an agent in minutes without registering it, submitting it for security review, or applying policies and <a href="https://thenewstack.io/skiplabs-ai-guardrails-skipper/" class="local-link">guardrails</a>. This creates the problem of shadow agents that enterprise security tools cannot see or secure, which means customers cannot detect what agents are in their environment, what actions they are taking, or if they are going rogue.&rdquo;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;As agents spread, security teams face a new challenge: there is no scalable way to find them all.&rdquo;</p>
+</blockquote>
+
+
+
+<h2 id="h-a-combo-of-the-latest-frontier-models" class="wp-block-heading">A combo of the latest frontier models</h2>
+
+
+
+<p class="wp-block-paragraph">AWS said that Continuum today combines the latest frontier models, including <a href="https://thenewstack.io/anthropic-claude-mythos-cybersecurity/" class="local-link">Anthropic&rsquo;s Mythos</a> and OpenAI&rsquo;s <a href="https://thenewstack.io/openai-gpt6-cyber-exploits/" class="local-link">GPT-6 Cyber</a>, with a &#8220;deep understanding of a customer&rsquo;s environment&#8221; to provide context-aware AI protection. AWS also stated that it learns from <a href="https://aws.amazon.com/blogs/security/real-time-malware-defense-leveraging-aws-network-firewall-active-threat-defense/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AWS&rsquo;s threat detection network</a>, which it claims processes 200 billion events each minute.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The new capabilities help companies keep vulnerable and malicious packages out of their software supply chains, detect and respond to validated threats against live applications, and discover and secure AI agents running in their environments.</p>
+
+
+
+<h2 id="h-the-open-source-maintenance-chasm" class="wp-block-heading">The open source maintenance chasm</h2>
+
+
+
+<p class="wp-block-paragraph">AWS points to the reality of developers today using open source code that they themselves don&#8217;t maintain. This can lead to the presence of a compromised package (or at least one with unpatched vulnerabilities) getting into production, which can bring that exposure straight into an application.</p>
+
+
+
+<p class="wp-block-paragraph">We can also consider scenarios where third-party agents and MCP servers that agents connect to carry hidden instructions that redirect them to steal credentials or send data to unknown servers. This turns the tools meant to speed up development into a new way for threat actors to get in.</p>
+
+
+
+<h2 id="h-behavioral-detection-engine-blocklist" class="wp-block-heading">Behavioral detection engine blocklist</h2>
+
+
+
+<p class="wp-block-paragraph">This technology uses a behavioral detection engine to vet packages, determine if they are malicious, and create a blocklist that automatically stops developers and AI agents from installing them. Amazon has further claimed to have contributed more than 195,000 malicious package reports to the Open Source Security Foundation (OpenSSF) <a href="https://openssf.org/projects/malicious-packages/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Malicious Packages database</a>, which amounts to over 80% of all reports in the database.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;[Continuum] uses a behavioral detection engine to vet packages, determine if they are malicious, and create a blocklist that automatically stops developers and AI agents from installing them.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In addition to blocking malicious packages, security teams can restrict versions of packages that contain unpatched vulnerabilities that are above a specific severity threshold or are known to be actively exploited by threat actors. These capabilities protect users from incorporating problematic open source code into their products, enabling developers and AI agents to build securely and ship quickly.</p>
+
+
+
+<p class="wp-block-paragraph">Continuum finds agents by reading code, detecting the virtual machines they are built on, and identifying data sources they are connected to. For each agent, Continuum analyzes how it was built, including the model and frameworks it uses, along with what permissions it has to access company data. This insight enables customers to see if an agent has drifted from its original scope and if an agent has more access than its scope requires.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Financial services company <a href="https://robinhood.com/us/en/?wpsrc=Organic+Search&amp;wpsn=robinhood.com" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Robinhood</a> served as an early co-design partner on the project and is currently a Continuum customer.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;AI-driven attacks are moving faster than ever, and teams need defenses that move at machine speed,&rdquo; said <a href="https://www.linkedin.com/in/mchenrye/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Evan McHenry</a>, chief information security officer at Robinhood. &ldquo;Through our work with AWS on Continuum, we&rsquo;re helping design solutions to the challenges our security team faces, including identifying the threats that matter most and acting on them quickly, while reducing time spent on false positives.&#8221;</p>
+
+
+
+<h2 id="h-aws-vs-specialist-software-supply-chain-vendors" class="wp-block-heading">AWS vs specialist software supply chain vendors </h2>
+
+
+
+<p class="wp-block-paragraph">Software application development pros will obviously have their own opinions about how effective and exhaustive an AWS tool like this will be in their daily workflow. Some will (arguably) feel that AWS offers girth, scope and scale to make its overall technology proposition here comparatively unmatched &#8211; remember, AWS did say it has contributed 195,000 malicious package reports.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Others may prefer to think of AWS as a cloud hyperscaler purist and keep software supply chain security provisioning and control in the hands of specialist vendors, where the usual suspect list might include <a href="https://thenewstack.io/jfrog-ai-supply-chain-security/" class="local-link">JFrog</a>, <a href="https://thenewstack.io/security-firm-snyk-tackles-ai-codings-perfect-storm/" class="local-link">Snyk</a>, <a href="https://thenewstack.io/chainguard-repository-ai-agents/" class="local-link">Chainguard</a>, Sonatype, Wiz (<a href="https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">now part of Google Cloud</a>), <a href="https://thenewstack.io/aqua-security-uncovers-major-kubernetes-attacks/" class="local-link">Aqua Security</a>, Cloudsmith and GitLab.</p>
+
+
+
+<p class="wp-block-paragraph">Where the niche players may win is in artifact-centric enterprise software estates where cross-cloud, multi-cloud, heterogeneous continuous integration &amp; continuous deployment (CI/CD) deployments exist. Even where this is so, AWS has said that Continuum for agents will build its inventory across AWS, Microsoft Azure and Google Cloud, so the agent-discovery process isn&rsquo;t necessarily tied to AWS workloads.</p>
+
+
+
+<p class="wp-block-paragraph">In the case of specific software supply chain management, it may be a different matter. A package check works at the point where the package is pulled and, in most enterprises, that means an artifact repository every pipeline passes through, whichever cloud it ends up on. That is where Sonatype and JFrog make their living, with fine-grained open source and package policy analysis and enforcement. Whether AWS can follow the packages out of its own estate is another question.</p>
+
+
+
+<p class="wp-block-paragraph">All of that said, AWS generally gets a good reception for every new and updated service it tables at re:Invent, so there will be plenty of AWS Continuum converts too, and that number may grow as a result of the company choosing to augment its functions this season.</p>
+<p>The post <a href="https://thenewstack.io/aws-continuum-agent-security-blindspots/">“There is no scalable way to find them all”: AWS Continuum wants to illuminate agent security blind spots</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

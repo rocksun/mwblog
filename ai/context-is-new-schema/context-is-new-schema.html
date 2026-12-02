@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head><title>Context is the new schema: Why shared meaning is an engineering problem now.</title>
+<meta name="author" content="Matt Waxman"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/ca50c41a-point-normal-w_5207sju24-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/context-is-new-schema/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/ca50c41a-point-normal-w_5207sju24-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D render of intertwined liquid metal strands reflecting red and blue light, representing AI data context." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/ca50c41a-point-normal-w_5207sju24-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>AI agents rarely fail because the data is malformed.</strong> They fail because the same word means different things in different systems, and the agent combines them anyway. If you build or run data platforms, your next infrastructure problem isn&rsquo;t structure; it&rsquo;s meaning, and it needs the same rigor you gave schemas.</p>
+
+
+
+<p class="wp-block-paragraph">The failures enterprises describe <a href="https://www.google.com/search?q=https://thenewstack.io/ai-agents-were-all-over-kubecon-production-is-another-story/" data-type="link" data-id="https://www.google.com/search?q=https://thenewstack.io/ai-agents-were-all-over-kubecon-production-is-another-story/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">as they deploy agents</a> share a pattern. The data isn&rsquo;t broken. The agent is confidently wrong.</p>
+
+
+
+<h2 id="h-schemas-solved-the-last-problem" class="wp-block-heading">Schemas solved the last problem</h2>
+
+
+
+<p class="wp-block-paragraph">For decades, the contract between data and software was structural. A field is an integer or a string. A column can&rsquo;t be empty. A foreign key resolves or the write fails. Schemas, type systems, and validation rules did their job, and badly structured data got rejected at the door.</p>
+
+
+
+<p class="wp-block-paragraph">That contract assumed something quiet: someone in the loop knew what the data meant. The analyst knew that &ldquo;revenue&rdquo; in the finance warehouse was recognized revenue, while &ldquo;revenue&rdquo; in the CRM system was bookings. The engineer knew that &ldquo;customer&rdquo; in billing meant a paying account, while &ldquo;customer&rdquo; in support meant anyone who had ever filed a ticket. No schema encoded any of this. People carried it.</p>
+
+
+
+<h2 class="wp-block-heading">Agents don&rsquo;t carry it</h2>
+
+
+
+<p class="wp-block-paragraph">An agent has no hallway knowledge. Give it two systems that both have a field called &ldquo;customer,&rdquo; and it will join them, reason over them, and return a clean, well-formatted answer. Every field is valid, and every type checks out. The answer is still wrong, because the two systems disagreed about what the word meant and nothing told the agent.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The old protection was a person standing between the data and the decision. As we remove that person, which is the point of agents, the meaning they carried has to go somewhere.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">This is a different failure from bad data. It&rsquo;s bad meaning, and it&rsquo;s harder to catch because the output looks right. In an agentic workflow, it also travels. The agent&rsquo;s conclusion triggers the next action, and that action triggers the next. The error doesn&rsquo;t sit in a dashboard where someone might squint at it.</p>
+
+
+
+<p class="wp-block-paragraph">The old protection was a person standing between the data and the decision. As we remove that person, which is the point of agents, the meaning they carried has to go somewhere. It has to become part of the system.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading">Shared definitions are the next layer of infrastructure</h2>
+
+
+
+<p class="wp-block-paragraph">Here is the point of view I keep coming back to: shared definitions are becoming a <a href="https://thenewstack.io/semantic-layers-enterprise-ai/" data-type="link" data-id="https://thenewstack.io/semantic-layers-enterprise-ai/" class="local-link">layer of software infrastructure</a>, as schemas, APIs (application programming interfaces), and observability did before.</p>
+
+
+
+<p class="wp-block-paragraph">Before an agent acts, the system should be able to answer three questions:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>What does this term mean?</strong> In this business, today.</li>
+
+
+
+<li><strong>Where does it apply?</strong> And where does it not?</li>
+
+
+
+<li><strong>Who keeps it true?</strong> A named owner, not a shared inbox.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">A column type answers none of these. The answers have to be written down, versioned, and readable by a machine, not buried in a wiki or in someone&rsquo;s head.</p>
+
+
+
+<h2 class="wp-block-heading">Who owns what</h2>
+
+
+
+<p class="wp-block-paragraph">This is where I expect teams to get tangled, so I&rsquo;ll be direct about the split.</p>
+
+
+
+<p class="wp-block-paragraph">Business leaders own what terms mean. Finance decides what counts as revenue. Sales and support decide what a customer is. These are business decisions. Engineering shouldn&rsquo;t guess at them or settle disputes between departments through a data model.</p>
+
+
+
+<p class="wp-block-paragraph">Engineering owns everything after that decision. That means keeping a definition consistent across the warehouse, the operational databases, the software-as-a-service applications, and the agent&rsquo;s retrieval layer. It means making the definition machine-readable so an agent can look it up rather than infer it. And it means making the meaning travel with the data, so it doesn&rsquo;t get lost at the boundary between systems.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;If the business never settles a definition, engineering builds a well-made pipeline that faithfully distributes an argument. If engineering never enforces the definition, the business agrees on a glossary that nothing in production reads.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Both failures are easy to picture. If the business never settles a definition, engineering builds a well-made pipeline that faithfully distributes an argument. If engineering never enforces the definition, the business agrees on a glossary that nothing in production reads.</p>
+
+
+
+<h2 class="wp-block-heading">What changes in practice</h2>
+
+
+
+<p class="wp-block-paragraph">Definitions get versions and owners, the same way services do. A change to what &ldquo;active customer&rdquo; means becomes a reviewed change with known downstream impact, not an edit someone makes in a spreadsheet.</p>
+
+
+
+<p class="wp-block-paragraph">Agents get a place to ask. MCP servers already give agents a standard way to interact with software directly. The same idea applies to meaning: an agent should be able to query what a term means before it acts, instead of guessing from column names.</p>
+
+
+
+<p class="wp-block-paragraph">Conflicts become visible. When two systems define the same word differently, that should surface as something to resolve, not something an agent quietly papers over.</p>
+
+
+
+<p class="wp-block-paragraph">None of this is glamorous. It looks a lot like the unglamorous work that made earlier layers reliable. It also matters now because <a href="https://thenewstack.io/four-data-infrastructure-shifts-defining-ai-success-in-2026/" data-type="link" data-id="https://thenewstack.io/four-data-infrastructure-shifts-defining-ai-success-in-2026/" class="local-link">data readiness is already</a> a top obstacle: in a <a href="https://www.precisely.com/resource-center/analyst-report/2026-state-of-data-integrity-and-ai-readiness/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">2026 Precisely and Drexel LeBow survey</a>, 43 percent of data leaders named data readiness as their biggest barrier to aligning AI with business goals.</p>
+
+
+
+<h2 class="wp-block-heading">Meaning is part of the system now</h2>
+
+
+
+<p class="wp-block-paragraph">Schemas worked because they moved an assumption into the system. Nobody had to remember that a field was an integer, because the database enforced it. Meaning is the next assumption to move.</p>
+
+
+
+<p class="wp-block-paragraph">For years, people filled that gap. They knew which &ldquo;revenue&rdquo; was bookings and which &ldquo;customer&rdquo; was a paying account, and they corrected for it without thinking. Agents remove that correction, and they do it at a speed no reviewer can match. What used to be tribal knowledge has to become something a machine can read, check, and trust.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;What used to be tribal knowledge has to become something a machine can read, check, and trust.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The work divides cleanly. The business decides what its terms mean. Engineering makes sure those meanings hold wherever the data goes. Neither can do the other&rsquo;s part, and an agent will expose any gap between them.</p>
+
+
+
+<p class="wp-block-paragraph">We&rsquo;re early, and the practices will keep changing. But the direction is clear enough to act on: definitions need owners, versions, and a place in the stack.</p>
+<p>The post <a href="https://thenewstack.io/context-is-new-schema/">Context is the new schema: Why shared meaning is an engineering problem now.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

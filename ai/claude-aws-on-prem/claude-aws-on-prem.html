@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head><title>Anthropic’s Claude goes on-prem for the first time, locked in an AWS cage</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/8a13eaa9-img_6173-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/claude-aws-on-prem/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/8a13eaa9-img_6173-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8a13eaa9-img_6173-scaled.jpg" />
+<p class="wp-block-paragraph">At <a target="_blank" rel="noopener external nofollow" href="https://reinvent.awsevents.com/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">AWS re:Invent</a> on Wednesday, AWS and Anthropic announced that enterprises and governments can now run Anthropic&#8217;s Claude models inside their own data centers.</p>
+
+
+
+<p class="wp-block-paragraph">But there&#8217;s a catch: this is a solution for some of the world&#8217;s largest enterprises that can afford a 5- to 10-megawatt commitment to support all of the dedicated hardware and thousands of GPUs in a data center.</p>
+
+
+
+<p class="wp-block-paragraph">Still, this is the first time Anthropic is making its proprietary models available on-premises, and for now, the only way to get them there is <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">AWS AI Factories</a>, the managed on-prem AI infrastructure service AWS launched at last year&#8217;s re:Invent conference.</p>
+
+
+
+<p class="wp-block-paragraph">In addition, the two companies also launched a preview of <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/bedrock/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Claude Managed Agents for Amazon Bedrock</a>. Anthropic <a target="_blank" rel="noopener" href="https://thenewstack.io/with-claude-managed-agents-anthropic-wants-to-run-your-ai-agents-for-you/" class="local-link">launched Managed Agents</a> in April as a service that runs on its own platform, and it added a <a target="_blank" rel="noopener" href="https://thenewstack.io/self-hosted-claude-managed-agents/" class="local-link">self-hosted version</a> in private beta in November. The new Bedrock version now runs this same agent harness inside customers&#8217; own AWS accounts.</p>
+
+
+
+<p class="wp-block-paragraph">As for the AI Factories, though, AWS and Anthropic will allow customers to run Claude Opus, Sonnet, and Haiku, with Claude Fable limited to certain geographies.</p>
+
+
+
+<p class="wp-block-paragraph">Customers access the models through Bedrock running in those local deployments (AWS will work with every customer to create a bespoke solution that will typically include other AWS services they need as well), just as they would in an AWS region, and can run Claude Code, Claude Cowork, and the Claude chat app on top of that.</p>
+
+
+
+<p class="wp-block-paragraph">Turkish bank Akbank and Brazilian legal tech company Forlex are among the first customers, while Brazilian energy company Petrobras says it&#8217;s still exploring the option.</p>
+
+
+
+<h3 id="h-ai-factories-aren-t-for-everyone" class="wp-block-heading">AI Factories aren&#8217;t for everyone</h3>
+
+
+
+<p class="wp-block-paragraph">In terms of hardware, AI Factories put AWS-managed racks, with either <a target="_blank" rel="noopener" href="https://thenewstack.io/openai-bedrock-trainium-silicon/" class="local-link">Trainium chips</a> or Nvidia GPUs, and a set of AWS services like Bedrock and <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/sagemaker/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">SageMaker AI</a> into a customer&#8217;s own facility. The customer has to bring the building, the power, and the cooling. AWS runs everything else.</p>
+
+
+
+<p class="wp-block-paragraph">Obviously, this is not a product for the average enterprise. A typical AI Factory starts at thousands of GPUs and somewhere between 5 and 10 megawatts of power, Thierry Pellegrino, director of advanced computing in AWS&#8217;s Worldwide Specialist Organization, tells <em>The New Stack</em>.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;It&#8217;s not for everybody. It&#8217;s not for me. I&#8217;m going to assume it&#8217;s not for you,&#8221; he says. Even among the Fortune 500, he notes, not every company has the appetite for GPU deployments at that scale.</p>
+
+
+
+<p class="wp-block-paragraph">But there is interest from healthcare, financial services, and manufacturing companies, he says, as well as from countries with strict sovereignty rules.</p>
+
+
+
+<p class="wp-block-paragraph">Sometimes, Pellegrino notes, the reasons for keeping data on-premises aren&#8217;t even strictly technical.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;If I&#8217;m a company and my business is running on my data, I may be told every day your data is secure, it&#8217;s encrypted, it&#8217;s all that. The emotional aspect might be so tough to overcome that you decide I got to keep my data in my environment,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s an expensive emotion to have, but as Pellegrino points out, some of those companies are very successful and can afford it.</p>
+
+
+
+<p class="wp-block-paragraph">Setting up an AI Factory isn&#8217;t fast, either, and it&#8217;s quite a process. AWS first vets the customer&#8217;s data center and its available power, cooling, and physical security, which Pellegrino says can take around six months. Deploying the racks and loading the AWS services a customer needs takes another three to six months.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We don&#8217;t compromise on those aspects because it will still be running AWS, the platform on top of it,&#8221; Pellegrino says. &#8220;And if you compromise, then you just created a Trojan horse for our security claim. We hate that.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">AI Factories build on AWS&#8217;s Dedicated Local Zones, which put a subset of an AWS region into a customer&#8217;s facility, he explains. Each installation is scoped to what that customer needs instead of shipping every service AWS offers in its regions.</p>
+
+
+
+<h3 id="h-why-anthropic-picked-aws" class="wp-block-heading">Why Anthropic picked AWS</h3>
+
+
+
+<p class="wp-block-paragraph">For a model provider, putting its weights into someone else&#8217;s building is a big ask, too, and not something they will likely take lightly.</p>
+
+
+
+<p class="wp-block-paragraph">AWS argues that its <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/ec2/nitro/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Nitro System</a>, which now provides what it calls Zero Operator Access for Nvidia GPUs as well as its own Trainium chips, is one of the reasons Anthropic agreed. AWS even claims it&#8217;s the only provider that meets Anthropic&#8217;s security requirements.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;The customer cannot peek into the [closed-weight] model from our partners at Anthropic,&#8221; Pellegrino says, &#8220;and then Anthropic cannot see the data that the customer uses and cannot train or retrain or continue to train on the data.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">As for physical security, Pellegrino notes that the AI Factory sits in a locked enclosure inside the data center that only approved AWS employees can enter.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I can&#8217;t go in that cage,&#8221; Pellegrino says.</p>
+
+
+
+<h3 id="h-bespoke-deals-not-just-claude" class="wp-block-heading">Bespoke deals, not just Claude</h3>
+
+
+
+<p class="wp-block-paragraph">How customers then pay for Claude is another question.</p>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s &#8220;no cookie-cutter answer,&#8221; Pellegrino says. Because AI Factory customers make large commitments, each contract is negotiated individually &#8212; and that includes how they consume Claude.</p>
+
+
+
+<p class="wp-block-paragraph">Customers aren&#8217;t limited to Claude, though. They can also run open-weights models, including Amazon&#8217;s new <a target="_blank" rel="noopener" href="https://thenewstack.io/aws-ergo-model/" class="local-link">Ergo model</a>, as well as their own workloads on EKS, EC2 bare metal, or SageMaker.</p>
+
+
+
+<p class="wp-block-paragraph">Most of the conversations so far have centered on Nvidia-based AI Factories, Pellegrino notes, but AWS&#8217;s own Trainium chips are an option, and he says AWS already has a long list of interested customers, including several in Europe.</p>
+
+
+
+<p class="wp-block-paragraph">The largest deployment Pellegrino can name is Saudi AI company Humain&#8217;s, which he says will come online in 2028 at 58 megawatts.</p>
+
+
+
+<h3 id="h-google-got-there-first" class="wp-block-heading">Google got there first</h3>
+
+
+
+<p class="wp-block-paragraph">Anthropic isn&#8217;t the first frontier model maker to <a target="_blank" rel="noopener" href="https://thenewstack.io/frontier-ai-models-now-becoming-available-for-takeout/" class="local-link">go on-prem</a>, though. Google made Gemini generally available on the air-gapped version of <a target="_blank" rel="noopener external nofollow" href="https://cloud.google.com/blog/topics/hybrid-cloud/gemini-is-now-available-anywhere" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Google Distributed Cloud</a> (GDC) in August 2025, and <a target="_blank" rel="noopener external nofollow" href="https://itbrief.com.au/story/google-adds-ai-partner-tools-to-air-gapped-cloud" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Gemini 3.5 Flash</a> became generally available there in October.</p>
+
+
+
+<p class="wp-block-paragraph">Google&#8217;s air-gapped option runs on Google-supplied hardware and is fully disconnected from Google Cloud and the public internet. Google says it can&#8217;t remotely shut those systems down, and GDC air-gapped is authorized for U.S. government Secret and Top Secret missions. GDC as a whole also scales down much further, from a single server to hundreds of racks.</p>
+
+
+
+<p class="wp-block-paragraph">AI Factories, however, connect to a customer-selected AWS region over AWS&#8217;s own <a href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">network</a>, and with a starting point of thousands of GPUs, they are in a different weight &#8212; and cost &#8212; class.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/claude-aws-on-prem/">Anthropic&#8217;s Claude goes on-prem for the first time, locked in an AWS cage</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

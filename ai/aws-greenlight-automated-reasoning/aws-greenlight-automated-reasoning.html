@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head><title>AWS Greenlight proves what your AI agents can’t do</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/04/4a80336a-img_3449-edit-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/aws-greenlight-automated-reasoning/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/04/4a80336a-img_3449-edit-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="AWS logo from AWS booth at GTC 2026" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/04/4a80336a-img_3449-edit-scaled.jpg" />
+<p class="wp-block-paragraph">AWS on Tuesday <a href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">launched AWS Greenlight</a>, a new service that uses <a href="https://aws.amazon.com/what-is/automated-reasoning/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">automated reasoning</a> to prove what AI agents can and can&#8217;t do.</p>
+
+
+
+<p class="wp-block-paragraph">With many agent pilots stuck because enterprises can&#8217;t fully trust them, this new service is meant to give these companies the reassurance that their agents are safe.</p>
+
+
+
+<p class="wp-block-paragraph">Greenlight, which AWS announced at its <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/events/reinvent/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">re:Invent</a> conference in Las Vegas, is in preview as a <a target="_blank" rel="noopener external nofollow" href="https://kiro.dev/docs/powers/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">power</a> for <a target="_blank" rel="noopener" href="https://thenewstack.io/kiro-is-awss-specs-centric-answer-to-windsurf-and-cursor/" class="local-link">Kiro</a> and as a plugin for Claude Code and Codex.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/c1e84779-img_6161-1024x768.jpg" alt="" class="wp-image-22845182"/><figcaption class="wp-element-caption">Credit: The New Stack.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">It helps developers write the policies that govern an agent&#8217;s tool calls, but the most important part is that it then mathematically proves that those policies actually hold.</p>
+
+
+
+<p class="wp-block-paragraph">AWS says Salesforce, ServiceNow, Delta Air Lines, and Accenture are among the companies looking to use it.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/7d0dfda5-img_6158-1024x768.jpg" alt="" class="wp-image-22845176"/><figcaption class="wp-element-caption">Credit: The New Stack.</figcaption></figure>
+
+
+
+<h2 id="h-why-agents-stall" class="wp-block-heading">Why agents stall</h2>
+
+
+
+<p class="wp-block-paragraph">Jean-Baptiste Tristan, a senior principal applied scientist at AWS, tells <em>The New Stack that</em> &#8220;it takes a very long time to take an agent from pilot to deployment, but also there is a fairly high failure rate for this.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;The problem is that it&#8217;s difficult to get enough confidence that it&#8217;s safe to deploy an agent,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Teams want to know what an agent can access and under what conditions it&#8217;s allowed to complete a transaction. Sandboxes help there, but Tristan calls them only &#8220;one piece of the puzzle, an important one.&#8221;</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/87ed1a7f-img_6159-1024x768.jpg" alt="" class="wp-image-22845179"/><figcaption class="wp-element-caption">Credit: The New Stack.</figcaption></figure>
+
+
+
+<h2 id="h-how-greenlight-works" class="wp-block-heading">How Greenlight works</h2>
+
+
+
+<p class="wp-block-paragraph">In Tristan&#8217;s demo, an airline&#8217;s AI agent tries to move a group reservation to a different flight. It fails to issue a new ticket for one of the two passengers, but then cancels that passenger&#8217;s old ticket anyway. The agent followed a rule that says to cancel the old ticket once a new one is issued, but it simply missed that this was a group booking.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;If we don&#8217;t actually have policies that are deterministic that control the agent, it can be confidently wrong about what it&#8217;s doing, and we end up in a state that we don&#8217;t want,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Greenlight starts with the agent&#8217;s traces, either from evaluation runs or, if a customer has already run into a problem, from production. It can also work from documentation or a conversation with the developer.</p>
+
+
+
+<p class="wp-block-paragraph">Tristan says the idea is to help customers &#8220;figure out what is it that they could or should prove about their system.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">In the demo, Greenlight suggests that every passenger must always hold a confirmed ticket. Once the developer approves that, it generates a new set of policies, proves that the property holds under them, and deploys the agent with one click. The next time around, the policies block the cancellation.</p>
+
+
+
+<p class="wp-block-paragraph">After deployment, Greenlight keeps watching the agent&#8217;s behavior and proposes new rules for the team to approve, AWS says.</p>
+
+
+
+<h2 id="h-automated-reasoning-briefly" class="wp-block-heading">Automated reasoning, briefly</h2>
+
+
+
+<p class="wp-block-paragraph">Automated reasoning builds on one of the big achievements in mathematics, Tristan says, which was formalizing what it means to prove a mathematical statement. That means software can find proofs automatically or check that a proof is valid.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Instead of having to rely just on testing for a piece of code, where testing means you have some set of inputs and the expected output, with automated reasoning you can actually specify using the language of mathematics what property you want,&#8221; he says. &#8220;Then you can prove that the code satisfies that property.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">AWS has <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/blogs/security/an-unexpected-discovery-automated-reasoning-often-makes-systems-more-efficient-and-easier-to-maintain" class="ext-link" onclick="this.target=&#039;_blank&#039;;">relied on this inside its own services</a> for years, including in <a target="_blank" rel="noopener external nofollow" href="https://link.springer.com/chapter/10.1007/978-3-031-13185-1_1" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Zelkova</a>, which translates IAM access policies into logic formulas and checks them with solvers. It went from about a thousand solver calls a day to a billion within five years.</p>
+
+
+
+<p class="wp-block-paragraph">In 2025, AWS brought the technique to generative AI with <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/about-aws/whats-new/2025/08/automated-reasoning-checks-amazon-bedrock-guardrails" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Automated Reasoning checks</a> in Bedrock Guardrails, which verify model outputs against a company&#8217;s rules.</p>
+
+
+
+<h2 id="h-proving-the-rules-not-the-agent" class="wp-block-heading">Proving the rules, not the agent</h2>
+
+
+
+<p class="wp-block-paragraph">&#8220;The agent is a black box. We don&#8217;t know exactly what it does,&#8221; Tristan says. &#8220;However, there are all of these policies that are enforced outside of the agent and that control its behavior.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Greenlight proves properties of those policies instead. A team with thousands of policies can ask whether its agent will ever be able to reach a tool that makes transactions, and get an answer that holds &#8220;for every possible action that the agent might take, so for any history,&#8221; Tristan says. That includes an agent that&#8217;s actively trying to get around the rules.</p>
+
+
+
+<p class="wp-block-paragraph">The policies are written in <a target="_blank" rel="noopener" href="https://thenewstack.io/aws-dogwood-agent-policies/" class="local-link">Dogwood</a>, the open source policy language AWS released in August, which extends <a target="_blank" rel="noopener external nofollow" href="https://www.cedarpolicy.com/en" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Cedar</a> with rules that can take into account what an agent has already done. Greenlight translates them into mathematical logic and hands them to automated provers.</p>
+
+
+
+<p class="wp-block-paragraph"><a target="_blank" rel="noopener" href="https://thenewstack.io/aws-new-policy-layer-in-bedrock-agentcore-makes-sure-ai-agents-cant-give-away-the-store/" class="local-link">AgentCore Policy</a> can already flag rules that are too permissive or too restrictive, but Greenlight goes further, proving that business properties like the passenger rule hold and writing the policies from an agent&#8217;s traces.</p>
+
+
+
+<p class="wp-block-paragraph">Greenlight also doesn&#8217;t ask a second model whether an action is allowed, an LLM-as-a-judge approach that&#8217;s common in guardrail tools (including, for what it&#8217;s worth, Kiro&#8217;s own <a target="_blank" rel="noopener external nofollow" href="https://kiro.dev/blog/introducing-approve-for-me/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">&#8220;Approve for me&#8221;</a> feature).</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;What we do is we provide deterministic control that lives outside of the agent, so that it&#8217;s properly out of the reach of the agent,&#8221; Tristan says.</p>
+
+
+
+<p class="wp-block-paragraph">For production, he recommends layering those controls, starting with AWS&#8217;s open source <a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Strands Box</a> sandbox during development, then <a target="_blank" rel="noopener" href="https://thenewstack.io/aws-unveils-bedrock-agentcore-to-scale-ai-agents-from-prototype-to-production/" class="local-link">AgentCore Runtime</a> to isolate tenants and give the agent an identity, a VPC around that, and tool access only through <a target="_blank" rel="noopener external nofollow" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html" class="ext-link" onclick="this.target=&#039;_blank&#039;;">AgentCore Gateway</a>. Tristan calls it &#8220;a stack of trust in depth.&#8221;</p>
+
+
+
+<h2 id="h-the-trade-offs" class="wp-block-heading">The trade-offs</h2>
+
+
+
+<p class="wp-block-paragraph">Checking every action adds some latency, which Tristan says is &#8220;not negligible&#8221; but small compared to the time an agent spends on its own reasoning.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I think the trade-off is in creating the policy set,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">The hardest part of building Greenlight, Tristan says, wasn&#8217;t the formal methods but figuring out what customers would need six to 12 months from now. Once AWS knew which questions to ask, the math was &#8220;the fun part.&#8221;</p>
+<p>The post <a href="https://thenewstack.io/aws-greenlight-automated-reasoning/">AWS Greenlight proves what your AI agents can&#8217;t do</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

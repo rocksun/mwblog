@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><title>What EDB and Altinity want to make boring about AI databases</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/d8d1a221-thumbnail-21-copy-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/edb-altinity-postgres-clickhouse-kubecon/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/d8d1a221-thumbnail-21-copy-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Frederic Lardinois speaks with Robert Hodges, senior vice president of real-time analytics at EDB, and Todd Hodges, chief architect at EDB, about the company’s recent acquisition of Altinity and its vision for unifying PostgreSQL and ClickHouse capabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/d8d1a221-thumbnail-21-copy.png" />
+<p class="wp-block-paragraph"><strong>An AI agent can help a developer build a dashboard in an afternoon.</strong> The database behind it still has to answer the query, enforce access rules, and be there tomorrow. That&rsquo;s the kind of boring task developers can get behind, especially when they&rsquo;re on call.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/berkeleybob2105/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Robert Hodges</a>, former CEO of <a href="https://altinity.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Altinity</a> and now <a href="https://www.enterprisedb.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Enterprise Database&#8217;s (EDB)</a> senior vice president for real-time analytics, spoke with <em>The New Stack&rsquo;s</em> Frederic Lardinois at the recent <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon</a> in Salt Lake City. EDB architect <a href="https://www.linkedin.com/in/toddwilley/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Todd Willey</a> joined him. EDB&rsquo;s acquisition of Altinity had closed eight days earlier in November, putting a longtime <a href="https://www.enterprisedb.com/products/pgdownload.do" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Postgres</a> company and a specialist in <a href="https://clickhouse.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ClickHouse</a> support and cloud services under the same roof.</p>
+
+
+<p><div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/G0eW8LSplkc?si=DHSt4PbKm3wXbuwY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></p>
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">The pairing lets developers think about two familiar jobs together. Postgres can handle the transactions that keep an application running. ClickHouse can answer analytical questions across large volumes of data, including the events that the application generates. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Boring for them (agents), fun for us.&#8221;</p>
+</blockquote>
+
+
+<p><iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/d19af80c-ff8d-47ec-bd70-1e4819ded414?dark=true"></iframe></p>
+
+
+<p class="wp-block-paragraph">As agents begin to query those systems directly, Willey and Hodges see an opportunity to govern access across both while letting each engine do the work it&rsquo;s suited for.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Boring for them (agents), fun for us,&rdquo; Hodges told TNS about the common procedure of building and maintaining a dashboard.</p>
+
+
+
+<h2 id="h-two-database-engines-one-familiar-platform" class="wp-block-heading">Two database engines, one familiar platform</h2>
+
+
+
+<p class="wp-block-paragraph">For Willey, the attraction of running Postgres on Kubernetes starts with the time between having an idea and having a database to try it on.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I&rsquo;m creating databases kind of as needed without a lot of pre-planning upfront,&rdquo; Willey said.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://cloudnative-pg.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CloudNativePG</a>, the Kubernetes operator for Postgres, lets teams offer that capability as a service so every application developer doesn&rsquo;t have to figure out how to operate a database. </p>
+
+
+
+<p class="wp-block-paragraph">In our interview, Willey discusses the project&rsquo;s move to CNCF incubation and <a href="https://www.hpcwire.com/bigdatawire/this-just-in/edb-introduces-klio-backup-and-recovery-for-postgres-on-kubernetes/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">EDB&rsquo;s announcement of Klio</a>, an open-source backup tool designed to bring a near-zero recovery point objective to the operator. The goal is to minimize how much recent data a team might lose when it has to restore a database.</p>
+
+
+
+<p class="wp-block-paragraph">Hodges tells a parallel story: Altinity began building its open-source ClickHouse operator in 2019 after a financial services customer asked for Kubernetes support. Altinity later used the operator in its own cloud. For developers and platform teams, that shared Kubernetes approach becomes quite important when a workload moves between clouds &mdash; or when sensitive data must stay inside a customer&rsquo;s network.</p>
+
+
+
+<h2 id="h-the-work-behind-a-predictable-upgrade" class="wp-block-heading">The work behind a predictable upgrade</h2>
+
+
+
+<p class="wp-block-paragraph">A database that agents can reach is only as useful as the controls around it. Willey also speaks on the importance of bringing multiple engines and access methods under common governance, so teams can tell where data came from, who is allowed to use it, and why. </p>
+
+
+
+<p class="wp-block-paragraph">Hodges sees an upside for users who can ask an agent to query source data and build a dashboard without first becoming SQL specialists. Someone still has to decide which data that agent can see.</p>
+
+
+
+<p class="wp-block-paragraph">The duo also get into the less glamorous work of delivering security fixes. For enterprise teams, a fast patch release is only one part of the job. They <em>also</em> need to know how to roll out the update safely and how to roll it back if something breaks. Hodges says Altinity spent years investing in the build system it leaned on when vulnerability reports surged.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;To move fast takes a really, really long time.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;To move fast takes a really, really long time,&rdquo; Hodges said, with that irony not lost on him.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Watch the full interview</strong> on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack&rsquo;s</em> YouTube channel</a> to hear how Altinity learned to run ClickHouse on Kubernetes, what Willey and Hodges want to bring together across the two database ecosystems, and why the rise of agent-built applications makes predictable database operations more valuable.</p>
+<p>The post <a href="https://thenewstack.io/edb-altinity-postgres-clickhouse-kubecon/">What EDB and Altinity want to make boring about AI databases</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

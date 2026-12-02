@@ -1,0 +1,115 @@
+<!DOCTYPE html><html><head><title>AWS is rebuilding its analytics stack for AI agents. DuckDB is at the center of it.</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/62cd75e9-img_6136-1-1024x565.jpg">
+<link rel="canonical" href="https://thenewstack.io/aws-duckdb-athena-redshift-emr/"></head><body><article><img width="1024" height="565" src="https://cdn.thenewstack.io/media/2026/12/62cd75e9-img_6136-1-1024x565.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="AWS re:Invent 2026. Credit: The New Stack." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/62cd75e9-img_6136-1-scaled.jpg" />
+<p class="wp-block-paragraph">Amazon&#8217;s cloud computing subsidiary has announced a major overhaul of its analytics portfolio, betting that the rise of AI agents will fundamentally change how companies query their data.</p>
+
+
+
+<p class="wp-block-paragraph">On the second day of its annual <a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">re:Invent</a> conference in Las Vegas on Tuesday, Amazon Web Services (AWS) revealed plans to make <a href="https://duckdb.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">DuckDB</a>, the open-source analytical database engine, the common engine underpinning its analytics services. This will start with <a href="https://aws.amazon.com/athena/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon Athena</a>, before extending to <a href="https://aws.amazon.com/emr/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon EMR</a> and <a href="https://aws.amazon.com/redshift/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon Redshift</a> through 2027.</p>
+
+
+
+<p class="wp-block-paragraph">The announcement comes some three months after Amazon <a href="https://www.aboutamazon.com/news/company-news/aws-ducklabs" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced</a> its acquisition of <a href="https://ducklabs.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">DuckLabs</a>, the Dutch startup behind DuckDB.</p>
+
+
+
+<h2 id="h-agents-become-heaviest-users-of-data" class="wp-block-heading">Agents become &#8220;heaviest users of data&#8221;</h2>
+
+
+
+<p class="wp-block-paragraph">While AI agents promise to make enterprise data more accessible, their growing use has implications for the systems that process that data. Where a human analyst might work through a series of queries sequentially, agents can fire off dozens concurrently and expect near-instant responses. </p>
+
+
+
+<p class="wp-block-paragraph">Indeed, a number of data platforms are already reporting that agents are now eclipsing humans in terms of query volume. In September, MotherDuck, a cloud data warehouse company also built on DuckDB, <a href="https://motherduck.com/blog/agents-dont-query-like-humans-do/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">published an analysis of its own query traffic</a>, revealing that agents were running 29 times as many queries as humans. The median interval between agent-generated queries was four seconds, compared with 60 seconds for humans, while individual agent queries typically scanned far fewer rows.</p>
+
+
+
+<p class="wp-block-paragraph">And in October, venture capital firm Andreessen Horowitz, an investor in Databricks, <a href="https://a16z.com/databricks-the-future-of-the-firm/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">published an essay</a> revealing that the data analytics giant was also fielding more queries from agents than humans. </p>
+
+
+
+<p class="wp-block-paragraph">In its announcement today, AWS makes precisely that point, arguing that &ldquo;AI agents are becoming the heaviest users of data.&rdquo; In turn, this means that the economics and architecture of existing analytics systems need rethinking.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Organizations want analytics that work for both agents and people, with a simple way to query data wherever it lives and without costs climbing as agent use grows.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Organizations want analytics that work for both agents and people, with a simple way to query data wherever it lives and without costs climbing as agent use grows,&rdquo; the company explains. &ldquo;But most analytics systems were built more than a decade ago, before agents existed.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">The challenge for enterprises, therefore, is to accommodate that demand without sending their analytics costs soaring, while making it easier for agents to query data across disparate systems.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/33030807-img_6137-1024x768.jpg" alt="&quot;Agents &#129294; DuckDB&quot; at AWS re:Invent 2026" class="wp-image-22845155"/><figcaption class="wp-element-caption"><em>&#8220;Agents &#129294; DuckDB&#8221; at AWS re:Invent 2026</em> (Credit: <em>The New Stack</em>)</figcaption></figure>
+</div>
+
+
+<h2 id="h-aws-gets-its-ducks-in-a-row" class="wp-block-heading">AWS gets its ducks in a row</h2>
+
+
+
+<p class="wp-block-paragraph">The first service to get the DuckDB treatment is Amazon Athena, AWS&#8217;s serverless query service that lets users analyze data stored in Amazon S3 using SQL. Athena&#8217;s existing SQL engine draws on the open-source Presto and Trino projects, but with the DuckDB-powered version, available in preview from today, AWS is promising queries that run up to twice as fast as <a href="https://docs.aws.amazon.com/athena/latest/ug/engine-versions-reference-0003.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Athena engine version 3</a>, and cost savings of up to 50% for queries involving 100 GB of data or more.</p>
+
+
+
+<p class="wp-block-paragraph">DuckDB will also be introduced alongside existing technologies such as Apache Spark and Hadoop in Amazon EMR, AWS&#8217;s managed big data processing service. And it will be integrated directly into Amazon Redshift, the company&#8217;s cloud data warehouse, which has its roots in PostgreSQL and uses a massively parallel processing architecture.</p>
+
+
+
+<p class="wp-block-paragraph">What these services have historically had in common is an emphasis on distributing computational work across multiple machines to handle large volumes of data. Advances in server hardware, AWS argues, mean that approach is increasingly unnecessary for many analytical queries.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;An analytics engine designed for today&rsquo;s hardware also better serves agents&#8217; needs for rapid querying at low cost.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;These systems were designed to split each query across many servers to handle larger datasets and the compute necessary to query them,&rdquo; AWS adds. &ldquo;Today, servers are much more powerful, so analytics that once required a complex distributed system can now run on a single server. An analytics engine designed for today&rsquo;s hardware also better serves agents&#8217; needs for rapid querying at low cost.&rdquo;</p>
+
+
+
+<h2 id="h-from-amsterdam-to-aws" class="wp-block-heading">From Amsterdam to AWS</h2>
+
+
+
+<p class="wp-block-paragraph">DuckDB&#8217;s roots can be traced back <a href="https://duckdb.org/history/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">to 2018</a>, when researchers <a href="https://www.linkedin.com/in/hfmuehleisen/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Hannes M&uuml;hleisen</a> and <a href="https://www.linkedin.com/in/mark-raasveldt-256b9a70/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Mark Raasveldt</a> began developing the database at <a href="https://www.cwi.nl/en/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CWI</a>, a mathematics and computer science research institute in Amsterdam. The duo <a href="https://www.cwi.nl/en/news/cwi-spin-off-company-duckdb-labs-provides-solutions-for-fast-database-analytics/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">spun out</a> DuckDB Labs (since rebranded as DuckLabs) as a commercial entity in 2021, with the independent <a href="https://duckdb.foundation/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">DuckDB Foundation</a> established later that year to safeguard the open-source project and its intellectual property.</p>
+
+
+
+<p class="wp-block-paragraph">DuckDB was designed to run directly within an application on a single machine, meaning developers could run analytical SQL queries on their laptops without having to set up a separate database server. AWS is now extending that architecture with DuckDB Scales, a new plugin that allows Athena to automatically distribute larger queries across multiple servers, processing tens of terabytes of data in seconds, according to AWS.</p>
+
+
+
+<p class="wp-block-paragraph">Available in preview through Athena, the plugin will be open-sourced in 2027.</p>
+
+
+
+<p class="wp-block-paragraph">AWS, it&#8217;s worth noting, became a Gold supporter of the DuckDB Foundation earlier this year, a designation that requires a donation of at least &euro;100,000 annually, before moving to acquire DuckLabs in August. The deal closed on August 31, with both founders continuing to lead DuckDB&#8217;s technical development and the database remaining open source under the MIT license and the stewardship of the DuckDB Foundation.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;A company&#8217;s data is often spread across several systems, each with its own version of SQL, and every mismatch is another chance for an agent to stumble.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Separately, there has been activity across the broader DuckDB ecosystem. Just a day before AWS announced its DuckLabs deal in August, <a href="https://thenewstack.io/motherduck-tower-acquisition-python/" class="local-link">MotherDuck announced its own acquisition of Tower</a>, a data infrastructure startup whose technology enables agents to build and execute data pipelines.</p>
+
+
+
+<p class="wp-block-paragraph">For developers and agents working across AWS&#8217;s analytics services, perhaps the biggest long-term benefit will be the ability to write a query once and execute it across multiple systems &#8212; potentially even testing it locally on a laptop before running it in the cloud.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;For agents, that changes how they work,&rdquo; AWS explains. &ldquo;A company&#8217;s data is often spread across several systems, each with its own version of SQL, and every mismatch is another chance for an agent to stumble.&rdquo;</p>
+<p>The post <a href="https://thenewstack.io/aws-duckdb-athena-redshift-emr/">AWS is rebuilding its analytics stack for AI agents. DuckDB is at the center of it.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

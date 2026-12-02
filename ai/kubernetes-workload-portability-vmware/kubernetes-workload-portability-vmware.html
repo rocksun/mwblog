@@ -1,0 +1,81 @@
+<!DOCTYPE html><html><head><title>Bridging the hybrid gap: How Broadcom and Kubernetes are tackling workload portability</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/11/770bd484-thumbnail-27-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/kubernetes-workload-portability-vmware/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/770bd484-thumbnail-27-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon in Salt Lake City, Dilpreet Bindra, senior director of engineering for VMware Cloud Foundation at Broadcom, discusses how industry-wide collaboration is helping make Kubernetes more enterprise-ready." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/770bd484-thumbnail-27.png" />
+<p class="wp-block-paragraph"><strong>A major airline wanted developers to have the same experience </strong>deploying to <a href="https://aws.amazon.com/pm/eks/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Amazon EKS</a> in the cloud and to <a href="https://www.vmware.com/products/cloud-infrastructure/vsphere-kubernetes-service" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">VMware&rsquo;s vSphere Kubernetes Service (VKS)</a> on-premises. It already had a CI/CD pipeline in <a href="https://www.harness.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Harness</a>. The sticking point was making the authentication workflow feel the same in both places. Kubernetes was already on both sides of the move. But the credentials still needed their own travel arrangements.</p>
+
+
+<div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/ck2peB_ONU8?si=-bSgQz7XgxlD3QMs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/dbindra" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dilpreet Bindra</a>, senior director of engineering for <a href="https://www.vmware.com/products/cloud-infrastructure/vmware-cloud-foundation" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">VMware Cloud Foundation at Broadcom</a>, told that story in an interview with <em>The New Stack&rsquo;s</em> Nick Lucchesi at the recent <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon</a> in Salt Lake City. Broadcom worked with the airline and Harness to make the tooling behave consistently across the two environments. It&rsquo;s a practical example of how much portability depends on the systems an application relies on before it even starts.</p>
+
+
+
+<h2 id="h-make-workload-validation-reusable" class="wp-block-heading">Make workload validation reusable</h2>
+
+
+<iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/14f95e95-ea89-45b0-9701-80decfb234ae?dark=true"></iframe>
+
+
+<p class="wp-block-paragraph">Software vendors often certify their applications separately for different Kubernetes distributions. Bindra says Broadcom/VMware&rsquo;s testing suggests that applications generally run across distributions, though specific differences can still trip them up.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;There are specific differences across each one of them that make that application portability challenging,&rdquo; Dindra told TNS<em>.</em></p>
+
+
+
+<p class="wp-block-paragraph">That&rsquo;s the problem a <a href="https://www.cncf.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CNCF</a> working group on Kubernetes workload conformance is trying to address. The aim is to establish a common basis for validating application behavior across environments. For software vendors, shared checks could reduce repeated certification work. For developers and platform teams, they could make it easier to judge what an application needs before adding a new deployment target, Bindra says.</p>
+
+
+
+<p class="wp-block-paragraph">Bindra sees a similar opportunity for virtual machines. <a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere-supervisor/8-0/vsphere-supervisor-services-and-workloads-8-0/deploying-and-managing-virtual-machines-in-vsphere-iaas-control-plane.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">VMware&rsquo;s VM Operator</a> gave developers a Kubernetes-style API for provisioning vSphere VMs, so they could describe a VM in YAML and manage its deployment through GitOps. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;We just built a native VM API for Kubernetes.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The VM API project grew out of that work and entered the CNCF Sandbox.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We just built a native VM API for Kubernetes,&rdquo; Bindra says.</p>
+
+
+
+<p class="wp-block-paragraph">A common API could give developers a familiar way to request and configure VMs across environments. Bindra imagines a team prototyping a VM-based workload in the cloud and moving it to production on-premises, or doing the reverse. The project&rsquo;s goal is to make that workflow easier while letting developers use capabilities specific to the underlying infrastructure.</p>
+
+
+
+<h2 id="h-bring-the-data-and-the-guardrails" class="wp-block-heading">Bring the data and the guardrails</h2>
+
+
+
+<p class="wp-block-paragraph">The conversation then turns to what happens when the workload has data worth keeping. Bindra describes work in the <a href="https://velero.io/docs/v1.19/upgrade-to-1.19/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Velero 1.19 release candidate</a> to back up changed blocks within files. Copying a smaller set of changes can shorten a backup and reduce its impact on a running application. He also discusses work on a Kubernetes-native interface for object storage, where a shared way to request storage can help teams work with different providers.</p>
+
+
+
+<p class="wp-block-paragraph">AI agents introduce another portability question: An agent&rsquo;s runtime needs to account for the compute and network access appropriate to its task. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;You want to focus the governance of that agent on the exact thing that that agent is supposed to achieve.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Bindra discusses VMs and microVMs as possible foundations for isolation and describes how explicit workflow steps could give teams a way to check an agent&rsquo;s behavior as it runs.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;You want to focus the governance of that agent on the exact thing that that agent is supposed to achieve,&rdquo; Bindra told <em>TNS</em>.</p>
+
+
+
+<p class="wp-block-paragraph">Watch the <strong>full interview</strong> on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack&rsquo;s</em> YouTube channel</a> for Bindra&rsquo;s account of working with an airline to align its pipelines, why he thinks a common VM API belongs in Kubernetes, and how VMware&rsquo;s experience with VM backups informed its work on Velero. Lucchesi also asks what agent workflows might look like a year from now, when a portable workload may need to carry a well-defined set of checks along with it.</p>
+<p>The post <a href="https://thenewstack.io/kubernetes-workload-portability-vmware/">Bridging the hybrid gap: How Broadcom and Kubernetes are tackling workload portability</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

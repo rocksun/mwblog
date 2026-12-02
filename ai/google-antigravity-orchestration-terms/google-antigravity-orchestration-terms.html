@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><title>Google tried to wall off its coding agent, Antigravity. Developers had other plans.</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/7caa9234-ubaid-e-alyafizi-f1n95dhtrpg-unsplash-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/google-antigravity-orchestration-terms/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/7caa9234-ubaid-e-alyafizi-f1n95dhtrpg-unsplash-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Man against a brick wall" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7caa9234-ubaid-e-alyafizi-f1n95dhtrpg-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph">Google has revised its Antigravity terms of service after developers pushed back against restrictions on third-party agent orchestration.</p>
+
+
+
+<p class="wp-block-paragraph">Developers <a href="https://antigravity.google/terms" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">can now run Antigravity as a subagent within another harness</a>, although using Gemini directly in their own agent loops still requires separate API access.</p>
+
+
+
+<p class="wp-block-paragraph">Among those who criticized Google&rsquo;s original policy was Letta CEO <a href="https://www.linkedin.com/in/charles-packer/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Charles Packer</a>, who pointed to the emergence of &ldquo;meta-harnesses&rdquo; that <a href="https://thenewstack.io/openai-cursor-coordinator-agents/" class="local-link">coordinate coding agents from multiple providers</a>.</p>
+
+
+
+<h2 id="h-what-the-revised-terms-allow" class="wp-block-heading">What the revised terms allow</h2>
+
+
+
+<p class="wp-block-paragraph">Google&rsquo;s previous terms left developers uncertain whether dispatching tasks to <a href="https://thenewstack.io/google-io-antigravity-codemender-ai-agentic/" class="local-link">its official coding agent</a> from another harness violated the terms, even when they were not circumventing authentication or usage limits.</p>
+
+
+
+<p class="wp-block-paragraph">Packer <a href="https://x.com/charlespacker/status/2127230829655204181" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">criticized the restrictions on X</a>, shortly after Google&rsquo;s November 18 launch of <a href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Gemini 4 Neon</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Humans are moving further up the stack &#8212; explicitly banning A2A is a crazy choice right as the &lsquo;meta-harness&rsquo; concept is just taking off.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Humans are moving further up the stack &#8212; explicitly banning A2A is a crazy choice right as the &lsquo;meta-harness&rsquo; concept is just taking off,&rdquo; Packer writes.</p>
+
+
+
+<p class="wp-block-paragraph">While Packer refers to A2A, the integrations at issue include the Agent Client Protocol (ACP), and programmatic invocation of Antigravity through its CLI.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The New Stack</em> reached out to Packer for his assessment of the revised terms but has not received a response.</p>
+
+
+
+<h2 id="h-google-draws-the-new-lines" class="wp-block-heading">Google draws the new lines </h2>
+
+
+
+<p class="wp-block-paragraph">Google Antigravity lead <a href="https://www.linkedin.com/in/varunkmohan/?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Varun Mohan</a> <a href="https://x.com/_mohansolo/status/2127598572006744189" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">says the company revised its terms</a> in response to developer feedback.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Developers can now invoke Antigravity through ACP or its headless CLI without modifying Google&rsquo;s runtime.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Developers can now invoke Antigravity through ACP or its headless CLI without modifying Google&rsquo;s runtime. The company still prohibits the use of Antigravity credentials outside its official runtime, inference proxying, and subscription pooling across users.</p>
+
+
+
+<p class="wp-block-paragraph">Google&rsquo;s <a href="https://antigravity.google/docs/faq?" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">updated FAQ</a> directs developers running their own Gemini-powered agent loops to obtain API access through Google AI Studio or Gemini Enterprise Agent Platform. Violations can result in the suspension of Antigravity access rather than the developer&rsquo;s entire Google account, and developers can appeal that decision.</p>
+
+
+
+<p class="wp-block-paragraph">Google CEO <a href="https://www.linkedin.com/in/sundarpichai/?" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sundar Pichai</a> <a href="https://x.com/sundarpichai/status/2127606738878874103" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">responded to Mohan&rsquo;s announcement</a>, saying he had met with the Antigravity team to prioritize improvements to account security, internal processes, and customer support.</p>
+
+
+
+<h2 id="h-orchestrating-agents-across-providers" class="wp-block-heading">Orchestrating agents across providers</h2>
+
+
+
+<p class="wp-block-paragraph">In March, Letta co-founder and CTO <a href="https://www.linkedin.com/in/wooders/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sarah Wooders</a> described how she <a href="https://www.letta.com/blog/orchestrating-coding-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">uses Letta Code to orchestrate Claude Code and Codex</a> as subagents. Her primary agent retains knowledge of her preferences, codebase, and previous decisions while delegating individual assignments to agents operating with isolated context.</p>
+
+
+
+<p class="wp-block-paragraph">Wooders sends implementation plans to subagents for review without sharing the conversations that produced them. Letta Code can also pick up previous conversations with its subagents if she has follow-up questions.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-antigravity.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">T3 Code</a> integrates Google&rsquo;s official Antigravity ACP agent alongside Claude, Codex, and other coding agents, and the revision resolved a concrete snag for it. On November 25, T3 Code developer Julius <a href="https://x.com/jullerino/status/2125728001572921473" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">said on X</a> that the team had been asked to remove Antigravity usage-limit reporting because it violated Google&rsquo;s terms and had asked Google to expose the information through ACP so it could restore the feature. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Huge! T3 Code&rsquo;s multi-harness capabilities are now blessed in the Antigravity TOS.&rdquo; </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">After the update, CEO <a href="https://www.linkedin.com/in/t3gg/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Theo Browne</a> <a href="https://x.com/theo/status/2127607375725224359" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">wrote</a>, &ldquo;Huge! T3 Code&rsquo;s multi-harness capabilities are now blessed in the Antigravity TOS,&rdquo; and Google DeepMind&rsquo;s <a href="https://www.linkedin.com/in/patrick-c-toulme-150b041a5/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Patrick Toulme</a> <a href="https://x.com/PatrickToulme/status/2127604760190857651" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">confirmed</a> that its <code>delegate_task</code> functionality should now be permitted.</p>
+
+
+
+<h2 id="h-subscription-rules-shape-the-stack" class="wp-block-heading">Subscription rules shape the stack</h2>
+
+
+
+<p class="wp-block-paragraph">Asked on X whether invoking Antigravity from T3 Code with a Google subscription would consume the user&rsquo;s existing quota or incur separate API charges, Browne <a href="https://x.com/theo/status/2127611661649596471" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">responds</a>, &ldquo;Quota!&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Google&rsquo;s <a href="https://antigravity.google/docs/plans?" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Antigravity plans</a> provide usage quotas based on subscription tier. On Tuesday, Mohan <a href="https://x.com/_mohansolo/status/2127648858826223888" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced a Gemini quota reset</a> for all Antigravity users. Last week, Mohan <a href="https://x.com/_mohansolo/status/2125641696377712968" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">reported</a> that caching and harness optimizations had increased effective Neon usage under the subscription by nearly 75% over five days.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic has <a href="https://code.claude.com/docs/en/legal-and-compliance?" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">similar rules</a> for Claude Code. Third-party platforms operating under Anthropic&rsquo;s commercial terms can run the unmodified Claude Code binary and let users authenticate with their own subscriptions but cannot <a href="https://thenewstack.io/anthropic-agent-sdk-confusion/" class="local-link">handle those credentials on users&rsquo; behalf</a>.</p>
+<p>The post <a href="https://thenewstack.io/google-antigravity-orchestration-terms/">Google tried to wall off its coding agent, Antigravity. Developers had other plans.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
