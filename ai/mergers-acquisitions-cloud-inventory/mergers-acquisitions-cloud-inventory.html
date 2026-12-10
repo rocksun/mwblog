@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><title>Your acquisition closed. Its cloud accounts are now your problem.</title>
+<meta name="author" content="Zeen Rachidi"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/f166c255-osarugue-igbinoba-fprckmotu1i-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/mergers-acquisitions-cloud-inventory/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/f166c255-osarugue-igbinoba-fprckmotu1i-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark, turbulent abstract digital ocean under a black horizon, representing hidden cloud security risks in mergers and acquisitions." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f166c255-osarugue-igbinoba-fprckmotu1i-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>Verizon learned about Yahoo&#8217;s breaches after it signed the deal</strong>, bringing the price down by <a href="https://www.cbsnews.com/news/verizon-yahoo-merger-price-data-breaches" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">$350 million</a>. Marriott was ultimately hit with an &pound;18.4 million fine for a GDPR violation, reduced from &pound;99.2 million, after it told the UK Information Commissioner&rsquo;s Office it had only been able to do <a href="https://www.mayerbrown.com/en/insights/publications/2020/11/marriott-international-inc-fined-18m-for-personal-data-breach-by-the-uk-ico-under-the-gdpr" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">limited due diligence</a> on Starwood&#8217;s systems, and the breach it hadn&#8217;t found kept running after the acquisition closed.</p>
+
+
+
+<p class="wp-block-paragraph">The cloud version of this story doesn&#8217;t make headlines as often, because it rarely goes wrong all at once. In a 2025 <a href="https://www.fticonsulting.com/about/newsroom/press-releases/fti-consulting-study-reveals-cybersecurity-attacks-are-an-increasing-threat-to-ma" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">FTI Consulting survey</a> of CISOs, M&amp;A heads and general counsel, nearly one in four had a cyber incident during or shortly after a transaction, and only 23% said they manage cyber risk proactively once the deal closes. The exposure grows after close, when attention drops.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The exposure grows after close, when attention drops.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Most acquirers handle this with paperwork. Before close, the target fills out a security questionnaire, uploads architecture diagrams and policy documents to the data room, and answers questions in a few interviews, often run by an outside diligence firm. After close, someone exports account lists and console screenshots into a spreadsheet, and the security team connects its scanner once access is granted, usually weeks later. Each step depends on what the seller knows and chooses to share, and none of it is rerun once the deal closes.</p>
+
+
+
+<h2 id="h-1-query-the-estate-before-you-get-the-keys" class="wp-block-heading">1. Query the estate before you get the keys</h2>
+
+
+
+<p class="wp-block-paragraph">You rarely get the target&#8217;s credentials before close, but you don&#8217;t need them. CloudQuery&#8217;s CLI runs from a single YAML file that lists the clouds, tables, and destination. The target runs it read-only, collects only metadata and configuration, and the output lands in a database or files the target controls. They send you the results. Most deals keep this level of detail inside a clean team until close, so agree up front on who can see the output. The M&amp;A use case page [add link] walks through the full setup, and the <a href="https://www.cloudquery.io/docs/cli/getting-started" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CLI quickstart</a> covers the install and a first sync. After close, you run the same file against your own database.</p>
+
+
+
+<p class="wp-block-paragraph">A Fortune 50 retailer&#8217;s M&amp;A integration team works this way on every deal: one CloudQuery database for inventory, compliance reporting, and security analysis across the AWS, GCP, and Azure accounts each acquisition brings. The first question they ask is the one nobody can answer from a data room.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: sql; gutter: false; title: ; notranslate">
+SQL
+-- acquired_accounts: the account IDs in scope for this deal
+-- acquirer_directory: a view over your Okta or Entra ID user tables
+SELECT b.account_id, b.region, b.name, b.creation_date,
+       b.tags-&gt;&gt;&#039;owner&#039; AS claimed_owner
+FROM aws_s3_buckets b
+JOIN acquired_accounts a
+  ON a.account_id = b.account_id
+LEFT JOIN acquirer_directory d
+  ON lower(d.email) = lower(b.tags-&gt;&gt;&#039;owner&#039;)
+WHERE d.email IS NULL
+ORDER BY b.account_id, b.creation_date;
+</pre></div>
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;A bucket tagged with an engineer who exists in the target&#8217;s directory but not yours counts as unowned, because on day one it is.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A bucket tagged with an engineer who exists in the target&#8217;s directory but not yours counts as unowned, because on day one it is. Swap the table for any other resource type, and the query works the same way. The result is a list of things the buyer can&#8217;t explain, which is a better starting position than a spreadsheet of what the seller remembered. While you count, stop the estate from growing: if the acquired team deploys through <a href="https://thenewstack.io/6-actionable-iac-tips-for-cloud-practitioners-in-2025/" data-type="link" data-id="https://thenewstack.io/6-actionable-iac-tips-for-cloud-practitioners-in-2025/" class="local-link">infrastructure as code</a>, add a policy check that rejects any new resource without an owner from your side.</p>
+
+
+
+<h2 class="wp-block-heading">2. Give everything a time to live</h2>
+
+
+
+<p class="wp-block-paragraph">Transition service agreements run for a fixed term; the acquired company&#8217;s contracts and accounts get consolidated on a schedule, and the cloud estate should have a date too. Pick one, 90 days after close, for example, and add it to the query as a column. Any resource still without a valid owner on that date either gets claimed, codified, or retired. For environments env zero manages, a <a href="https://docs.envzero.com/guides/policies-governance/policy-ttl" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">TTL</a> does the same job automatically, and the environment expires unless someone with a name extends it. For everything else, the clock is the weekly rerun of the query from section 1, sent to whoever the tag claims, with the deadline printed next to the resource.</p>
+
+
+
+<h2 class="wp-block-heading">What the same database answers</h2>
+
+
+
+<p class="wp-block-paragraph">Once the inventory exists, the other questions of a deal are queries against it.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Inherited risk.</strong> Findings from Wiz, CrowdStrike, or Snyk can be joined to the inventory by resource ID, so exposure ranks by account and owner <a href="https://thenewstack.io/cloud-security-triage-cadence/" data-type="link" data-id="https://thenewstack.io/cloud-security-triage-cadence/" class="local-link">instead of alert volume</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Compliance.</strong> The acquirer&#8217;s audit scope now includes environments it didn&#8217;t build. Each control becomes a saved query that runs <a href="https://thenewstack.io/pulumis-ai-agent-tackles-infrastructure-compliance-backlogs/" data-type="link" data-id="https://thenewstack.io/pulumis-ai-agent-tackles-infrastructure-compliance-backlogs/" class="local-link">across the combined estate</a>, and auditors get a report instead of a folder of console screenshots.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Divestitures.</strong> Carving a business unit out means knowing its dependencies. The AWS relations transformer maps resources to the networks and roles they touch, showing what must be separated before anything moves.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Idle spend.</strong> Unattached volumes and stale snapshots, priced against Cost and Usage Report data, are usually the first savings the integration team can show.</p>
+
+
+
+<h2 class="wp-block-heading">Have the list before someone asks for it</h2>
+
+
+
+<p class="wp-block-paragraph">Diligence tells you what you agreed to buy. The inventory tells you what you bought. The day the deal closes, every account the diligence missed also becomes yours, liabilities and all. Whoever signed the integration plan will be the first one called up to explain those accounts, so it&#8217;s worth having a list ready before somebody&#8217;s asking for it.</p>
+<p>The post <a href="https://thenewstack.io/mergers-acquisitions-cloud-inventory/">Your acquisition closed. Its cloud accounts are now your problem.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html><html><head><title>How Shopify fit a multiplayer 3D game into a 20 MB browser download</title>
+<meta name="author" content="Daniel Beauchamp"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/38eb40bc-screenshot-2026-12-09-at-10.53.18-1024x573.png">
+<link rel="canonical" href="https://thenewstack.io/shopify-webgpu-skateboarding-game/"></head><body><article><img width="1024" height="573" src="https://cdn.thenewstack.io/media/2026/12/38eb40bc-screenshot-2026-12-09-at-10.53.18-1024x573.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/38eb40bc-screenshot-2026-12-09-at-10.53.18.png" />
+<p class="wp-block-paragraph"><strong>Building 3D for the browser means working inside tight limits.</strong> On our latest project, four of them came up again and again.</p>
+
+
+
+<p class="wp-block-paragraph">The first is download size. Every texture adds to it.</p>
+
+
+
+<p class="wp-block-paragraph">The second: draw calls. Each material can add another one.</p>
+
+
+
+<p class="wp-block-paragraph">Third? GPU memory. Textures take up video memory, and the way they load can stall rendering. A PNG texture, for example, blocks the render thread while it loads.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">A technique that runs fine on a desktop can cost too much on mobile.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">And fourth is the cost of each frame on a phone. A technique that runs fine on a desktop can cost too much on mobile.</p>
+
+
+
+<p class="wp-block-paragraph">These limits trade against each other. Shadows are a good example: Baking them saves rendering work but means either huge or blurry textures. Cascaded shadow maps avoid the textures but slow down mobile.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">WebGPU gave us new tools to work with, including compute shaders and high dynamic range (HDR), but it didn&#8217;t remove the limits.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">WebGPU gave us new tools to work with, including compute shaders and high dynamic range (HDR), but it didn&#8217;t remove the limits. We still had to fit the whole game into a small download that runs well on a phone.</p>
+
+
+
+<h2 id="h-a-skatepark-around-a-live-globe" class="wp-block-heading">A skatepark around a live globe</h2>
+
+
+
+<p class="wp-block-paragraph">Every year during Black Friday Cyber Monday (BFCM), Shopify runs a live globe featuring real-time merchant sales from around the world. For 2026, we put our globe inside a skatepark and <a href="https://shopify.engineering/bfcm-skate-game" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">built a multiplayer skateboarding game</a> around it.</p>
+
+
+
+<p class="wp-block-paragraph">The globe tracked Shopify merchants selling <a href="https://www.shopify.com/news/bfcm-data-2026" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">$18.1 billion</a> to more than 94 million shoppers over the weekend, up 24% from last year. Its dashboard showed sales, orders, and items per minute, along with unique shoppers and a count of merchants having their best sales day. On Black Friday, 95% of orders appeared on the globe within 2.2 seconds of the sale. Over the weekend, more than 25,500 merchants made their first sale and more than 127,600 had their best sales day ever.</p>
+
+
+
+<p class="wp-block-paragraph">The globe is great. But the skate game was the real labor of love this year. The game runs in the browser at 4K and 120 frames per second. It&#8217;s under 20 MB and supports mobile. It took three months to build, and we made every 3D asset by hand.</p>
+
+
+
+<p class="wp-block-paragraph">The base is three.js with React Three Fiber (r3f) v10 alpha, so the whole thing is a React app. It runs on the new WebGPU renderer. Rapier handles physics, with a capsule as the collider.</p>
+
+
+
+<figure class="wp-block-video"><video height="720" style="aspect-ratio: 960 / 720;" width="960" controls src="https://cdn.thenewstack.io/media/2026/12/65a3f248-d98611e47dba4615b4adb6017643c4b0.mp4"></video></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 id="h-keeping-draw-calls-low" class="wp-block-heading">Keeping draw calls low</h2>
+
+
+
+<p class="wp-block-paragraph">To keep draw calls low, we use a single uber shader with procedural patterns: checkerboards, wood, concrete, etc. It supports layers of grain and splotches for detail. We author these materials in Blender with a custom plugin. Many surfaces have no UVs and use triplanar mapping.</p>
+
+
+
+<p class="wp-block-paragraph">Brennan Letkeman handmade more than 300 versions of the level. The final one is under 500,000 triangles and is mostly one giant merged mesh, with no levels of detail (LODs).</p>
+
+
+
+<p class="wp-block-paragraph">Marlon Epes modeled and animated the characters. To keep draw calls down, we merge each skater&#8217;s head, top, bottom, and shoes into a single skinned mesh on the fly, which takes about 0.15 milliseconds. The billboards around the park that show Shopify&#8217;s Black Friday data all share one shader and use no render textures.</p>
+
+
+
+<h2 id="h-keeping-the-download-small" class="wp-block-heading">Keeping the download small</h2>
+
+
+
+<p class="wp-block-paragraph">There are hardly any textures in the game, which keeps the download small. The few we have use KTX2 compression to prevent hitches on load and to lower VRAM usage. Where loading a PNG texture blocks the render thread, KTX2 does not.</p>
+
+
+
+<figure class="wp-block-video"><video height="900" style="aspect-ratio: 900 / 900;" width="900" controls src="https://cdn.thenewstack.io/media/2026/12/6501c2d4-4fe2f0c1f31e469985e8bd1276d0505a.mp4"></video></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 id="h-shadows-on-a-phone-budget" class="wp-block-heading">Shadows on a phone budget</h2>
+
+
+
+<p class="wp-block-paragraph">Every asset gets a simplified toon shader. For a hand-drawn look, an outline pass adds thickness and a subtle, uneven wobble. The ink fades out in the distance so faraway details don&#8217;t turn into noise, and SMAA smooths jagged edges.</p>
+
+
+
+<figure class="wp-block-video"><video height="900" style="aspect-ratio: 900 / 900;" width="900" controls src="https://cdn.thenewstack.io/media/2026/12/3bddf693-e6ce22afd48440849146a7ca3c5c68b5.mp4"></video></figure>
+
+
+
+<p class="wp-block-paragraph"><br>Hard shadows sell the toon look. But baking meant huge or blurry textures, and cascaded shadow maps were too costly for mobile.</p>
+
+
+
+<p class="wp-block-paragraph">So we built Virtual Shadow Mapping. The world is split into a huge virtual grid of tiny tiles. WebGPU compute shaders inspect what the camera sees, render only the newly visible tiles on demand, and cache them on the GPU. It preserves a high level of detail and costs 0.1 milliseconds on desktop and 1 millisecond on mobile.</p>
+
+
+
+<h2 id="h-getting-the-feel-right" class="wp-block-heading">Getting the feel right</h2>
+
+
+
+<p class="wp-block-paragraph">We worked closely with skate physics pro KevKev to get the feel right, and we wanted the controls as intuitive as possible: WASD to move, Space to jump. For the best flow, the game predicts your trajectory so you land on the optimal spot, and it plays tricks automatically.</p>
+
+
+
+<p class="wp-block-paragraph">Characters use inverse kinematics to add more life to their animations. Leaning left and right and crouching are layered onto the base animations procedurally, which makes a big difference to how the game feels.</p>
+
+
+
+<figure class="wp-block-video"><video height="720" style="aspect-ratio: 720 / 720;" width="720" controls src="https://cdn.thenewstack.io/media/2026/12/d8a4ac6a-9c5b6e4f02364c95a51e5a0fc18b915e.mp4"></video></figure>
+
+
+
+<p class="wp-block-paragraph"><br>Vertex shaders simulate wind moving through clothes and leaves, and they make ropes sway when you grind them. That work is Diego Macario Bello&rsquo;s.</p>
+
+
+
+<p class="wp-block-paragraph">HDR, one benefit of WebGPU, gave us a brighter sun, more glow, and arcs that stand out on the dashboard. A post-processing effect carries players back to the dashboard, and Andy Thelander did the design work. The custom soundtrack comes from J3N2000.</p>
+
+
+
+<h2 id="h-real-phones-with-agents-in-the-loop" class="wp-block-heading">Real phones, with agents in the loop</h2>
+
+
+
+<p class="wp-block-paragraph">My favorite part of the project was how we optimized it. We kept multiple phones hooked up and benchmarking at all times. Agents ran on a loop to find shaders we could trim or combine while keeping memory low.</p>
+
+
+<div class="wp-block-image">
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b1a942877074&quot;}" data-wp-interactive="core/image" data-wp-key="6b1a942877074" class="aligncenter size-large wp-lightbox-container"><img loading="lazy" decoding="async" width="1024" height="1024" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/52cef073-bfcm-2026-phone-benchmarking-1-1024x1024.webp" alt="" class="wp-image-22845907"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button></figure>
+</div>
+
+
+<h2 id="h-multiplayer-over-webtransport" class="wp-block-heading">Multiplayer over WebTransport</h2>
+
+
+
+<p class="wp-block-paragraph">Player positions go to a relay server over the new WebTransport API. Sending UDP packets seemed better for a fast-paced skate game.</p>
+
+
+
+<p class="wp-block-paragraph">We added country flags at the last minute, and players have joined from more than 170 countries! Private rooms let friends skate together. Tricks earn points, and players work through eight quests and eight challenges, like collecting the letters B-F-C-M or delivering a package.</p>
+
+
+
+<h2 id="h-techniques-you-can-reuse" class="wp-block-heading">Techniques you can reuse</h2>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;re building 3D for the browser, here&#8217;s what we did:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Keep draw calls low. We used one uber shader for surfaces, one merged mesh for most of the level, one skinned mesh per character, and one shared shader for every billboard.</li>
+
+
+
+<li>Use few textures, and compress the ones you keep. KTX2 prevents hitches on load and lowers VRAM usage.</li>
+
+
+
+<li>Try WebGPU compute shaders for shadows. Virtual Shadow Mapping costs 0.1 milliseconds on desktop and 1 millisecond on mobile.</li>
+
+
+
+<li>Benchmark on real devices the whole time, with agents constantly looking for things to optimize.</li>
+</ul>
+
+
+
+<h2 id="h-see-you-in-the-park" class="wp-block-heading">See you in the park &#128761;</h2>
+
+
+
+<p class="wp-block-paragraph">Try the skatepark at <a href="https://bfcm.shop/skate" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">bfcm.shop/skate</a>. Open it on your phone and skate a few laps. My <a href="https://x.com/pushmatrix/status/2128134410180448618" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">full build thread on X</a> has videos of each technique. For the dashboard details and more videos, read <a href="https://shopify.engineering/bfcm-skate-game" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">our behind-the-scenes post</a> on the Shopify Engineering blog. If you want to work on problems like this, <a href="https://www.shopify.com/careers" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Shopify is hiring</a>.</p>
+<p>The post <a href="https://thenewstack.io/shopify-webgpu-skateboarding-game/">How Shopify fit a multiplayer 3D game into a 20 MB browser download</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head><title>Anthropic wants to kill shared API keys — and give AI agents their own identities</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/31b75ce9-getty-images-zvbv2e79vb0-unsplash-1024x560.jpg">
+<link rel="canonical" href="https://thenewstack.io/anthropic-agent-identity-wag/"></head><body><article><img width="1024" height="560" src="https://cdn.thenewstack.io/media/2026/12/31b75ce9-getty-images-zvbv2e79vb0-unsplash-1024x560.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Robot face" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/31b75ce9-getty-images-zvbv2e79vb0-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Revoking a compromised API key can take an entire fleet of AI agents offline when they share </strong>credentials to access the same MCP server. </p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://claude.com/resources/articles/workload-authorization-grant" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Anthropic on Tuesday introduced support for Workload Authorization Grant (WAG)</a>, a proposed OAuth-based standard that allows autonomous agents to authenticate independently.</p>
+
+
+
+<p class="wp-block-paragraph">The mechanism allows administrators to revoke an individual agent&rsquo;s access following <a href="https://thenewstack.io/ai-agents-credential-crisis/" class="local-link">a security incident</a> without disrupting other workloads or requiring separate client registrations for each agent.</p>
+
+
+
+<p class="wp-block-paragraph">Engineers from Anthropic, OpenAI, Okta, Defakto, and Ping Identity co-authored the specification, which the Internet Engineering Task Force (IETF) is now considering for adoption as a working group document. The formal call for adoption opened on November 30 and closes on December 21.</p>
+
+
+
+<h2 id="h-one-identity-per-agent" class="wp-block-heading">One identity per agent</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Authorization today often assumes a person is behind every request,&rdquo; Anthropic writes.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Authorization today often assumes a person is behind every request.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://thenewstack.io/mcp-gets-its-missing-enterprise-authorization-layer/" class="local-link">Enterprise-Managed Authorization extension to MCP, which reached stability in June</a>, allows enterprises to manage employees&rsquo; access to MCP servers through their identity providers. In November, <a href="https://thenewstack.io/claude-plugin-identity-issuer/" class="local-link">Anthropic introduced the ability for Claude to issue identity assertions</a> for employees accessing approved workplace plugins.</p>
+
+
+
+<p class="wp-block-paragraph">WAG extends the workload identity federation practices used in Kubernetes, CI/CD pipelines, and cloud infrastructure to autonomous agents. </p>
+
+
+
+<p class="wp-block-paragraph">Once administrators establish trust between the workload identity provider and the authorization server, developers can provision new agents under existing access policies.</p>
+
+
+
+<p class="wp-block-paragraph">Defakto already supports WAG, while Okta is developing support. Identity provider integration could eliminate the need for individual MCP authorization servers to establish separate trust relationships with each agent platform.</p>
+
+
+
+<p class="wp-block-paragraph">Okta&rsquo;s senior director of identity standards, <a href="https://www.linkedin.com/in/aaronparecki/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Aaron Parecki</a>, another co-author of the specification, supports adoption but acknowledges that the draft needs further work to accommodate deployments in which an enterprise identity provider issues the grants.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;There are some unsolved parts of this in the current draft, so I look forward to working on that aspect.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;There are some unsolved parts of this in the current draft, so I look forward to working on that aspect,&rdquo; Parecki <a href="https://mailarchive.ietf.org/arch/msg/wimse/FVa-43NE7co1MGfzcDSn-e-VOU0/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">wrote in a December 3 message to the IETF working group</a>.</p>
+
+
+
+<h2 id="h-inside-the-45-second-grant" class="wp-block-heading">Inside the 45-second grant</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Anthropic states</a> that when an agent needs to access an MCP server, the platform generates a signed JSON Web Token (JWT) containing identifiers for the agent, its workspace, and its organization.</p>
+
+
+
+<p class="wp-block-paragraph">The grant expires within 45 seconds of issuance and is exchanged for an access token scoped to the requested MCP server. When access needs to be renewed, the company signs a new grant instead of using a refresh token.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Implementing WAG</a> requires authorization servers to support OAuth JWT bearer grants under RFC 7523 and verify the grant&rsquo;s signature, issuer, audience, and validity period.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic warns that checking the issuer alone could give every agent within a customer&rsquo;s organization access to the same resources. Developers can enforce more granular authorization policies using workspace or agent IDs.</p>
+
+
+
+<h2 id="h-when-token-limits-hit" class="wp-block-heading">When token limits hit </h2>
+
+
+
+<p class="wp-block-paragraph">Sessions running under the same agent with the same WAG credential share an access token, which inline agents and outcome evaluations also inherit. </p>
+
+
+
+<p class="wp-block-paragraph">Anthropic limits the number of grants it issues per organization each minute but does not disclose the threshold. Once that limit is reached, calls requiring new access tokens fail.</p>
+
+
+
+<p class="wp-block-paragraph">If authentication fails during an MCP server connection, the session emits an <code>mcp_authentication_failed_error</code> and the agent continues its turn without that server&rsquo;s tools. Authentication failures during tool calls appear in the <code>agent.mcp_tool_result</code> event with <code>is_error</code> set to <code>true</code>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Developers who need a new token immediately can replace the credential, but WAG does not yet support MCP tunnels.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Anthropic&rsquo;s retry delay following a rejected grant carries over to new sessions. Developers who need a new token immediately can replace the credential, but WAG does not yet support MCP tunnels.</p>
+
+
+
+<h2 id="h-what-the-draft-leaves-unresolved" class="wp-block-heading">What the draft leaves unresolved</h2>
+
+
+
+<p class="wp-block-paragraph">The November 2 revision of the <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant-02" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">IETF Internet-Draft</a> leaves proof of possession and mandatory replay protection unresolved, though <a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Anthropic already instructs</a> authorization servers to reject grants with previously accepted JWT identifiers (<code>jti</code>).</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://mailarchive.ietf.org/arch/msg/wimse/LwLPCccmBcoIXvGf5PwPyHVUGk8/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">December 4 message to the IETF working group</a>, contributor Mikhail Sergeev noted that preventing grant replay does not establish whether an operation was executed more than once, nor does cryptographic proof of possession necessarily identify which runtime initiated a signing operation.</p>
+
+
+
+<p class="wp-block-paragraph">WAG is <a href="https://claude.com/resources/articles/workload-authorization-grant" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">available in public beta through Claude Tag and private beta through Claude Managed Agents</a>, including hosted and self-hosted deployments. The two products currently use different token formats and require different validation procedures.</p>
+<p>The post <a href="https://thenewstack.io/anthropic-agent-identity-wag/">Anthropic wants to kill shared API keys — and give AI agents their own identities</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
