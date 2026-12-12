@@ -1,0 +1,359 @@
+<!DOCTYPE html><html><head><title>Your test suite got outpaced by AI coding agents: Here is how to catch up.</title>
+<meta name="author" content="Bhawana Kumari"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/10/040396f0-rohit-choudhari-qbftawsipsq-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agents-outpacing-testing/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/040396f0-rohit-choudhari-qbftawsipsq-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled black digital filaments in a high-contrast 3D abstract design illustrating unverified code paths in AI software testing." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/040396f0-rohit-choudhari-qbftawsipsq-unsplash.jpg" /><p class="wp-block-paragraph">Take a team with an e-commerce app and about 200 automated tests: unit, integration, API, and a reasonable set of UI tests that have run for years. Management rolls out <a href="https://thenewstack.io/coding-agents-try-again/" data-type="link" data-id="https://thenewstack.io/coding-agents-try-again/" class="local-link">AI coding agents</a>. Within a few sprints, the agents have added new API endpoints, new request validations, new checkout features, a refactor of the payment logic, new database queries, UI changes across several screens, and error paths that didn’t exist before.</p>
+
+
+
+<p class="wp-block-paragraph">The test count grows too, from 200 to 250. That sounds reassuring until someone asks the question the number can’t answer: what are these tests actually covering?</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Code now arrives faster than tests do. Catching up means changing what you count, where each check lives, and how much the top of the suite costs to maintain.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Code now arrives faster than tests do. Catching up means changing what you count, where each check lives, and how much the top of the suite costs to maintain. Here’s how.</p>
+
+
+
+<h2 id="h-count-proven-behaviors-not-tests" class="wp-block-heading">Count proven behaviors, not tests</h2>
+
+
+
+<p class="wp-block-paragraph">A test count tells you how much testing you have. It doesn’t tell you which promises the app keeps. Start by listing what the suite should prove: the critical user flows, the business rules that touch revenue, the integrations that can fail silently, and the error paths the agents keep adding.</p>
+
+
+
+<p class="wp-block-paragraph">Then compare that list against what your tests actually check. That comparison is usually done in a spreadsheet, and it goes stale the week an agent ships a new feature.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“A test count tells you how much testing you have. It doesn’t tell you which promises the app keeps.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.testmuai.com/kane-cli/?utm_source=thenewstack&amp;utm_medium=content_collab&amp;utm_campaign=test-suite-got-outpaced" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Kane CLI</a>, the terminal testing agent from TestMu AI (formerly LambdaTest), can do this bookkeeping from your requirements. You point it at a spec, it proposes use cases, designs tests for each one, and then reports which requirements a real run has proven and which are still open:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli context ingest ./checkout-prd.md
+kane-cli context extract
+kane-cli context review
+kane-cli design tests --use-case uc-checkout
+kane-cli cover
+kane-cli cover gaps
+</pre></div>
+
+
+<p class="wp-block-paragraph">extract reads the spec and proposes use cases, citing the lines it reads. design tests turns one use case into acceptance criteria and one test file per scenario, each tagged with the criteria it checks. Cover reports what’s proven versus what’s still owed for each acceptance criterion, and cover gaps ranks what to design next.</p>
+
+
+
+<p class="wp-block-paragraph">Two things matter here. Everything the agent proposes starts as “derived” and waits for a person to review it, so the requirements stay yours. And “proven” means a run produced evidence, not that a test file exists. That’s the distinction a raw test count hides. Cover runs locally and doesn’t use credits; extract and design do.</p>
+
+
+
+<h2 class="wp-block-heading">Find the gaps before adding more tests</h2>
+
+
+
+<p class="wp-block-paragraph">Every time an agent ships a change, ask what new behavior it introduced and whether a test checks that behavior.</p>
+
+
+
+<p class="wp-block-paragraph">Say an agent adds validation to the order API that rejects quantities of zero or less. The existing test sends a quantity of 2, gets a success, and stays green. Nothing checks 0, -1, or a missing value. Code coverage shows the validation line ran, so the report looks fine, but most of the new behavior has never been tested.</p>
+
+
+
+<p class="wp-block-paragraph">Review each agent change against a short list:</p>
+
+
+
+<ul class="wp-block-list">
+<li>New features or functionality</li>
+
+
+
+<li>Bugs and error paths that were fixed</li>
+
+
+
+<li>UI changes</li>
+
+
+
+<li>API request and response changes</li>
+
+
+
+<li>New or updated integrations</li>
+
+
+
+<li>Changes to critical user journeys</li>
+
+
+
+<li>Critical database changes</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Then confirm each one has a test, rather than assuming it does.</p>
+
+
+
+<p class="wp-block-paragraph">Here’s what that looks like for a new POST /orders endpoint. The happy path, a <strong>201 Created</strong>, is one test. The behavior the endpoint promises is the whole table:</p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><thead><tr><th>Status code</th><th>Scenario</th></tr></thead><tbody><tr><td>201</td><td>Order created</td></tr><tr><td>400</td><td>Malformed request</td></tr><tr><td>401</td><td>Caller isn’t authenticated</td></tr><tr><td>403</td><td>Caller is authenticated but not allowed to place this order</td></tr><tr><td>404</td><td>Referenced product doesn’t exist</td></tr><tr><td>409</td><td>Duplicate or conflicting order</td></tr><tr><td>422</td><td>Request fails validation or a business rule, such as quantity 0</td></tr><tr><td>500</td><td>Unexpected failure is handled without leaking internals</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">Test what the endpoint promises, not just the path where everything goes right.</p>
+
+
+
+<h2 class="wp-block-heading">Put each check on the right layer</h2>
+
+
+
+<p class="wp-block-paragraph">When agents add behavior quickly, the layer you test it on decides whether your suite stays fast. Keep most checks at the bottom of the pyramid with unit and component tests, a smaller set of API and integration tests in the middle, and a few end-to-end tests at the top. The exact ratio depends on your architecture.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="802" height="657" src="https://cdn.thenewstack.io/media/2026/12/746a556e-image.png" alt="Diagram of the test pyramid, consisting of E2E, API tests, and unit tests." class="wp-image-22845971"></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">If an agent adds 20 business rules, don’t write 20 browser tests. The table above belongs in your <a href="https://www.testmuai.com/api-testing/?utm_source=thenewstack&amp;utm_medium=content_collab&amp;utm_campaign=test-suite-got-outpaced" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">API testing</a> framework, where each case runs in milliseconds. Browser tests are for the handful of journeys where only a real browser proves the outcome: guest checkout, login with 2FA, payment.</p>
+
+
+
+<p class="wp-block-paragraph">That top layer is where Kane CLI fits. You describe the journey in one sentence, and it runs it in a real Chrome browser:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli run 'Add the first product to the cart, check out as a guest, and verify the order confirmation shows the same total as the cart' --url https://staging.shop.example
+</pre></div>
+
+
+<p class="wp-block-paragraph">It plans the steps, clicks and types like a user, checks the outcome you named, and returns pass/fail with screenshots and logs. Keep these small, and spend them on the flows that cost money when they break.</p>
+
+
+
+<h2 class="wp-block-heading">Stop paying the selector tax</h2>
+
+
+
+<p class="wp-block-paragraph">The other thing that changes when agents start shipping is how often tests fail for reasons that have nothing to do with the app.</p>
+
+
+
+<p class="wp-block-paragraph">An agent refactors a frontend component. The button is still there and does the same thing. The test that clicks it looks like this:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+page.locator('.btn-primary').click()
+</pre></div>
+
+
+<p class="wp-block-paragraph">The agent changed the CSS class, so the test failed. Someone updates the selector, the test passes, and everyone moves on. Agents refactor markup across dozens of files at once, so one cleanup can break a whole folder of tests that were never wrong about the product. They were just tied to its implementation.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Agents refactor markup across dozens of files at once, so one cleanup can break a whole folder of tests that were never wrong about the product. They were just tied to its implementation.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Kane CLI tests don’t have selectors to break. You can save any run as a Markdown test file and commit it:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli run 'Add the first product to the cart, check out as a guest, and verify the order confirmation shows the same total as the cart' --url https://staging.shop.example --name guest-checkout
+kane-cli testmd run .testmuai/tests/guest-checkout_test.md
+</pre></div>
+
+
+<p class="wp-block-paragraph">After the first run, unchanged steps replay from cache without an LLM call. When the UI moves, such as a “Checkout” button renamed to “Continue to payment,” Kane CLI re-finds that element by what it is, re-authors that one step, and records the review change. What it won’t do is heal a wrong outcome: a total that doesn’t match is reported as a failure, and a button that keeps its label but now does something else fails the step.</p>
+
+
+
+<p class="wp-block-paragraph">If you already have a Playwright suite, keep it. Any saved Kane CLI flow can export to Playwright code in Python or JavaScript with –code-export, once the run has uploaded to TestMu AI’s Test Manager, which happens by default.</p>
+
+
+
+<h2 class="wp-block-heading">Stage your tests in the pipeline</h2>
+
+
+
+<p class="wp-block-paragraph">A bigger suite shouldn’t mean a slower pull request. Split the run by stage:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>On every pull request:</strong> unit, component, and contract tests, plus a small smoke set of critical journeys.</li>
+
+
+
+<li><strong>After merge:</strong> API and integration tests.</li>
+
+
+
+<li><strong>Nightly or before a release:</strong> the full end-to-end suite, run in parallel on an orchestration platform like <a href="https://www.testmuai.com/hyperexecute/?utm_source=thenewstack&amp;utm_medium=content_collab&amp;utm_campaign=test-suite-got-outpaced" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">HyperExecute</a>.</li>
+</ul>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="902" height="262" src="https://cdn.thenewstack.io/media/2026/12/152b54f1-image.png" alt="Test impact analysis flow diagram" class="wp-image-22845972"></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/ci-bottleneck-agent-verification/" data-type="link" data-id="https://thenewstack.io/ci-bottleneck-agent-verification/" class="local-link">Test impact analysis</a> tightens this further by running only the tests a change can affect.</p>
+
+
+
+<p class="wp-block-paragraph">Kane CLI tests stage the same way. Tag the smoke journeys in their test files’ frontmatter and select by tag:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+# pull request: critical journeys only
+kane-cli testrun run --tags smoke --parallel 4 --headless --agent 
+
+# nightly: every *_test.md in the repo
+kane-cli testrun run --parallel 4 --headless --agent 
+
+</pre></div>
+
+
+<p class="wp-block-paragraph">Kane CLI exits with 0 on a pass, 1 on a failure, 2 on a setup or auth error, and 3 on a timeout, so the pipeline can gate on it without parsing anything. Fast checks give feedback on every PR, and the slow ones stop blocking it.</p>
+
+
+
+<h2 class="wp-block-heading">Classify a failure before you fix it</h2>
+
+
+
+<p class="wp-block-paragraph">A red test isn’t automatically a test to fix. Sort the failure first:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Product defect:</strong> the app is wrong. Fix the code.</li>
+
+
+
+<li><strong>Test defect:</strong> the test expects behavior that’s no longer valid. Update the test.</li>
+
+
+
+<li><strong>Maintenance issue:</strong> the behavior is unchanged, but the test is coupled to an implementation detail. Improve the test.</li>
+
+
+
+<li><strong>Environment issue:</strong> the browser, network, a service, or test data failed. Fix the environment.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">The common mistake is patching every failing test until it’s green without asking which kind it was.</p>
+
+
+
+<p class="wp-block-paragraph">Kane CLI’s output maps onto these categories more directly than a stack trace. Every run seals an evidence pack with each step’s screenshot, console and network logs, and the verdict. A re-authored step is logged as a change, which flags a maintenance issue rather than hiding it. A failed outcome check, like a wrong total, points at a product defect. Exit code 2 or 3 points at setup, auth or timing rather than the app. You still make the call, but you make it from evidence instead of rerunning the job to see if it goes green.</p>
+
+
+
+<h2 class="wp-block-heading">Let the coding agent check its own work</h2>
+
+
+
+<p class="wp-block-paragraph">If an agent can write the code, it can run the browser check before it says it’s done. Kane CLI’s –agent flag switches output to structured NDJSON that an agent can parse, and one command installs a skill that teaches <a href="https://thenewstack.io/ai-coding-tool-stack/" data-type="link" data-id="https://thenewstack.io/ai-coding-tool-stack/" class="local-link">Claude Code, Codex CLI</a> and Gemini CLI when and how to call it:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+npx @testmuai/kane-cli-skill
+</pre></div>
+
+
+<p class="wp-block-paragraph">Now the agent that changed the search feature can verify one of the few journeys worth a browser test itself:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli run 'Search for iPhone and verify the results show iPhone products. Open the first result and verify its name and price. Add it to the cart and verify the cart contains that product at that price.' --url https://staging.shop.example --agent --headless
+</pre></div>
+
+
+<p class="wp-block-paragraph">If the check fails, the agent gets the failed step and its screenshot back and can fix the code before anyone reviews the pull request.</p>
+
+
+
+<p class="wp-block-paragraph">Two cautions. An agent checking its own work only helps if the objective names a real outcome. “Verify search works” will pass on a broken search. And everything AI designs, whether it’s use cases, acceptance criteria, or test files, still needs a person to confirm it matches the business requirement.</p>
+
+
+
+<h2 class="wp-block-heading">Where this has limits</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>It doesn’t replace the lower layers.</strong> Kane CLI belongs at the top of the pyramid. Unit and API tests remain the cheap, fast place for business rules.</li>
+
+
+
+<li><strong>An LLM-driven run is less predictable than a coded assertion.</strong> Cached replay and Playwright export narrow the gap, but the first run of an objective is authored live.</li>
+
+
+
+<li><strong>Runs cost credits</strong> from a TestMu AI account, on your machine or in the cloud.</li>
+
+
+
+<li><strong>Healing has edges.</strong> It’s built for elements that move. Behavior that changes is supposed to fail, so treat a stream of re-authored steps as a signal to review, not noise to ignore.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Final thoughts</h2>
+
+
+
+<p class="wp-block-paragraph">The goal isn’t to match the agents test for test. It’s a suite that knows what it proves, keeps each check on the cheapest layer that can catch the bug, and doesn’t spend its maintenance budget on CSS classes.</p>
+
+
+
+<p class="wp-block-paragraph">For every change an agent ships, ask three questions:</p>
+
+
+
+<ol class="wp-block-list">
+<li>What changed?</li>
+
+
+
+<li>What could break?</li>
+
+
+
+<li>Which test will catch it?</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">If you can’t answer the third, that’s the gap. The faster you build with AI, the more deliberate you need to be about testing.</p>
+<p>The post <a href="https://thenewstack.io/ai-agents-outpacing-testing/">Your test suite got outpaced by AI coding agents: Here is how to catch up.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html><html><head><title>One question, many searches. It’s the economics of agentic retrieval.</title>
+<meta name="author" content="Itamar Syn-Hershko"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/20e3334f-3d-render-1qvgo3_mrom-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agent-search-economics/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/20e3334f-3d-render-1qvgo3_mrom-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D eye made of scattered triangular shards in brown, red, and black, evoking AI agent search" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/20e3334f-3d-render-1qvgo3_mrom-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>For most of search&#8217;s history, one question meant one query.</strong> A person typed something, scanned the top ten results, and either clicked or tried again. We built, priced, and benchmarked search engines around that unit.</p>
+
+
+
+<p class="wp-block-paragraph">Agents don&#8217;t work that way. An agent can search, inspect the results, reformulate its query, and search again before returning a single answer. It often doesn&#8217;t even wait for one search to come back before starting the next. It fires several phrasings of the same question in parallel and keeps whichever lands best. Each search consumes resources, and a poor result triggers another round. So the infrastructure question has changed. It&#8217;s no longer &#8220;how fast is a query?&#8221; It&#8217;s how much retrieval a successful answer requires, how long it takes, and what the whole process costs.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The number I&#8217;ve started asking teams for is cost per successful retrieval. &hellip; Almost nobody tracks it.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The number I&#8217;ve started asking teams for is <strong>cost per successful retrieval</strong>. You add up everything spent getting the agent to the evidence it needed: engine queries, the model turns and tokens burned on bad results, wall-clock time, and the infrastructure that keeps the data searchable. Then you divide by how many times the agent actually found that evidence. Almost nobody tracks it. Most teams still benchmark their search layer one query at a time, the way we always have.</p>
+
+
+
+<h2 id="h-where-i-m-coming-from" class="wp-block-heading">Where I&#8217;m coming from</h2>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve spent about two decades inside search and big data systems, most of it consulting on Lucene-based search engines (Solr, Elasticsearch and OpenSearch) through <a href="https://bigdataboutique.com" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">BigData Boutique</a>. I&#8217;ve sized heaps, chased garbage collection pauses at 3 a.m., rebalanced shards, and argued with procurement about why a cluster that sits idle most of the night still needs all its nodes.</p>
+
+
+
+<p class="wp-block-paragraph">None of this is a complaint about those tools. They were designed for a specific workload, and they serve it extremely well. A person types a query and reads the results. Traffic follows business hours. You provision a cluster for peak and keep it running, because a person waiting on a search box won&#8217;t tolerate a cold start. For plenty of systems, that&#8217;s still the right design, and I still recommend it.</p>
+
+
+
+<p class="wp-block-paragraph">Agents broke the economic assumptions underneath it.</p>
+
+
+
+<h2 id="h-one-question-followed-through" class="wp-block-heading">One question, followed through</h2>
+
+
+
+<p class="wp-block-paragraph">A support agent asked a single question: why did this customer&#8217;s webhook deliveries start failing after Tuesday&#8217;s deploy?</p>
+
+
+
+<p class="wp-block-paragraph">The agent doesn&#8217;t know yet how the answer is phrased in the data, so it hedges. Its first move is a burst of three hybrid queries sent at the same time, all scoped to the customer&#8217;s tenant and the past week. Each one pairs keywords with a plain-language description that gets embedded for the vector side:</p>
+
+
+
+<ul class="wp-block-list">
+<li>&#8220;webhook failures&#8221;, paired with &#8220;customer stopped receiving event notifications&#8221;.</li>
+
+
+
+<li>&#8220;webhook timeout 5xx&#8221;, paired with &#8220;outgoing delivery requests timing out&#8221;.</li>
+
+
+
+<li>&#8220;webhook&#8221; in the deploy notes, paired with &#8220;changes to event delivery&#8221;.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">The keyword half of the first two queries matches almost nothing, because the customer&#8217;s tickets never use the word &#8220;webhook&#8221;. The vector half carries them instead, surfacing tickets about missing notifications, one of which quotes an error code. Because keyword and vector went out in the same request, there was no separate round to discover that. The deploy-notes query finds the change, but not what it touched.</p>
+
+
+
+<p class="wp-block-paragraph">Then a second burst. Another hybrid query pairs the exact error code with the symptom description. Alongside it, a graph query starts from the deploy and walks out two hops, to the services it changed and the incidents linked to those services. The graph result connects the deploy to a config change on the delivery service, and the hybrid result confirms that the timing matches. The agent reads two documents in full and answers.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">That&#8217;s not waste. It&#8217;s how agents cope with uncertainty, and the search layer has to be cheap enough to make it affordable.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s one question, two rounds, and five searches. Two things stand out in traces like this. First, the search engine&#8217;s share of wall-clock time is small next to the model&#8217;s. Parallel searches overlap, but the model still has to read every result. Second, most of the first round existed only because the agent didn&#8217;t know which phrasing would work. That&#8217;s not waste. It&#8217;s how agents cope with uncertainty, and the search layer has to be cheap enough to make it affordable.</p>
+
+
+
+<p class="wp-block-paragraph">This isn&#8217;t a fringe pattern. Anthropic&#8217;s <a href="https://www.anthropic.com/engineering/multi-agent-research-system" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">write-up of its multi-agent research system</a> describes a lead agent running three to five subagents in parallel, each making several tool calls at once. Anthropic had to write effort budgets into the prompts (&#8220;Simple fact-finding requires just 1 agent with 3-10 tool calls&#8221;) because early versions spawned 50 subagents for simple queries and kept searching after they already had enough. It reports that agents use about four times the tokens of a chat interaction, and multi-agent systems about 15 times.</p>
+
+
+
+<h2 id="h-the-three-line-items" class="wp-block-heading">The three line items</h2>
+
+
+
+<p class="wp-block-paragraph">When you break a question&#8217;s retrieval bill into parts, three line items show up:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Work per query.</strong> CPU, memory, and I/O for a single search. This is what most benchmarks measure.</li>
+
+
+
+<li><strong>Queries per answered question.</strong> Parallel phrasings, follow-ups, and retries. Relevance decides how many rounds it takes. Query flexibility decides how many requests each round needs. If keyword and vector can&#8217;t go out together in one hybrid query, every phrasing costs two.</li>
+
+
+
+<li><strong>The number of places the data lives.</strong> Agents rarely search one big shared index. They search one customer&#8217;s tickets, one user&#8217;s memory, one project&#8217;s documents. That means thousands of small, separately permissioned silos, most of them quiet most of the time.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">The problem with legacy search tools isn&#8217;t that the first line item is too high. They&#8217;re built and priced on the assumption that the second is one, because a human reads the results and stops, and that the third is small, because you run a few big indexes on an always-on cluster. With agents, neither holds.</p>
+
+
+
+<h2 id="h-what-these-economics-ask-of-an-engine" class="wp-block-heading">What these economics ask of an engine</h2>
+
+
+
+<p class="wp-block-paragraph">If the goal is a lower cost per successful retrieval, a few design choices follow.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Don&#8217;t score what can&#8217;t win.</strong> An agent asking for the top 10 out of a million matches doesn&#8217;t need a million scores. MaxScore with block-level upper bounds skips documents that provably can&#8217;t enter the top k while keeping the exact ranking. On the vector side, scoring compact quantized codes first (for example, RaBitQ inside IVF lists) and rescoring only the promising candidates against full vectors cuts the bytes touched per query. When every question fans out into a burst of searches, those savings multiply.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Make hybrid one request.</strong> Agents switch constantly between exact identifiers like error codes, SKUs, and function names, where BM25 wins, and fuzzy intent, where vectors win. If those live in two systems, every search fans out twice, and someone has to merge scores on different scales. Running both against one index and fusing them with reciprocal rank fusion avoids the scale problem, since it uses only ranks. Filters also need to apply <em>inside</em> the vector search, not after it, or a tenant filter can quietly leave you with three results instead of ten. One caveat: fusion weights aren&#8217;t learned for you. You tune them against a few dozen judged queries.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Let agents follow relationships.</strong> Some questions can&#8217;t be answered by text similarity, because the answer lives in how things connect: this deploy changed that service, which owns this incident. That&#8217;s why graph retrieval, often called GraphRAG, keeps showing up in agent stacks. Methods like HippoRAG seed a graph from a search hit and spread outward with personalized PageRank to pull in multi-hop evidence. The economic catch is where the graph lives. If it&#8217;s in a separate graph database, every graph step is another system, another round trip, and another copy of the data to keep in sync and permissioned. When the graph is stored next to the text and vectors it describes, a walk can start from a vector hit and apply the same tenant filters in one request.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Plan for billions of vectors not fitting in RAM.</strong> Agent memory and per-tenant corpora push vector counts up quickly. WarpSearch&#8217;s own <a href="https://warpsearch.io/blog/the-next-generation-of-vector-search-wont-fit-in-ram" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">memory math</a> puts a billion 768-dimension float32 vectors in an uncompressed HNSW index at about 3.3 TB. One-bit codes for the same vectors take 96 GB, though that excludes centroids, metadata, and the full vectors you keep for rescoring. </p>
+
+
+
+<p class="wp-block-paragraph">Keeping 3.3 TB permanently hot is a standing bill whether or not anyone asks a question. The alternative is to prune before reading (by tenant, time range, and segment summaries), select a few clusters, score compact codes, and fetch full vectors only for candidates. Judge that trade-off on recall at a fixed target, measured both cold and warm.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Make a quiet tenant cost almost nothing.</strong> This is the line item I&#8217;ve seen hurt the most in consulting work. Every multi-tenant search deployment eventually hits the same fork. Give each tenant its own index, and you get clean isolation and easy deletes, but every small index carries fixed overhead in shards, heap, and cluster state. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">A few thousand tenants later, the cluster spends its effort managing itself.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A few thousand tenants later, the cluster spends its effort managing itself. Put everyone in a shared index, routed and filtered by tenant, and the overhead goes away. But noisy neighbors, relevance statistics skewed by other tenants&#8217; data, and painful per-tenant deletes and reindexes take its place. Neither option was designed for ten thousand small corpora that each wake up a few times a day when an agent needs them. A cloud-native engine can change the math. If each tenant&#8217;s data is its own collection in object storage, with no compute attached while it&#8217;s idle, a quiet tenant costs only storage.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Get close to the CPU.</strong> This one invites a language war, so I&#8217;ll be careful. The JVM was a sensible trade for a generation of infrastructure. It offers a managed runtime, great tooling and a huge ecosystem, and it produces excellent machine code. Lucene already uses SIMD for vector math. Language alone doesn&#8217;t make anything faster. What C++ gives you is <em>control</em>: memory layout, allocation, buffer reuse, deciding when memory is reclaimed, and specializing a hot loop for the data it actually sees, then reading the machine code it produced. That control comes with responsibility for memory safety and debugging. The language makes certain choices possible. Profiling tells you which ones are worth making.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Be cloud-native from the first line, not retrofitted.</strong> Most search engines I&#8217;ve operated were designed around always-on nodes with local disks. Cloud-native means object storage holds the data, local disk acts as a cache, and serving compute is released when a collection goes quiet. Nobody sizes nodes, shards, or replicas. This is what makes the multi-tenant math work. It isn&#8217;t free: object storage adds request latency, and waking a cold collection takes time. Keeping a latency-sensitive collection warm is a legitimate choice, but its cost belongs in the comparison.</p>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s also a newer reason this work is happening now. I argued in <a href="https://www.forbes.com/councils/forbestechcouncil/2026/11/20/the-next-software-revolution-after-ai-is-efficiency/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Forbes</a> that AI makes efficiency work cheaper to pursue. Trying three implementations of a posting-list decoder used to take days of engineering. With AI-assisted experimentation, it can take hours. But be careful with the claims that follow. More experiments don&#8217;t automatically mean higher throughput, and higher throughput doesn&#8217;t automatically mean a lower bill. Each link has to be measured on its own.</p>
+
+
+
+<h2 id="h-how-we-approached-it-with-warpsearch" class="wp-block-heading">How we approached it with WarpSearch</h2>
+
+
+
+<p class="wp-block-paragraph">We designed <a href="https://warpsearch.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">WarpSearch</a> around those three line items.</p>
+
+
+
+<p class="wp-block-paragraph">For work per query, the search core is C++. Lexical scoring prunes with MaxScore, and vector search uses IVF over RaBitQ codes by default, with exact rescoring.</p>
+
+
+
+<p class="wp-block-paragraph">For queries per question, keyword, vector, <a href="https://warpsearch.io/docs/hybrid-search" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">hybrid</a>, and <a href="https://warpsearch.io/docs/graph" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">graph search</a> all run against the same collection. Hybrid queries are fused with RRF or weighted linear fusion. Graph queries can expand up to three hops with personalized PageRank, find paths, or take a read-only subset of Cipher. Seeds can come from a vector search, and tenant and permission filters apply to every node the walk reaches. Keyword, vector, and hybrid queries cost the same, so an agent&#8217;s choice of query type isn&#8217;t also a pricing decision.</p>
+
+
+
+<p class="wp-block-paragraph">For the number of places data lives, every collection is isolated and sits in object storage. A collection unloads after 15 minutes without requests and reloads in seconds on the next one, and an idle collection is billed only for its storage. At $0.08 per GB-month, a thousand quiet tenants with 100 MB each cost about $8 a month to keep searchable.</p>
+
+
+
+<p class="wp-block-paragraph">WarpSearch also speaks the Elasticsearch and OpenSearch APIs, though scoring and some features differ. It doesn&#8217;t host embedding or reranking models, and advanced graph search requires paid access.</p>
+
+
+
+<p class="wp-block-paragraph">On the engine itself, our <a href="https://warpsearch.io/benchmarks/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">published benchmarks</a>, using server-side timings on a warm cache, show:</p>
+
+
+
+<ul class="wp-block-list">
+<li>BM25 over 1M MS MARCO passages: 4.4 ms p50.</li>
+
+
+
+<li>1M &times; 768 vectors: recall 0.88 at 11 ms p99, or 0.96 at 17 ms with a wider probe.</li>
+
+
+
+<li>10M &times; 1024 vectors: 9 ms p50 and 10 ms p99 at 8 queries a second.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Those cover only the first line item. By the argument of this article, they aren&#8217;t enough on their own. End-to-end latency per question, success rate, and searches per question are separate quantities, and they depend as much on your agent and data as on the engine. That&#8217;s why I&#8217;d rather hand you a method than a headline number. More on the engine internals is on the <a href="https://warpsearch.io/blog/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">WarpSearch blog</a>, including <a href="https://warpsearch.io/blog/ai-ready-search-starts-with-a-more-efficient-engine" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">why we think AI-ready search starts with engine efficiency</a>.</p>
+<p>The post <a href="https://thenewstack.io/ai-agent-search-economics/">One question, many searches. It’s the economics of agentic retrieval.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

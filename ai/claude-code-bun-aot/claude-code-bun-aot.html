@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><title>Anthropic found a way to speed up Claude Code without a Rust rewrite</title>
+<meta name="author" content="Luke James"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/f91967cc-anthropic-claude-logo-booth-at-awsreinvent-2026-las-vegas-scaled-e1796869340626-1024x614.jpg">
+<link rel="canonical" href="https://thenewstack.io/claude-code-bun-aot/"></head><body><article><img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/f91967cc-anthropic-claude-logo-booth-at-awsreinvent-2026-las-vegas-scaled-e1796869340626-1024x614.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f91967cc-anthropic-claude-logo-booth-at-awsreinvent-2026-las-vegas-scaled-e1796869340626.jpg" /><p class="wp-block-paragraph"><strong>Anthropic has started compiling Claude Code straight to machine code</strong>, using a Bun compiler that isn’t in any stable release yet. <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21339" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Version 2.1.339</a> of the coding agent, which was released as a preview Monday, “changed the binaries for every platform to be compiled ahead of time,” according to its changelog. </p>
+
+
+
+<p class="wp-block-paragraph"><a href="http://linkedin.com/in/jarred-sumner-a8772425" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jarred Sumner</a>, Bun’s creator and a member of Anthropic’s technical staff, tells <em>The New Stack</em> that in Anthropic’s testing, the new build used 47% less memory on macOS and started 50% faster on Linux. For now, though, it’s an early-access version that devs need to opt into. Most Claude Code users haven’t got it yet.</p>
+
+
+
+<p class="wp-block-paragraph">“Claude Code is now compiled with Bun’s ahead-of-time compiler,” Sumner says. </p>
+
+
+
+<p class="wp-block-paragraph">Bun, the JavaScript runtime Anthropic <a href="https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">acquired</a> in December 2025, normally reads a program’s JS and compiles the busiest parts into machine code while it’s already running. The ahead-of-time (AOT) compiler <a href="https://bun.com/bun-aot-how" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">skips that warm-up routine entirely</a> by compiling everything once, when Claude Code is built, so it reaches a dev’s machine as ready-made code and starts work straight away. </p>
+
+
+
+<p class="wp-block-paragraph">Bun’s <a href="https://bun.com/docs/compiler/aot" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">docs</a> still label AOT compilation as “experimental,” however, and the latest v1.4.5 release doesn’t include it. Asked when it will, and when 2.1.339 will reach all Claude Code users, Sumner tells TNS, “We don’t have dates to share for either one.” </p>
+
+
+
+<h2 id="h-from-twice-the-size-to-a-little-smaller" class="wp-block-heading">From twice the size to “a little smaller”</h2>
+
+
+
+<p class="wp-block-paragraph">We first saw the Bun compiler back in September, when Sumner <a href="https://x.com/jarredsumner/status/2104739495895781679" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">previewed it on X</a>, running an early build of Claude Code’s CLI with “24% faster startup, 48% lower memory, 46% lower CPU, and nearly 2x larger binary size.” </p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">An early preview of experimental Bun + JSC with ahead-of-time compilation<br><br>For Claude Code's CLI: 24% faster startup, 48% lower memory, 46% lower CPU, and nearly 2x larger binary size <a href="https://t.co/MCy1lHtpfu" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">pic.twitter.com/MCy1lHtpfu</a></p>— Jarred Sumner (@jarredsumner) <a href="https://x.com/jarredsumner/status/2104739495895781679?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">September 29, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">By October 23, he was <a href="https://x.com/jarredsumner/status/2113633043483443463" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">about to merge the work</a> and begin testing it on Claude Code properly, aiming for, in his own words, two to three times less memory and CPU, and a slightly smaller binary. </p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">Merging Bun AOT next week, then testing on Claude Code<br><br>Expecting 2-3x less memory + CPU &amp; a slightly smaller binary<br><br>This is the future of server-side JavaScript<br><br>Instead of you rewriting in Rust, we rewrote JavaScript's compiler to emit native code ahead of time <a href="https://t.co/O5PhdxK0DN" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">https://t.co/O5PhdxK0DN</a></p>— Jarred Sumner (@jarredsumner) <a href="https://x.com/jarredsumner/status/2113633043483443463?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">October 23, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>Monday’s release falls somewhere in between the two.</strong> The startup gain on Linux is roughly double September’s figure, which came from a macOS prototype, while the memory savings are about where they were and a little shy of the 2x Sumner was aiming for. The binary is the biggest turnaround, having gone from almost twice the size to smaller than before.</p>
+
+
+
+<p class="wp-block-paragraph">“Bun’s ahead-of-time compiler makes Claude Code start faster, use less memory and use less CPU,” Sumner says. “The binary is a little smaller too.” </p>
+
+
+
+<p class="wp-block-paragraph">Each of the numbers Sumner gave <em>The New Stack</em> covers just one platform, though. Separately, Sumner posted cross-platform figures on X: 40% less memory, 40% less CPU, 20% faster startup and a 22% smaller binary. </p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">Claude Code is now compiled ahead of time to native code with Bun<br><br>– 40% less memory<br>– 40% less CPU<br>– 20% faster startup<br>– 22% smaller binary <a href="https://t.co/9WrFPExXQn" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">pic.twitter.com/9WrFPExXQn</a></p>— Jarred Sumner (@jarredsumner) <a href="https://x.com/jarredsumner/status/2130400680649359760?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">December 8, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">They also come from Anthropic’s own tests, which haven’t been independently verified, but a quick test by <em>The New Stack</em> in a Linux environment corroborates the startup claim: Version 2.1.339 reached its welcome screen in 0.16 seconds, against 0.34 seconds for 2.1.337, the release before it. Once there, it used 104 MB of memory, down from 167 MB, and the binary shrank from 428 MB to 295 MB.</p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>The test</strong></td><td><strong>Measure</strong></td><td><strong>2.1.337</strong></td><td><strong>2.1.339</strong></td></tr><tr><td><strong>Launch to welcome screen</strong></td><td>Time</td><td>0.34 s</td><td>0.16 s</td></tr><tr><td><strong>Launch to welcome screen</strong></td><td>CPU time</td><td>0.35 s</td><td>0.12 s</td></tr><tr><td><strong>Launch to welcome screen</strong></td><td>Memory once idle</td><td>167 MB</td><td>104 MB</td></tr><tr><td><strong>claude –help</strong></td><td>Time</td><td>0.12 s</td><td>0.04 s</td></tr><tr><td><strong>claude –help</strong></td><td>CPU time</td><td>0.12 s</td><td>0.04 s</td></tr><tr><td><strong>claude –help</strong></td><td>Peak memory</td><td>98 MB</td><td>70 MB</td></tr><tr><td><strong>claude -p “hi”</strong><strong>, signed out</strong></td><td>Time</td><td>0.65 s</td><td>0.29 s</td></tr><tr><td><strong>claude -p “hi”</strong><strong>, signed out</strong></td><td>CPU time</td><td>0.60 s</td><td>0.17 s</td></tr><tr><td><strong>claude -p “hi”</strong><strong>, signed out</strong></td><td>Peak memory</td><td>229 MB</td><td>130 MB</td></tr><tr><td><strong>Binary</strong></td><td>File size</td><td>428 MB</td><td>295 MB</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">Bun’s docs offer an additional data point, albeit from an unnamed app: “In one large CLI application, cold start went from 1.67s to 0.69s and memory at startup dropped by 66 MB.”</p>
+
+
+
+<h2 id="h-no-rust-rewrite-required" class="wp-block-heading">No Rust rewrite required</h2>
+
+
+
+<p class="wp-block-paragraph">Bun’s AOT compiler turns type-checked TypeScript and JavaScript into ARM64 or x64 machine code, the native instructions for ARM chips such as Apple’s and for Intel and AMD processors. Cold start, which is the time a program takes to get going from launch when it’s not cached, is where you’ll see the biggest difference because Claude Code is launched afresh each time a new session is started in the terminal. </p>
+
+
+
+<p class="wp-block-paragraph">A fraction of a second saved on each one soon adds up over a working day. The memory savings are more difficult to spot, but they’ll be welcome all the same, given that Bun’s insatiable hunger for RAM has been a <a href="https://thenewstack.io/bun-developers-complaints-anthropic/" class="local-link">running complaint among developers</a> ever since Anthropic bought it.</p>
+
+
+
+<p class="wp-block-paragraph">Another way to run a TypeScript tool as native code is to rewrite it in a different language. That’s what GitHub did back in September, when it <a href="https://thenewstack.io/github-copilot-anthropic-rust-migration/" class="local-link">moved Copilot’s agent runtime from TypeScript to more than 800,000 lines of Rust</a>. </p>
+
+
+
+<p class="wp-block-paragraph">A month later, Sumner introduced Bun’s compiler as an alternative: “Instead of you rewriting in Rust, we rewrote JavaScript’s compiler to emit native code ahead of time.” Claude Code stays in TypeScript while the compiler does all the heavy lifting. </p>
+
+
+
+<p class="wp-block-paragraph">In fairness, Bun’s team isn’t above a rewrite, having already ported the runtime from Zig to Rust. Sumner, for his part, says Anthropic is “excited for Claude Code to be among the first users of the next generation of server-side JavaScript.” </p>
+
+
+
+<p class="wp-block-paragraph">The new binaries “ignore <code>BUN_INSPECT</code> and most <code>BUN_OPTIONS</code> flags,” and need a stack limit of at least 540 KB on Linux and macOS. On Linux, the changelog adds, they may fail to start where vm.overcommit_memory is set to 2 or ulimit -d is under 7 GB. These flags are env vars that developers can use to debug Bun or change how it runs, while the stack limit caps how much memory a program’s call stack can use. That means devs who rely on those variables or run Claude Code somewhere with tight limits could run into behavioral issues. </p>
+
+
+
+<p class="wp-block-paragraph">Sumner doesn’t anticipate any trouble, though, telling <em>The New Stack</em> that “a stack size of 540 KB is industry standard and we don’t expect it to cause issues.” If something does break, he wants developers to <a href="https://github.com/anthropics/claude-code/issues" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">file an issue in the Claude Code repo</a>. </p>
+
+
+
+<p class="wp-block-paragraph">Right now, the AOT binaries are in pre-release. If you rely on <code>BUN_OPTIONS</code> or run with a small stack and want to try it early, you can install <code>@anthropic-ai/claude-code@next</code>. </p>
+<p>The post <a href="https://thenewstack.io/claude-code-bun-aot/">Anthropic found a way to speed up Claude Code without a Rust rewrite</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

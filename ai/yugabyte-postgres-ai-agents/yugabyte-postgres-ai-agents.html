@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head><title>From AI experiment to enterprise infrastructure: Rethinking the database</title>
+<meta name="author" content="Carly Page"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/10/891fb9c6-resource-database-kpe8qijxbjc-unsplash-1-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/yugabyte-postgres-ai-agents/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/891fb9c6-resource-database-kpe8qijxbjc-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="pattern of empty containers" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/891fb9c6-resource-database-kpe8qijxbjc-unsplash-1-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Nobody builds a weekend AI project</strong> expecting to spend the following year migrating its database. But if that project turns out to be particularly useful, that&#8217;s a very real possibility.</p>
+
+
+
+<p class="wp-block-paragraph">Imagine a developer building an AI agent to help their company&#8217;s customer support team. It starts out as a relatively modest undertaking: a small Postgres database, a handful of integrations, and an agent that can answer some of the more repetitive customer queries.</p>
+
+
+
+<p class="wp-block-paragraph">The customer support team finds the agent useful enough to put it to work, and developers elsewhere in the company start building their own versions. Soon, the engineering team has hundreds of agents to support, some of which are now handling day-to-day business operations.</p>
+
+
+
+<p class="wp-block-paragraph">The problem is that the database that made the experiment so easy to get off the ground isn&#8217;t necessarily the one the company wants underpinning its operations.</p>
+
+
+
+<p class="wp-block-paragraph">This is a familiar headache for developers. You start with something inexpensive and easy to provision, graduate to a more robust managed database when the application goes into production, and potentially move again when the business demands greater resilience or global scale.</p>
+
+
+
+<p class="wp-block-paragraph">AI-assisted development could compress that entire journey into a much shorter timeframe.</p>
+
+
+
+<p class="wp-block-paragraph">Yugabyte is addressing this by bringing together its serverless Postgres offering, YugabyteDB AMP; its distributed SQL database, YugabyteDB; and its agentic context engine, Meko, on a common foundation.</p>
+
+
+
+<p class="wp-block-paragraph">The idea is that a project&#8217;s success shouldn&#8217;t be rewarded with a replatforming exercise.</p>
+
+
+
+<h2 id="h-the-economics-of-experimentation" class="wp-block-heading"><strong>The economics of experimentation</strong></h2>
+
+
+
+<p class="wp-block-paragraph">One interesting thing about agentic workloads is how little some of them actually do.</p>
+
+
+
+<p class="wp-block-paragraph">An agent might spend several minutes working through a task before sitting idle for hours. Others might be spun up for a particular experiment and never used again. Provisioning dedicated database capacity for every one of them could get expensive remarkably quickly.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.yugabyte.com/amp/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">YugabyteDB AMP</a> was designed with those usage patterns in mind. It separates compute from storage, allowing isolated PostgreSQL databases to be provisioned in seconds and their compute resources to scale to zero when they&#8217;re not needed.</p>
+
+
+
+<p class="wp-block-paragraph">An AMP database can start with just 0.1 vCPU, and developers don&#8217;t necessarily have to provision it themselves: coding agents can do so via the Model Context Protocol (MCP) or an API. Yugabyte announced a <a href="https://cloud.yugabyte.com/signup" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">free tier</a> at its <a href="https://info.yugabyte.com/distributed-sql-summit-salt-lake-city-2026-on-demand" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Distributed SQL Summit</a>, allowing developers to try AMP without pressure.</p>
+
+
+
+<p class="wp-block-paragraph">The developer might also want the agent to retain information from one testing session to the next. Yugabyte recently released an open source version of <a href="https://mekodata.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Meko</a> under the Apache 2.0 license for precisely this sort of use case. It can run locally on a developer&#8217;s laptop, storing what the agent learns during testing so that information is available the next time the developer fires it up.</p>
+
+
+
+<p class="wp-block-paragraph">At this stage, the developer doesn&#8217;t need to know whether their agent will ever make it beyond their laptop. Nor should they have to design their database architecture around that eventuality.</p>
+
+
+
+<h2 id="h-when-one-agent-becomes-hundreds" class="wp-block-heading"><strong>When one agent becomes hundreds</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Getting an agent up and running is one thing; rolling it out across an entire organization presents a different set of engineering challenges.</p>
+
+
+
+<p class="wp-block-paragraph">The customer support team, for instance, might need separate deployments for each market in which the company operates. Other departments could be developing agents that work with entirely different datasets, with their own security and infrastructure requirements.</p>
+
+
+
+<p class="wp-block-paragraph">The database scaling problem here isn&#8217;t necessarily that any one database has become particularly large. It&#8217;s that there are suddenly a lot of them.</p>
+
+
+
+<p class="wp-block-paragraph">YugabyteDB AMP allows hundreds of isolated Postgres databases to run on shared infrastructure. Rather than provisioning capacity for each database individually, platform teams can organize them into pools with their own resource quotas and management policies.</p>
+
+
+
+<p class="wp-block-paragraph">If one of the databases is running a particularly CPU-intensive query, platform teams can cap its resource usage to protect other workloads in the pool. AMP also uses zero-copy thin cloning for database branching, saving developers from having to make a separate copy of the data whenever they want to test something.</p>
+
+
+
+<p class="wp-block-paragraph">And, as <a href="https://thenewstack.io/yugabytedb-agentic-postgres-scaling/" class="local-link"><em>The New Stack</em> has previously explored</a>, Yugabyte has built its own agents to handle much of the operational work associated with running these database fleets, from provisioning and migration to performance tuning.</p>
+
+
+
+<p class="wp-block-paragraph">As more agents are deployed across the company, keeping what they&#8217;ve learned confined to individual instances becomes increasingly impractical.</p>
+
+
+
+<p class="wp-block-paragraph">While the open source version of Meko can run on a developer&#8217;s laptop, Meko Cloud allows teams to share knowledge across their agents. Yugabyte uses Meko to underpin its own database management agents, too, recording not only the actions they take but also the reasoning behind them.</p>
+
+
+
+<p class="wp-block-paragraph">That becomes particularly important when the databases they operate on are no longer feeding disposable experiments.</p>
+
+
+
+<h2 id="h-when-downtime-starts-costing-money" class="wp-block-heading"><strong>When downtime starts costing money</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Fast-forward a few months, and the company is relying on its customer support agents to handle inquiries around the clock, interact with other business systems, and process transactions across multiple markets. Taking those agents offline would now mean disrupting day-to-day operations.</p>
+
+
+
+<p class="wp-block-paragraph">The engineering team might now have to contend with data residency laws in several countries, a much higher volume of writes, and the prospect of a cloud region going down during peak business hours. None of these were likely to have been priorities when the developer first built the agent.</p>
+
+
+
+<p class="wp-block-paragraph">Traditionally, this is where an engineering team might evaluate an entirely different database architecture.</p>
+
+
+
+<p class="wp-block-paragraph">What&#8217;s interesting about AMP is that its underlying storage layer is already distributed. Applications connect to what looks like a single Postgres database, while YugabyteDB handles replication and distribution underneath.</p>
+
+
+
+<p class="wp-block-paragraph">The point at which a single writer can no longer handle the workload would ordinarily be a headache for the engineering team. Yugabyte says that AMP users can move to the distributed, multi-writer version of YugabyteDB without touching their application code or migrating their data, since the underlying database engine is the same.</p>
+
+
+
+<p class="wp-block-paragraph">A company doesn&#8217;t necessarily have to outgrow its database to find itself shopping for a new one. An acquisition might leave the engineering team managing infrastructure across two cloud providers, for example, while overseas expansion could require customer data to be stored locally.</p>
+
+
+
+<h2 id="h-you-don-t-know-which-agents-will-matter" class="wp-block-heading"><strong>You don&#8217;t know which agents will matter</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Much of the difficulty in architecting for agentic AI today is that nobody really knows which of their experiments will stick.</p>
+
+
+
+<p class="wp-block-paragraph">Most won&#8217;t become mission-critical. Some will prove useful for a particular task and little else. A few might end up doing work that an organization can&#8217;t afford to interrupt.</p>
+
+
+
+<p class="wp-block-paragraph">With AMP, Meko, and YugabyteDB, Yugabyte is looking to give developers a relatively inexpensive starting point without limiting what they can do with an application later on or requiring a migration due to downstream performance or capacity constraints.</p>
+
+
+
+<p class="wp-block-paragraph">After all, much of the appeal of AI-assisted development is how quickly developers can get an idea off the ground. It would be a shame if getting that same application into production caused months of database engineering work.</p>
+<p>The post <a href="https://thenewstack.io/yugabyte-postgres-ai-agents/">From AI experiment to enterprise infrastructure: Rethinking the database</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

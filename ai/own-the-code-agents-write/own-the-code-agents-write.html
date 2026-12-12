@@ -1,0 +1,125 @@
+<!DOCTYPE html><html><head><title>You still own the code your agent writes</title>
+<meta name="author" content="Hernan Garchtrom"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/07/dd6803c2-alex-shuper-yyznrk8nrsw-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/own-the-code-agents-write/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/07/dd6803c2-alex-shuper-yyznrk8nrsw-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dimly lit server room hallway representing the hidden complexity of maintaining AI-generated code in production." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/07/dd6803c2-alex-shuper-yyznrk8nrsw-unsplash-scaled.jpg" /><p class="wp-block-paragraph"><strong>I was on call recently when a ticket came in that needed a careful fix.</strong> </p>
+
+
+
+<p class="wp-block-paragraph">I used an agent to help me understand the reported problem and to write the code. The plan we landed on covered every path the agent could find, including one where a field changes type and old values start behaving differently. I tested that path and wrote up options for handling it.</p>
+
+
+
+<p class="wp-block-paragraph">Then a teammate asked one question: how did you trigger that?</p>
+
+
+
+<p class="wp-block-paragraph">I had done it in tests. In the product, nobody can. The case existed in the code, and no user could ever reach it, so there was nothing to fix.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Code has gotten cheap to write, by which I mean the cost of a working first version. Owning that code hasn’t gotten cheaper.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">I use agents every day. Code has gotten cheap to write, by which I mean the cost of a working first version. Owning that code hasn’t gotten cheaper.</p>
+
+
+
+<h2 id="h-where-agents-earn-their-keep" class="wp-block-heading">Where agents earn their keep</h2>
+
+
+
+<p class="wp-block-paragraph">For a proof of concept, agents are hard to beat. A <a href="https://webflow.com/blog/visual-development-stack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">post on visual development</a> calls prompting an effective way to explore ideas, and when the code is meant to be thrown away, an afternoon is a good price for finding out whether one works. An MVP is harder to judge, because the prototype that survives becomes the product, and choices that were fine for a demo start to carry weight. Production works too, on teams that put the right practices around the agent. Honeycomb’s engineers describe getting there with <a href="https://www.honeycomb.io/blog/ai-amplifies-existing-practices-lessons-ai-first-strategy" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">frequent deploys and human review</a>. Product and engineering leaders make the point in <a href="https://webflow.com/blog/getting-to-the-source" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Getting to the source</a>. Generating the code is the fun 20%, and the other 80% is <a href="https://thenewstack.io/engineers-become-process-engineers/" data-type="link" data-id="https://thenewstack.io/engineers-become-process-engineers/" class="local-link">shipping it to production</a> without breaking what’s live. The longer the code has to live, the more its flaws cost.</p>
+
+
+
+<h2 id="h-coder-and-engineer" class="wp-block-heading">Coder and engineer</h2>
+
+
+
+<p class="wp-block-paragraph">I use these words for two sets of activities, whatever anyone’s job title. A coder turns a described task into working code. An engineer decides what should be built and how it needs to hold up, then builds it and keeps it running once other people depend on it. Every engineer I know codes, and <a href="https://thenewstack.io/ai-agents-software-engineering/" data-type="link" data-id="https://thenewstack.io/ai-agents-software-engineering/" class="local-link">coding is the part</a> agents now do well. </p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>Coding</strong></td><td><strong>Engineering</strong></td></tr><tr><td>Turn a described task into working code</td><td>Decide what the real problem is</td></tr><tr><td>Get past the blank page</td><td>Know what the system quietly assumes</td></tr><tr><td>Draft tests and migrations</td><td>Choose the tradeoffs</td></tr><tr><td>Explain unfamiliar code</td><td>Define what done means</td></tr><tr><td>Take the upgrades and cleanups that never fit into anyone’s week</td><td>Keep it running once other people depend on it</td></tr></tbody></table></div></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“A coder turns a described task into working code. An engineer decides what should be built and how it needs to hold up, then builds it and keeps it running once other people depend on it.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The second column is what agents don’t take. In the <a href="https://arxiv.org/pdf/2611.07166" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Multi-step SWE study</a>, failing agents often stopped early and reported success after checking their work only against their own expectations. And someone has to answer when it breaks. The <a href="https://webflow.com/blog/building-with-ai" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Building with AI</a> post states the rule plainly. “Every change, whether written by a human or generated by AI, is reviewed by an engineer.” The engineers who ship it still run it.</p>
+
+
+
+<h2 id="h-what-the-agent-can-t-see" class="wp-block-heading">What the agent can’t see</h2>
+
+
+
+<p class="wp-block-paragraph">Ask an agent to handle a case and it will cover every variation it can imagine, and in a real application many of those aren’t valid. Something earlier in the flow rules them out, or the product gives users no way to get there. Telling the difference takes context the agent often doesn’t have.Here is a simplified version of the path the agent found, with the names changed:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+TypeScript
+// Simplified. Not the real code.
+function updateProp(prop: Prop, patch: Partial&amp;lt;Prop&gt;): Prop {
+  return { ...prop, ...patch }; // patch.type can change, old values stay
+}
+</pre></div>
+
+
+<p class="wp-block-paragraph">In a test, I could pass a new type and watch the old values get read differently. To see whether a user could do the same, I tried it in the Designer. I couldn’t change a prop’s type there, so the path only ran from a test.</p>
+
+
+
+<p class="wp-block-paragraph">Size and age make it worse. On <a href="https://icml.cc/virtual/2026/poster/61047" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SWE-Bench Pro</a>, a benchmark of long, <a href="https://thenewstack.io/ai-agents-refactoring-benchmarks/" data-type="link" data-id="https://thenewstack.io/ai-agents-refactoring-benchmarks/" class="local-link">multi-file tasks</a>, GPT-5.4 solved 59% of the problems from public repositories and 43% of those from proprietary ones. (GPT-5.4 is the newest model I found with independent results on both sets. Newer ones only had scores reported by their makers, and only on the public set.) That gap is smaller than in the original 2025 results, but it is still there. And a repository has to keep evolving as it grows and lives through time, which agents have a hard time doing. In <a href="https://neurips.cc/virtual/2026/poster/138903" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SlopCodeBench</a>, agents that kept extending their own code left it more bloated and tangled with each round, even while the tests passed.</p>
+
+
+
+<h2 id="h-giving-the-agent-the-big-picture" class="wp-block-heading">Giving the agent the big picture</h2>
+
+
+
+<p class="wp-block-paragraph">An agent works with the context it gets, so deciding that context is part of the job. Some of it is written down: how the system is built, what the team will and won’t ship. Agent rules and guidelines get versioned in the codebase, since the tools are only as good as the context they get. A simplified example of what such a file might hold:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+# Agent guidelines (example)
+- Before handling an edge case, say how a user can trigger it in the product.
+- When you finish, list what you did not test or verify.
+
+</pre></div>
+
+
+<p class="wp-block-paragraph">The rest is checks the agent can’t talk its way around, like tests and code review. The same line holds for agents working on a site. The post on agent security explains that Agent Instructions guide an agent, while roles and approvals enforce the limits.</p>
+
+
+
+<p class="wp-block-paragraph">In SlopCodeBench, quality guidance in the prompt improved the first version but didn’t slow the decay as the agent kept extending its own code. A person still needs to keep reading what it writes.</p>
+
+
+
+<h2 id="h-the-question-worth-keeping" class="wp-block-heading">The question worth keeping</h2>
+
+
+
+<p class="wp-block-paragraph">Use the agent, then make yourself explain the result: ask why it works, and trigger the case yourself. If you lead a team, make sure someone on it has the context to ask. A teammate once told me that being on call is a chance to learn how a system really works, and that bot answers don’t produce more people who know.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“A teammate once told me that being on call is a chance to learn how a system really works, and that bot answers don’t produce more people who know.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That question, how did you trigger that, is the part of the job I’d protect. The agent never asked for it, and a teammate who knew the product did.</p>
+
+
+
+<p class="wp-block-paragraph"><em>This article was originally published on December 8, 2026, on <a href="https://webflow.com/blog/coding-agents-code-ownership" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">webflow.com</a>.</em></p>
+<p>The post <a href="https://thenewstack.io/own-the-code-agents-write/">You still own the code your agent writes</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

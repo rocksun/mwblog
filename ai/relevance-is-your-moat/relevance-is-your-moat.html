@@ -1,0 +1,327 @@
+<!DOCTYPE html><html><head><title>Relevance is your moat. Why limit AI agents to vector search?</title>
+<meta name="author" content="Jon Bratseth"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/09/17b59dc4-susan-wilkinson-qxjw5pjnik4-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/relevance-is-your-moat/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/09/17b59dc4-susan-wilkinson-qxjw5pjnik4-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Macro abstract photograph of layered bronze and white curves spiraling into a dark void, illustrating data filtering and AI search." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/09/17b59dc4-susan-wilkinson-qxjw5pjnik4-unsplash.jpg" />
+<p class="wp-block-paragraph">To solve a problem, you need intelligence and information.</p>
+
+
+
+<p class="wp-block-paragraph">You could ask the most intelligent person in the world to work out your company&#8217;s sales strategy for the next quarter. Still, they wouldn&#8217;t get very far without knowing how sales have developed in different territories, which products are doing well, what your competitors are doing, and so on.</p>
+
+
+
+<p class="wp-block-paragraph">The same applies to AI models. No amount of intelligence will compensate for not knowing what happened in your company last week.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;No amount of intelligence will compensate for not knowing what happened in your company last week.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">We&#8217;re making enormous progress on the intelligence part. The information part deserves a bit more attention. I talked about this recently on the <a href="https://vespa.ai/vespa-voice/?utm_source=thenewstack&amp;utm_medium=referral&amp;utm_campaign=agentic-retrieval&amp;utm_content=vespa-voice-relevance-moat#relevance-is-your-moat" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vespa Voice podcast</a>.&nbsp;</p>
+
+
+
+<h2 id="h-where-competitive-advantage-comes-from" class="wp-block-heading">Where competitive advantage comes from</h2>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s still reasonably healthy competition among model providers to provide the most intelligence at the lowest possible cost. For many real-world tasks, the models are already plenty smart enough, and we all have access to them.</p>
+
+
+
+<p class="wp-block-paragraph">The information available to companies, on the other hand, remains unique. Each company knows things about its customers, products, and business that others don&#8217;t.</p>
+
+
+
+<p class="wp-block-paragraph">So your information is your moat? Only to the extent you can use it. Having accumulated 20 years of information about your business isn&#8217;t much use to an agent that can&#8217;t find what it&#8217;s looking for.</p>
+
+
+
+<p class="wp-block-paragraph">Your moat is your information and your ability to use it: relevance is your moat.</p>
+
+
+
+<h2 class="wp-block-heading">What we mean by relevance</h2>
+
+
+
+<p class="wp-block-paragraph">We usually use relevance in information retrieval to refer to how well we rank results. I use it in a somewhat broader sense. There are four things we need to get right:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Comprehensiveness:</strong> Have all the information that could be relevant for a decision available for search.</li>
+
+
+
+<li><strong>Freshness:</strong> Keep that information completely up to date in real time so that agents don&rsquo;t take actions based on outdated information.</li>
+
+
+
+<li><strong>Recall accuracy:</strong> Find the right information for a problem among everything we have available.</li>
+
+
+
+<li><strong>Ranking quality:</strong> Rank the information that is most useful for the task at hand.</li>
+</ul>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="532" src="https://cdn.thenewstack.io/media/2026/12/a96c9952-image-1024x532.png" alt="Infographic showing the four ways the right information gets lost." class="wp-image-22845985"/><figcaption class="wp-element-caption"><em>Figure 1. All four dimensions determine whether an application gets the information it needs.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">Say an agent is investigating a decline in sales in a particular territory. The explanation might be found in a change to a distribution agreement made last week.</p>
+
+
+
+<p class="wp-block-paragraph">If we only index sales reports, the agent won&#8217;t find it. If we index distribution agreements once a month, it won&#8217;t find the current one. If we can&#8217;t match the right distributor or territory, or if we rank the agreement below a bunch of historical sales analyses, the result may be much the same.</p>
+
+
+
+<p class="wp-block-paragraph">The agent may be perfectly capable of working out why sales have declined. We just haven&#8217;t given it the information it needs.</p>
+
+
+
+<p class="wp-block-paragraph">None of these four problems are easy to solve.</p>
+
+
+
+<h2 class="wp-block-heading">Where the work in AI engineering will go</h2>
+
+
+
+<p class="wp-block-paragraph">Initially, much of the attention in AI went to the models themselves. More recently, it has gone to the harness around the model: the tools we make available to it, how we prompt it, and how we orchestrate its work.</p>
+
+
+
+<p class="wp-block-paragraph">Some of the work we&#8217;re doing in the harness today will become unnecessary as the models get better. We already see this happening as models become more capable of figuring out how to <a href="https://thenewstack.io/agentic-ai-retrieval-problem/" data-type="link" data-id="https://thenewstack.io/agentic-ai-retrieval-problem/" class="local-link">solve a task</a> on their own.</p>
+
+
+
+<p class="wp-block-paragraph">Information retrieval, however, cannot be eaten by the models in this way. In theory, you could have the model look at every piece of information you have stored in your company to determine how relevant it is for every task and subtask it needs to solve, but it would be way too expensive and slow. We need to locate candidate information quickly and cheaply determine whether it is likely to be relevant. This is what information retrieval is about.</p>
+
+
+
+<p class="wp-block-paragraph">I expect most of the engineering effort within companies that aren&rsquo;t AI labs will go toward solving that problem even better.</p>
+
+
+
+<p class="wp-block-paragraph">Information retrieval didn&rsquo;t appear with RAG or agents. We&#8217;ve been solving much the same problems in search, recommendation, and personalization systems for decades. Agents are just a new kind of user of these systems, and a rather interesting one.</p>
+
+
+
+<h2 class="wp-block-heading">Agents are expert users of search</h2>
+
+
+
+<p class="wp-block-paragraph">We&#8217;ve spent much of the last few decades making search systems that compensate for the fact that people aren&#8217;t very good at searching. We give them a box to type a few words into and try to work out what they meant.</p>
+
+
+
+<p class="wp-block-paragraph">Expert search is different. A financial analyst or legal researcher may want precise control over what matches and how results are ranked.</p>
+
+
+
+<p class="wp-block-paragraph">They combine exact matching, filters, grouping, and a ranking of their own choosing, which professional search tools have offered for decades. (I&#8217;ve <a href="https://blog.vespa.ai/your-agent-wants-to-search-like-a-2010-quant/?utm_source=thenewstack&amp;utm_medium=referral&amp;utm_campaign=agentic-retrieval&amp;utm_content=bratseth-2010-quant" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">written about this before</a>.)</p>
+
+
+
+<p class="wp-block-paragraph">We&#8217;ve had the technology to do these things for a long time. Getting ordinary search users to use it has been harder.</p>
+
+
+
+<p class="wp-block-paragraph">With agents, we finally have search users who will actually bother to learn the query language.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s a little odd, then, that we typically give them a search tool that takes a string and returns the nearest neighbors to its embedding.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;With agents, we finally have search users who will actually bother to learn the query language.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A financial research agent may want to find a particular type of event involving a particular company within a date range, then find similar events involving other companies, and finally aggregate the results by industry.</p>
+
+
+
+<p class="wp-block-paragraph">Vector search is useful for this, but so are <a href="https://thenewstack.io/building-trust-agentic-rag/" data-type="link" data-id="https://thenewstack.io/building-trust-agentic-rag/" class="local-link">lexical search</a>, precise positive and negative filters, grouping, aggregation, and more.</p>
+
+
+
+<p class="wp-block-paragraph">The same applies to ranking. An agent may want to prioritize recent information in one query and source quality in another. Why should we decide in advance that both queries will use the same ranking function?</p>
+
+
+
+<p class="wp-block-paragraph">We should give agents access to the various ways we can match, filter, rank, aggregate, and sort information, and let them work out which to use.</p>
+
+
+
+<h2 class="wp-block-heading">Making schemas agent-ready</h2>
+
+
+
+<p class="wp-block-paragraph">Expert users of search are good at searching for a reason. They know quite a bit about the data they&#8217;re searching.</p>
+
+
+
+<p class="wp-block-paragraph">Say we have a collection of news articles with a timestamp recording when we first became aware of a piece of information. Knowing that this field is a long integer doesn&#8217;t tell an agent much about how to use it.</p>
+
+
+
+<p class="wp-block-paragraph">If we explain that the field can restrict a search to what was known at a particular point in time, the agent can investigate historical events without introducing information that only became available later.</p>
+
+
+
+<p class="wp-block-paragraph">There are lots of little things like this that we know as developers of a search application. Are country codes represented by two or three letters? Are timestamps in seconds or milliseconds? Do prices include VAT? Which ranking functions are available and when should we use them?</p>
+
+
+
+<p class="wp-block-paragraph">We&#8217;ve recently introduced <a href="https://blog.vespa.ai/introducing-agent-ready-schemas/?utm_source=thenewstack&amp;utm_medium=referral&amp;utm_campaign=agentic-retrieval&amp;utm_content=agent-ready-schemas" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">agent-ready schemas</a> in Vespa. By adding descriptions to fields and rank profiles, we can automatically generate a skill that teaches agents how to search the information. The skill is available through an endpoint and stays up to date as the schema changes.</p>
+
+
+
+<p class="wp-block-paragraph">It turns out that agents are already good at working out how to search when we <a href="https://thenewstack.io/agent-ready-schemas-cost-strategy/" data-type="link" data-id="https://thenewstack.io/agent-ready-schemas-cost-strategy/" class="local-link">give them this information</a>.</p>
+
+
+
+<p class="wp-block-paragraph">In our evaluation of product discovery tasks, agents given the full schema skill answered every task correctly, compared with 85% without it, while issuing about a quarter as many queries and using 40% fewer tokens.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="532" src="https://cdn.thenewstack.io/media/2026/12/5f04e08d-image-1024x532.png" alt="Bar charts illustrating how schema knowledge makes agents cheaper and better." class="wp-image-22845986"/><figcaption class="wp-element-caption"><em>Figure 2. With the full schema skill, agents answered every task correctly using about a quarter of the queries and 40% fewer tokens per correct answer. Source:</em> <a href="https://blog.vespa.ai/introducing-agent-ready-schemas/?utm_source=thenewstack&amp;utm_medium=referral&amp;utm_campaign=agentic-retrieval&amp;utm_content=agent-ready-schemas" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>Introducing agent-ready schemas</em></a><em>.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">Without the skill, agents can often discover much of what they need to know by querying the data and examining the results. It&#8217;s much cheaper just to tell them.</p>
+
+
+
+<p class="wp-block-paragraph">On <a href="https://stark.stanford.edu/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Stanford&#8217;s STaRK-Amazon</a> dataset of approximately one million products, providing the agent with schema knowledge also improved relevance, measured by mean reciprocal rank, by 12% while more than halving token cost.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading">Expert search at consumer search scale</h2>
+
+
+
+<p class="wp-block-paragraph">From a systems engineering perspective, there has been a convenient distinction between consumer search and expert search.</p>
+
+
+
+<p class="wp-block-paragraph">Consumer search requires high throughput and low latency, but the queries are relatively simple. Expert search requires support for much more sophisticated queries, but there are fewer of them, and users are generally willing to wait longer.</p>
+
+
+
+<p class="wp-block-paragraph">Agents will be rather inconvenient users of search systems in this respect.</p>
+
+
+
+<p class="wp-block-paragraph">They can formulate queries as sophisticated as an expert&#8217;s and issue them much faster than a human can.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="527" src="https://cdn.thenewstack.io/media/2026/12/a875ec8e-image-1024x527.png" alt="Infographic illustrating agents' need for expert search at consumer scale." class="wp-image-22845988"/><figcaption class="wp-element-caption"><em>Figure 3. Agent search combines the requirements traditionally associated with consumer and expert search. Conceptual comparison.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">An agent working on a problem may issue dozens of queries. Some of these can be executed in parallel, but others depend on the results of previous queries. The latency of an individual query matters a lot when it&#8217;s one of many sequential operations.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;We need to do expert search at consumer search scale.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">We need to do expert search at consumer search scale.</p>
+
+
+
+<h2 class="wp-block-heading">Relevance at industrial scale</h2>
+
+
+
+<p class="wp-block-paragraph">Searching a few thousand documents that never change isn&#8217;t a particularly difficult computing problem. Unfortunately, it doesn&#8217;t represent many of the problems we need to solve.</p>
+
+
+
+<p class="wp-block-paragraph">In most interesting applications, the information keeps changing while we&#8217;re searching it. We need to evaluate sophisticated ranking functions over millions of candidates without spending too much time or money on each query.</p>
+
+
+
+<p class="wp-block-paragraph">A popular way of building these systems is to put vectors in one database, maintain a lexical index somewhere else, keep structured information in another system, and send the results to yet another service to run a ranking model.</p>
+
+
+
+<p class="wp-block-paragraph">At some point, you find you&#8217;re spending a surprising amount of computing resources moving data around rather than computing anything useful with it.</p>
+
+
+
+<p class="wp-block-paragraph">Keeping the various copies of the data up to date is another problem. So is using information in one system to decide what to retrieve from another.</p>
+
+
+
+<p class="wp-block-paragraph">A more efficient approach is to <a href="https://blog.vespa.ai/Architecture-Inversion-Scale-By-Moving-Computation-Not-Data/?utm_source=thenewstack&amp;utm_medium=referral&amp;utm_campaign=agentic-retrieval&amp;utm_content=architecture-inversion" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">move the computation to the data rather than the data to the computation</a>. We can perform matching, filtering, and initial ranking together on each data partition.</p>
+
+
+
+<p class="wp-block-paragraph">We also don&#8217;t need to spend the same amount of computation on every candidate. We may want to evaluate hundreds of thousands of candidates for a query, but we probably don&#8217;t want to run a machine-learned model on each one. We can use cheap ranking functions to evaluate many candidates and progressively more expensive ones on the candidates that look promising.</p>
+
+
+
+<p class="wp-block-paragraph">Then there&#8217;s the work involved in operating these systems. We need to evolve schemas, add and evaluate new relevance models, keep the software up to date, and support new use cases while keeping the system handling queries and writes without disruptions.</p>
+
+
+
+<p class="wp-block-paragraph">These are some of the reasons we&#8217;ve built Vespa the way we have. We&#8217;ve solved these problems for large-scale search and recommendation applications for many years. Agents will make them relevant to a much larger set of applications.</p>
+
+
+
+<h2 class="wp-block-heading">Where to invest</h2>
+
+
+
+<p class="wp-block-paragraph">One thing I&#8217;d look at when deciding where to spend engineering resources on AI today is how much of the work will still be useful a couple of model generations from now.</p>
+
+
+
+<p class="wp-block-paragraph">Some of the work we&#8217;re doing to get models to behave the way we want will probably have been wasted. The work we do to make our information available, keep it fresh, and improve our ability to recall and rank it won&#8217;t be.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Two companies using the same models can end up with very different outcomes because of their work in this area. Neither can replicate what the other has done simply by switching to a better model.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">As models get better at figuring out what information they need and how to find it, they&#8217;ll use the search capabilities we&#8217;ve built better.</p>
+
+
+
+<p class="wp-block-paragraph">Two companies using the same models can end up with very different outcomes because of their work in this area. Neither can replicate what the other has done simply by switching to a better model.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s a good place to invest.</p>
+<p>The post <a href="https://thenewstack.io/relevance-is-your-moat/">Relevance is your moat. Why limit AI agents to vector search?</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

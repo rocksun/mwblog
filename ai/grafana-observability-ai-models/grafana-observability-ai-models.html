@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head><title>Grafana’s new AI model is built to catch agents that quietly fail</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/8c6ae365-igor-omilaev-hjfs6ufkhoy-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/grafana-observability-ai-models/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/8c6ae365-igor-omilaev-hjfs6ufkhoy-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8c6ae365-igor-omilaev-hjfs6ufkhoy-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph">Small, dedicated AI models can be cheaper to run than general-purpose frontier models, especially when a company needs a model to do one thing over and over again. Companies like <a href="https://shopify.engineering/generative-discovery" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Shopify</a> and <a href="https://www.uber.com/jp/en/blog/open-source-and-in-house-how-uber-optimizes-llm-training/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Uber</a> are already fine-tuning open-weight models for tasks like product search and recommendations.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://grafana.com/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Grafana Labs</a>, the company behind the popular observability platform Grafana, is doing much the same thing. It&rsquo;s also making the weights available to anyone who wants to run the model on their own infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph">On Thursday, Grafana announced O11y-1 Flash, a new Qwen3.8-27B-based model for working with observability data, as well as the Gavel-1 family of decision models the team tuned to check whether an agent actually did what the user asked of it.</p>
+
+
+
+<h2 id="h-open-weight-models-private-telemetry" class="wp-block-heading">Open-weight models, private telemetry</h2>
+
+
+
+<p class="wp-block-paragraph">In practice, this means a company that uses the <a href="https://grafana.com/docs/grafana/latest/fundamentals/getting-started/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">open-source version of Grafana</a> can run O11y-1 Flash itself and use the <a href="https://grafana.com/docs/grafana/latest/ai-tools/mcp/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Grafana MCP server</a> to give its agent access to dashboards and data sources. That way, it can keep its telemetry private and still use an AI model to work with it. </p>
+
+
+
+<p class="wp-block-paragraph">Grafana is releasing the weights under the Apache 2.0 license, so teams can also adapt the model to their own needs.</p>
+
+
+
+<p class="wp-block-paragraph">Gavel-1 comes in three variants. The largest, Gavel-1, is fine-tuned from Perplexity&rsquo;s <a href="https://huggingface.co/collections/perplexity-ai/decider-v13" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Decider 1.3</a> and is available in private preview in <a href="https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Grafana Cloud Agent Observability</a>. </p>
+
+
+
+<p class="wp-block-paragraph">The two smaller models are open weight, so teams can download them and run them on their own infrastructure: Gavel-1 Flash, fine-tuned from Perplexity&rsquo;s Decider Flash 1.3, and Gavel-1 Nano, fine-tuned from d3-nano, a small decision model from the vLLM Semantic Router project.</p>
+
+
+
+<p class="wp-block-paragraph">As the company notes in its announcement, &ldquo;teams want agents to do more, and they want to know what those agents did. [&#8230;] The two models address both sides of that: one brings AI to observability, and the other brings observability to AI.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">As Mat Ryer, Grafana&rsquo;s senior director of AI, also notes in the announcement, users should be able to decide how their observability runs &ldquo;and the AI behind it is part of that decision. [&#8230;] Running our own agents in production taught us what earns trust: a model that knows the work, and a way to check it.&rdquo;</p>
+
+
+
+<h2 id="h-training-and-benchmarking-o11y-1-flash" class="wp-block-heading">Training and benchmarking O11y-1 Flash</h2>
+
+
+
+<p class="wp-block-paragraph">Grafana fine-tuned the Qwen model on 11,976 examples drawn from agent sessions it generated by running Grafana Assistant through internal evaluation tasks with synthetic data. </p>
+
+
+
+<p class="wp-block-paragraph">The idea here is to teach the model to use Grafana the way the company&rsquo;s own agents do. That means the agent can build dashboards, investigate incidents, and find and explain the data it gets access to.</p>
+
+
+
+<p class="wp-block-paragraph">On the company&rsquo;s o11y-bench 1.1 benchmark, Grafana says its fine-tuned model solved 52 out of 64 dashboarding, investigation, and query tasks on all three attempts. The best result for the base Qwen3.8-27B model was 41. In comparison, Claude Opus 5.5 solved 60 of the 64 tasks on the same <a href="https://o11ybench.ai/leaderboard/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">leaderboard</a>.</p>
+
+
+
+<h2 id="h-fine-tuning-smaller-models" class="wp-block-heading">Fine-tuning smaller models</h2>
+
+
+
+<p class="wp-block-paragraph">Sean Porter, a distinguished engineer at Grafana Labs, says, &ldquo;You don&rsquo;t necessarily need a bigger model to get better at a specific job.&rdquo; On the company&rsquo;s benchmark, he notes, O11y-1 Flash matched the scores of some open-weight models with 20 to 100 times as many parameters.</p>
+
+
+
+<p class="wp-block-paragraph">Porter tells <em>The New Stack</em> that his advice for teams who are thinking about fine-tuning their own models is to &ldquo;start with the evaluation, not the model.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;A good demo is one thing, but getting a task right once isn&rsquo;t the same as being reliable,&rdquo; he says. &ldquo;We deliberately measured whether the model could complete tasks successfully across all three attempts, using tasks it hadn&rsquo;t seen during training. Not every task improved, and that&rsquo;s useful information, too.&rdquo;</p>
+
+
+
+<h2 id="h-grading-ai-agents-with-gavel-1" class="wp-block-heading">Grading AI agents with Gavel-1</h2>
+
+
+
+<p class="wp-block-paragraph">While O11y-1 Flash is focused on Grafana, the Gavel-1 family has a broader purpose. An agent, after all, can easily fail quietly or confidently solve the wrong problem. </p>
+
+
+
+<p class="wp-block-paragraph">Grafana says it ran into this with its own Assistant. As two of its engineers <a href="https://medium.com/grafana-labs/judge-jev-can-a-typed-decision-model-grade-your-agent-7582942e94d5" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">wrote in September</a>, their earlier evaluator ended up putting so much weight on the final answer that it missed other mistakes the agent made along the way. One common failure, for example, was an agent that did most of what the user asked, but then stopped just one step short.</p>
+
+
+
+<p class="wp-block-paragraph">With Gavel-1, the model reads the conversation and then estimates how likely it is that the agent failed, partly succeeded, or (hopefully) did what the user asked. An organization&#8217;s teams can then use these probabilities &#8212; and decision models always provide probabilities, not written answers &#8212; to decide which conversations need additional review. </p>
+
+
+
+<p class="wp-block-paragraph">As Grafana notes, doing that with a commercial LLM could quickly get expensive, and many companies may not want to send every conversation to a third party either.</p>
+
+
+
+<h2 id="h-how-gavel-1-scores" class="wp-block-heading">How Gavel-1 scores</h2>
+
+
+
+<p class="wp-block-paragraph">On Grafana&rsquo;s internal test of 538 sessions across 94 tasks, the full-size Gavel-1 scored 88 out of 100. Jev 1.14, the decision model the team used before, scored 61, and Claude Haiku 5.5 scored 66. </p>
+
+
+
+<p class="wp-block-paragraph">Grafana says Gavel-1 returned its verdict in about 0.4 seconds, compared with the 4.5 seconds it took the previous model&rsquo;s API, all at about a quarter of the cost per session.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting that the Flash and Nano open-weight versions definitely still trail the full-size model. Gavel-1 Flash scored 64 on the same test, while Gavel-1 Nano scored 38, and Grafana&rsquo;s model card specifically notes that it is &ldquo;not a reliable pass or fail judge.&rdquo;</p>
+<p>The post <a href="https://thenewstack.io/grafana-observability-ai-models/">Grafana&#8217;s new AI model is built to catch agents that quietly fail</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

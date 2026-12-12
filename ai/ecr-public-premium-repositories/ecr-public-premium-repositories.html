@@ -1,0 +1,204 @@
+<!DOCTYPE html><html><head><title>Amazon ECR Public: One registry for free and premium container content</title>
+<meta name="author" content="Sabari Sawant"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/35016755-osarugue-igbinoba-kzrjuttxvpa-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ecr-public-premium-repositories/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/35016755-osarugue-igbinoba-kzrjuttxvpa-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D render of orange and coral tiles stacked in shifting layers, evoking modular container image layers" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/35016755-osarugue-igbinoba-kzrjuttxvpa-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Developers rely on container images</strong> from third-party software publishers throughout the application development lifecycle. Teams need access to trusted container images with visibility into security findings early in development to reduce the risk of security issues disrupting their build and deployment pipelines. Premium container images give teams additional options to meet their security and operational requirements.</p>
+
+
+
+<p class="wp-block-paragraph">Today, premium container content is distributed across multiple registries, requiring teams to manage separate registry credentials, vendor billing relationships, and security assessments. Technical evaluation, procurement, security approval, and distribution happen separately, extending the time from purchase to pull from days for smaller teams to weeks or months for enterprises. Platform teams also maintain custom synchronization tools, such as AWS Lambda functions and manual pull-and-mirror workflows, to bring third-party images into their private Amazon Elastic Container Registry (Amazon ECR) registries.</p>
+
+
+
+<h2 id="h-one-registry-for-both-free-and-premium-content" class="wp-block-heading"><strong>One registry for both free and premium content</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Amazon ECR Public now supports premium repositories, enabling software publishers to sell and distribute premium container content through the same registry they use for free public content. Premium repositories support AWS container customers, from enterprises to small teams and individual developers<strong>.</strong> With premium repositories, developers, platform engineers, security engineers, and DevSecOps engineers can discover, evaluate, purchase, and pull premium container images directly from the Amazon ECR Public Gallery. Teams can use their existing container tools and workflows, manage access through AWS Identity and Access Management (IAM) policies, and keep premium images in sync with their private registries using Amazon ECR pull-through cache. Amazon ECR Public scans premium images with Amazon Inspector and makes findings available in the gallery before and after purchase.</p>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b1bb4aa31237&quot;}" data-wp-interactive="core/image" data-wp-key="6b1bb4aa31237" class="wp-block-image size-large wp-lightbox-container"><img loading="lazy" decoding="async" width="1024" height="463" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/88d1a558-screenshot-2026-12-10-at-12.26.13-1024x463.png" alt="" class="wp-image-22846101"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Click to image to enlarge.</em></figcaption></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Teams want security that lives inside the tools they already run, and for most of our customers that means AWS, where their containers are stored, deployed, and managed. Until now, getting Echo&rsquo;s continuously patched, drop-in images into Amazon ECR meant connecting from our registry into theirs. With Amazon ECR Public, they pull Echo straight from the registry they already use, making the secure choice also the easy, native, default one.&rdquo;<br>&mdash;Nurit Bielorai, Head of Product at Echo</p>
+</blockquote>
+
+
+
+<h2 id="h-simplify-premium-image-operations" class="wp-block-heading"><strong>Simplify premium image operations</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Teams can discover, purchase, access, and update premium container images using their existing AWS billing and container workflows. Developers purchase premium products directly from the Amazon ECR Public Gallery and can pull images immediately after purchase. AWS Marketplace handles pricing, offers, and billing, while Amazon ECR handles entitlement checks on pull. With Amazon ECR pull-through cache, platform teams can automatically keep premium images in sync with their private Amazon ECR registries, eliminating the need for custom synchronization tools and manual image copying.</p>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b1bb4aa3175a&quot;}" data-wp-interactive="core/image" data-wp-key="6b1bb4aa3175a" class="wp-block-image size-large wp-lightbox-container"><img loading="lazy" decoding="async" width="1024" height="469" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/7fb408ef-screenshot-2026-12-10-at-12.26.38-1024x469.png" alt="" class="wp-image-22846102"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Click to image to enlarge.</em></figcaption></figure>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b1bb4aa31b08&quot;}" data-wp-interactive="core/image" data-wp-key="6b1bb4aa31b08" class="wp-block-image size-large wp-lightbox-container"><img loading="lazy" decoding="async" width="1024" height="540" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/995a0449-screenshot-2026-12-10-at-12.26.54-1024x540.png" alt="" class="wp-image-22846103"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Click to image to enlarge.</em></figcaption></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Teams running on AWS want to adopt hardened images as easily as the rest of their stack, without waiting on a lengthy procurement cycle. By offering premium Docker Hardened Images through Amazon ECR Public, we meet customers where they already build and deploy, so they can use the AWS account and tooling they already trust and skip the extra registry setup.&rdquo;<br><br>&mdash;Nate Bittinger, Vice President, Engineering at Docker</p>
+</blockquote>
+
+
+
+<h2 id="h-rely-on-trusted-registry-infrastructure" class="wp-block-heading"><strong>Rely on trusted registry infrastructure</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Amazon ECR Public distributes premium images through the same registry developers already use for free public content. Developers can pull and pin premium images using their existing container tools and pipelines. Amazon ECR Public checks entitlements on every pull and stops access when a contract ends. Teams use IAM policies to control which principals can pull premium images, consistent with the access model they use across AWS. Platform teams can manage free and premium content using a common set of registry controls.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;ScaleOps is now available through premium repositories in Amazon ECR Public. Platform teams pull ScaleOps with the AWS identity, billing, and governance they already use, then autonomously orchestrate the CPU, memory, and GPU under every agent, model, and application they run, in production and in real time.&rdquo;<br><br>&mdash;Peter Irwin, VP of Partnerships &amp; Alliances at AWS</p>
+</blockquote>
+
+
+
+<h2 id="h-verify-security-posture-before-purchase" class="wp-block-heading"><strong>Verify security posture before purchase</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Amazon ECR Public scans every premium image with Amazon Inspector and displays findings in the Amazon ECR Public Gallery. Developers and security teams can review an image&#8217;s security posture before purchase, then recheck regularly at no additional cost. Security teams can use these findings to evaluate, approve, and monitor premium images without running separate scans before approval.</p>
+
+
+
+<p class="wp-block-paragraph"><em>Note: The screenshots below contain sample data for illustrative purposes. This repository and related images do not belong to an actual publisher. To view live data for purchasable images, please visit any premium repository on gallery.ecr.aws.</em></p>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b1bb4aa3212a&quot;}" data-wp-interactive="core/image" data-wp-key="6b1bb4aa3212a" class="wp-block-image size-large wp-lightbox-container"><img loading="lazy" decoding="async" width="1024" height="467" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/bc4937c8-screenshot-2026-12-10-at-12.27.12-1024x467.png" alt="" class="wp-image-22846104"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Click to image to enlarge.</em></figcaption></figure>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b1bb4aa324cb&quot;}" data-wp-interactive="core/image" data-wp-key="6b1bb4aa324cb" class="wp-block-image size-large wp-lightbox-container"><img loading="lazy" decoding="async" width="1024" height="645" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/c9bd7b16-screenshot-2026-12-10-at-12.27.35-1024x645.png" alt="" class="wp-image-22846105"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Click to image to enlarge.</em></figcaption></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Developers can now access the industry&rsquo;s largest catalog of minimal, hardened, near-zero-CVE container images designed to secure the software supply chain across all major long-term support (LTS) Linux distributions. Through this integration with Amazon ECR Public premium repositories, customers can go from discovery to a secure, compliant build in minutes using their existing AWS workflow.&rdquo;<br><br>&mdash;George Manuelian, Co-Founder and Chief Strategy Officer at RapidFort</p>
+</blockquote>
+
+
+
+<h2 id="h-sell-and-distribute-premium-images-as-a-publisher" class="wp-block-heading"><strong>Sell and distribute premium images as a publisher</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Software publishers can now sell premium container images through the Amazon ECR Public Gallery. They distribute those images from the same registry they use for free public content, so their free and premium versions sit side by side in one gallery. AWS Marketplace handles pricing, offers, and billing, and Amazon ECR handles entitlement checks on pull.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;We wanted to meet customers where they already use Chainguard. Developers already pull more than 50 free Chainguard Containers from the Amazon ECR Public Gallery, and now they can buy premium Chainguard Containers in the same place, billed through their existing AWS Marketplace relationship. Before purchasing access or pulling an image, teams can see what Amazon Inspector found for a specific image tag and when it was last scanned.&#8221;&nbsp;<br><br>&mdash;Jackie Porter, Sr. Director, Product Management at Chainguard</p>
+</blockquote>
+
+
+
+<h2 id="h-how-teams-work-with-premium-repositories" class="wp-block-heading"><strong>How teams work with premium repositories</strong></h2>
+
+
+
+<h3 id="h-developers-move-from-free-to-premium-without-leaving-the-registry" class="wp-block-heading"><strong>Developers move from free to premium without leaving the registry</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Until today, developers could pull free container images from Amazon ECR Public every day. When they needed a premium version, they had to leave the registry to set up credentials and billing with each publisher, creating friction in the purchasing or upgrade process. With premium repositories, developers compare free and premium versions side by side in the Amazon ECR Public Gallery. They test the free version in their existing pipelines and upgrade when ready, with no separate registry credentials or billing relationships.</p>
+
+
+
+<h3 id="h-security-teams-approve-images-without-needing-separate-scans" class="wp-block-heading"><strong>Security teams approve images without needing separate scans</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Platform and security teams decide which images every team uses. Before approving an image, security teams run their own scans. With premium repositories, security teams review Amazon Inspector findings directly in the gallery and approve premium images without separate assessments. Platform teams then use IAM policies to control which principals pull approved premium images across their organization.</p>
+
+
+
+<h3 id="h-platform-teams-retire-their-custom-sync-tools" class="wp-block-heading"><strong>Platform teams retire their custom sync tools</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Platform teams route container image pulls through private Amazon ECR registries. To bring in third-party images, they build custom sync tools, such as AWS Lambda functions and manual pull-and-mirror workflows. With premium repositories, platform teams purchase premium content from AWS Marketplace registered sellers. Amazon ECR pull-through cache keeps those images in sync with their private registries, so teams stop building and maintaining custom sync tools.</p>
+
+
+
+<h2 id="h-get-started" class="wp-block-heading"><strong>Get started</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Visit the Amazon ECR Public Gallery to browse premium container images, compare free and premium versions, and review Amazon Inspector findings. Purchase premium products directly from the gallery through AWS Marketplace and start pulling images using your existing container tools. Use IAM policies to manage access and Amazon ECR pull-through cache to keep premium images in sync with your private registries. <a href="https://gallery.ecr.aws/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Browse premium content on the Amazon ECR Public Gallery today.</a></p>
+<p>The post <a href="https://thenewstack.io/ecr-public-premium-repositories/">Amazon ECR Public: One registry for free and premium container content</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
