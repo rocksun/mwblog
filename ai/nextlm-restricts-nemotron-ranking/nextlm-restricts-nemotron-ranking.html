@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><title>NextLM switched to a bigger Nvidia AI model — and performance got worse</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/4d616639-je-design-ytrtsn23m8y-unsplash-1-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/nextlm-restricts-nemotron-ranking/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/4d616639-je-design-ytrtsn23m8y-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Drawing of robot tired and breaking down" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4d616639-je-design-ytrtsn23m8y-unsplash-1-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>When NextLM tried replacing its existing prospect ranker with Nvidia&#8217;s <a href="https://thenewstack.io/nvidia-nemotron-4-models/" class="local-link">Nemotron 3.5 Super VL</a></strong>, ranking performance deteriorated. Rather than abandoning the larger model, the startup limited its use to a review band covering approximately 15% of prospects and imposed deterministic constraints on its ability to alter the original ranking.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The pattern that held up is a cheap full-batch ranker plus an expensive model confined to the decision boundary.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;The pattern that held up is a cheap full-batch ranker plus an expensive model confined to the decision boundary,&#8221; <a href="https://www.linkedin.com/in/chrisanz19/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Chris Anzalone</a>, NextLM&#8217;s co-founder and CEO, tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph">The resulting architecture powers <a href="https://nextlm.ai/articles/nvidia-nemotron-super-vl-savant" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Savant 4.0</a>, released Thursday and developed with early access to Nvidia&#8217;s Nemotron 3.5 Super VL.</p>
+
+
+
+<p class="wp-block-paragraph">The company says that the new version captures 28.55% of eventual buyers within the top decile of its prospect ranking, up from 24.6% in the previous version, representing a 16.1% relative improvement.</p>
+
+
+
+<p class="wp-block-paragraph">NextLM&#8217;s benchmark is specific to prospect ranking, so its results have limited value when comparing <a href="https://thenewstack.io/ai-factories-are-among-the-most-complex-systems-ever-built-nvidia-and-palantir-turn-nvidias-supply-chain-into-a-proving-ground-for-sovereign-ai/" class="local-link">general-purpose frontier models</a>. Developers may find more value in the company&#8217;s method for determining when a larger model should intervene and how much control it should have over the final output.</p>
+
+
+
+<h2 id="h-how-the-cascade-works" class="wp-block-heading">How the cascade works</h2>
+
+
+
+<p class="wp-block-paragraph">NextLM&#8217;s incumbent structured ranker scores every prospect within a business, using deterministic tie-breaking and rounding up to establish a fixed top-decile workload.</p>
+
+
+
+<p class="wp-block-paragraph">Nemotron uses a rank-256 LoRA with a scalar head to score prospects between the 5% and 20% positions in the original ranking.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The reorder that can change who gets seller attention is tighter than that: &plusmn;40 rows around the cutoff, intersected with the band. The direct Super overlay changes at most two people per business.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;The reorder that can change who gets seller attention is tighter than that: &plusmn;40 rows around the cutoff, intersected with the band. The direct Super overlay changes at most two people per business,&#8221; Anzalone says.</p>
+
+
+
+<h2 id="h-a-tight-reordering-window" class="wp-block-heading">A tight reordering window</h2>
+
+
+
+<p class="wp-block-paragraph">When Super&#8217;s score gap is 0.05 or less, the original ranking stands. Within the reordering window, the incumbent ranker retains 75% of the blended score.</p>
+
+
+
+<h2 id="h-crediting-the-right-model" class="wp-block-heading">Crediting the right model</h2>
+
+
+
+<p class="wp-block-paragraph">NextLM includes an incumbent-only ablation in its experimental search to avoid crediting Nemotron with improvements introduced by refitting the existing system.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Across the sealed run, Super on top of the same cascade added two captured positives and removed none.&#8221; </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;Across the sealed run, Super on top of the same cascade added two captured positives and removed none,&#8221; Anzalone says.</p>
+
+
+
+<p class="wp-block-paragraph">At the time of publication, NextLM had not provided the equivalent cascade&#8217;s performance score without Nemotron, leaving the larger model&#8217;s contribution to the 16.1% improvement unclear.</p>
+
+
+
+<p class="wp-block-paragraph">The company evaluates performance on held-out businesses, weighting each equally and limiting how much ranking performance can decline for any individual business.</p>
+
+
+
+<h2 id="h-what-selective-inference-costs" class="wp-block-heading">What selective inference costs</h2>
+
+
+
+<p class="wp-block-paragraph">Savant 4.0 costs an estimated $0.01 to $0.02 per 1,000 prospects, up to four times what NextLM spends running Savant 3.5. Anzalone attributes $0.004 to $0.010 of that cost to Nemotron. In NextLM&#8217;s testing, GPT-5.6 Sol cost $1.70 to score the same number of prospects, though these figures have not been independently verified</p>
+
+
+
+<p class="wp-block-paragraph">Anzalone recommends measuring the gains from changes to the existing pipeline before assessing whether additional inference is worth the cost.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Keep an incumbent-only ablation in the same search, so a refit is not credited to the large model,&#8221; he says.</p>
+<p>The post <a href="https://thenewstack.io/nextlm-restricts-nemotron-ranking/">NextLM switched to a bigger Nvidia AI model — and performance got worse</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head><title>Why Wispr taught its AI the difference between “Carrie” and “carry”</title>
+<meta name="author" content="Adrian Bridgwater"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/c7b4bd05-abdillah-studio-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/wispr-canto-speech-recognition/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/c7b4bd05-abdillah-studio-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c7b4bd05-abdillah-studio-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>How much time do you <em>really</em> save dictating a message</strong> if you have to go back and edit it before hitting send? It&rsquo;s a useful question to keep in mind as you look at what Wispr has been working on with Canto-2, the speech-to-text model the company released in late November to power its Wispr Flow dictation and meeting-notes app.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://wisprflow.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Wispr</a> claims that <a href="https://wisprflow.ai/post/introducing-canto-2" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Canto-2</a> now catches nearly seven in ten of the trickiest names and terms, without getting any more trigger-happy about inserting them where they were never said.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Then there&#8217;s <a href="https://en.wikipedia.org/wiki/Hindi" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Hindi</a>, where Wispr says Canto-2 beats every other multilingual model on <a href="https://thenewstack.io/hugging-face-openrouter-inference/" class="local-link">Hugging Face</a>&#8216;s open test. The small print is that Wispr ran that test itself; the result hasn&#8217;t appeared on the official leaderboard yet, and a Hindi-only model still did better.</p>
+
+
+
+<h2 id="h-carry-on-carrying-dear-carrie-that-s-easy-for-you-to-say" class="wp-block-heading">Carry on carrying, dear Carrie &mdash; that&rsquo;s easy for you to say</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The words that matter most in a message are often the ones a speech model has never heard: a coworker&#8217;s name, a client, a product, a file in a codebase. Flow&#8217;s dictionary teaches Canto those words, and Canto-2 is trained to use them only when they&#8217;re said. Add a coworker named Carrie, and &lsquo;Carrie signed off&rsquo; comes out right, while &lsquo;carry this over&rsquo; stays as written,&rdquo; noted the Wispr Flow team in a blog.</p>
+
+
+
+<p class="wp-block-paragraph">In the above example, we can see that Canto-2 attempts to solve a particular weakness in personalized speech recognition: how to use a user&rsquo;s vocabulary without letting it distort what the person actually said. That&rsquo;s (arguably) a meaningful technical distinction, particularly for developers, who regularly dictate unfamiliar product names, <a href="https://thenewstack.io/the-key-fundamentals-of-programming-you-should-know/" class="local-link">programming terminology</a>, file names and identifiers.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Although the disjointed nature of real world modes of speech is a thing that our brains naturally unscramble, asking a computer to think that way too requires more work.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Wispr has explained that &ldquo;most speech-to-text models&rdquo; learn from clean audio, which means people reading scripted sentences, typically into good microphones, often in quiet rooms. Real-world dictation obviously sounds somewhat different. It happens over background noise; it&#8217;s captured in offices or public spaces on laptop mics or smartphones, and people may restart and stagger their sentences halfway through. Although our brains naturally unscramble the disjointed nature of real-world speech, asking a computer to think that way requires more work.</p>
+
+
+
+<h2 id="h-hablas-espanol-computadora" class="wp-block-heading">&iquest;Hablas espa&ntilde;ol, computadora?</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Many Flow users don&#8217;t dictate in just one language. They move between two or three over a day, often within a single sentence,&rdquo; stated the company. &ldquo;Every language has its own sound-alikes. In Spanish, only an accent separates &lsquo;s&iacute;,&rsquo; meaning yes, from &lsquo;si,&rsquo; meaning if. Hindi speakers often switch to English mid-sentence. Canto-2 keeps up without being told.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">The Wispr Flow team has detailed their development process; they tested Canto-2 against leading speech-to-text models. On Wispr&rsquo;s own benchmark across 14 languages, including Spanish, French, Hindi, and Mandarin, it had the &ldquo;lowest average error rate of the group&rdquo; and made a third fewer errors than Canto-1, down from 9.9% to 6.3%.</p>
+
+
+
+<figure data-wp-context="{&quot;imageId&quot;:&quot;6b229f5d80163&quot;}" data-wp-interactive="core/image" data-wp-key="6b229f5d80163" class="wp-block-image size-full wp-lightbox-container"><img loading="lazy" decoding="async" width="763" height="361" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/4dae18f4-wis.png" alt="" class="wp-image-22846336"/><button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12">
+				<path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" />
+			</svg>
+		</button><figcaption class="wp-element-caption"><em>Click image to enlarge.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Competitors in this market include Aqua Voice (known for its speech recognition accuracy and coding functionality); Superwhisper (strong on local models and privacy); Willow Voice (said to be adept at contextual, polished dictation); Typeless (for its AI-enhanced everyday writing); and Monologue (a contender in the voice-first productivity tool space).</p>
+
+
+
+<h2 id="h-are-these-functions-already-on-your-computer" class="wp-block-heading">Are these functions already on your computer?</h2>
+
+
+
+<p class="wp-block-paragraph">But even with all these professionally finessed products in the neural speech-to-text model market, not everyone is convinced a productized service of this kind is necessary.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;There&#8217;s a market for ignorance, and these guys have found it. Users here hand over $15 a month because nobody told them the thing they&#8217;re paying for is already sitting on their computer.<strong><em>&rdquo;</em></strong></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Enterprise AI strategist and creator of design app <a href="https://davidsoden.com/#built" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Make It Pretty</a>, <a href="https://www.linkedin.com/in/davidtsoden/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">David Soden</a>, tells <em>The New Stack</em> that when he looks at Wispr Flow, he thinks, &ldquo;There&#8217;s a market for ignorance, and these guys have found it.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Users here hand over <a href="https://wisprflow.ai/pricing" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">$15 a month</a> because nobody told them the thing they&#8217;re paying for is already sitting on their computer. On Windows, you hit the Windows key plus H and start talking. On a Mac, dictation&#8217;s built right in; you just pick the key in Settings. I use it all day. I don&#8217;t even type anymore. It&#8217;s not a product; it&#8217;s a money grab,&rdquo; Soden proclaims. Wispr Flow&rsquo;s Pro plan costs $15 a month, or $12 a month billed annually, and a free tier includes limited dictation.</p>
+
+
+
+<p class="wp-block-paragraph">He advises users &mdash; if they feel the built-in stuff isn&#8217;t good enough &mdash; to install a local open-source speech model, which (in his view) is free and effective, and he explains that he has &ldquo;built it into half the software&rdquo; he writes every day.</p>
+
+
+
+<h2 id="h-the-ai-gold-rush-is-trying-to-sink-its-teeth-into-your-wallet" class="wp-block-heading">The AI gold rush is trying to sink its teeth into your wallet</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;What Wispr really sells is the cleanup, the punctuation and grammar. Claude does that in a heartbeat. Bolt the two together, throw a free Cloudflare tunnel on your home PC, and you&#8217;ve got your own Wispr on your phone too. You don&#8217;t need to be a developer. You just need to be able to say what you want. It&#8217;s not hard. Fine, training the model not to make up words is a smart fix. I&#8217;ll give them that. But this whole AI gold rush is full of shiny toys trying to sink their teeth into your wallet like vampires,&rdquo; Soden says.</p>
+
+
+
+<p class="wp-block-paragraph">He concludes that right now, it feels like every company wants to add an AI add-on tax on top of the AI you&#8217;re already paying for.&nbsp;</p>
+
+
+
+<h2 id="h-are-your-ears-better-than-canto-2" class="wp-block-heading">Are your ears better than Canto-2?</h2>
+
+
+
+<p class="wp-block-paragraph">Wispr invites users to take the <a href="https://listeningchallenge.wisprflow.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Wispr Flow listening challenge</a> to see if their own ears can match Canto-2&rsquo;s ability to filter out real-world background noise.</p>
+<p>The post <a href="https://thenewstack.io/wispr-canto-speech-recognition/">Why Wispr taught its AI the difference between &#8220;Carrie&#8221; and &#8220;carry&#8221;</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

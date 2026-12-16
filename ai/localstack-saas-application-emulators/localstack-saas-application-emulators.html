@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><title>AI coding agents keep hammering live APIs; LocalStack has a local fix</title>
+<meta name="author" content="Adrian Bridgwater"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/dcbc279a-ayush-kumar-1024x731.jpg">
+<link rel="canonical" href="https://thenewstack.io/localstack-saas-application-emulators/"></head><body><article><img width="1024" height="731" src="https://cdn.thenewstack.io/media/2026/12/dcbc279a-ayush-kumar-1024x731.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/dcbc279a-ayush-kumar-scaled.jpg" />
+<p class="wp-block-paragraph">LocalStack styles itself as a local cloud development specialist. A slightly tautological term, we can define local cloud in this sense as an approach that allows developers to build, test, and emulate cloud-based services on their own machines (or in isolated, sometimes sandboxed local environments), rather than relying on live cloud infrastructure services.</p>
+
+
+
+<p class="wp-block-paragraph">Last week, <a href="https://www.localstack.cloud/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">the Swiss company</a> introduced <a href="https://www.localstack.cloud/localstack-for-saas-applications" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">LocalStack for SaaS Applications</a>, a service that lets developers build and test application integrations locally without the delays, risks, or challenges of connecting to live <a href="https://thenewstack.io/why-most-apis-fail-in-ai-systems-and-how-to-fix-it/" class="local-link">application APIs</a>.</p>
+
+
+
+<h2 id="h-third-party-application-extensions" class="wp-block-heading">Third-party application extensions</h2>
+
+
+
+<p class="wp-block-paragraph">The new LocalStack product line is in public beta, and emulators for Stripe, Slack, Plaid, Xero, Resend, and Logo.dev are available to all LocalStack users. The application emulators extend LocalStack&#8217;s local cloud development platform, which emulates AWS and Snowflake (and, since October, Azure in public beta), to the third-party services that modern applications depend on.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;LocalStack for SaaS Applications brings the same local-first development experience that has transformed how our users validate cloud infrastructure behavior to the broader ecosystem of third-party applications.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Similar to the cloud infrastructure services from hyperscalers such as AWS and Azure that we have emulated for years, reliably testing integrations with third-party applications has traditionally required access to live services,&rdquo; said <a href="https://www.linkedin.com/in/whummer/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Waldemar Hummer</a>, co-founder and CTO of LocalStack. &ldquo;LocalStack for SaaS Applications brings the same local-first development experience that has transformed how our users validate cloud infrastructure behavior to the broader ecosystem of third-party applications.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Hummer mentions Azure support for years, but (as noted above) Microsoft&rsquo;s hyperscaler only reached public beta this October, following an earlier alpha. Notwithstanding, he has called this product development &ldquo;a natural extension&rdquo; of the role that LocalStack plays for its users, particularly as its community increasingly adopts AI agents that need isolated, reproducible environments to independently build, validate and ship applications to the cloud.</p>
+
+
+
+<h2 id="h-why-apis-have-delays-risks-amp-challenges-nbsp" class="wp-block-heading">Why APIs have delays, risks &amp; challenges&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">Why the fuss about API shortcomings, especially when <a href="https://thenewstack.io/what-is-api-sprawl-and-why-is-it-important/" class="local-link">API sprawl</a> is a known issue, and vendors such as Google Cloud with Apigee, Salesforce&rsquo;s MuleSoft Anypoint Platform, Kong, Postman, SmartBear, and others have been working to address it?</p>
+
+
+
+<p class="wp-block-paragraph">Because (and this is not an exhaustive list) API testing can introduce delays through rate limiting, network latency, and testing bottlenecks, particularly when multiple coding agents generate and validate code simultaneously. Security risks include accidental data leaks and exposed user credentials. Other challenges include unpredictable application states, unreliable shared sandboxes, and difficulty reproducing specific test scenarios consistently.</p>
+
+
+
+<p class="wp-block-paragraph">It&rsquo;s worth noting that LocalStack is not eliminating API testing. It is changing the endpoint against which developers test &mdash; the system still makes API calls, but to a local emulator rather than the live SaaS provider.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;LocalStack&rsquo;s move into SaaS application emulation is a natural next step in the evolution of local-first development, particularly as enterprises accelerate the adoption of AI-driven software development,&rdquo; said <a href="https://www.linkedin.com/in/paulnashawaty/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Paul Nashawaty</a>, practice lead and principal analyst at <a href="https://www.efficientlyconnected.com/eci-research/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ECI Research</a>.</p>
+
+
+
+<p class="wp-block-paragraph">According to Nashawaty, what makes this announcement interesting is that LocalStack is extending infrastructure emulation beyond cloud platforms and into the SaaS services that applications depend on.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;By providing local emulators for services like <a href="https://stripe.com/gb" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Stripe</a>, <a href="https://slack.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Slack</a>, <a href="https://plaid.com/en-gb/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Plaid</a> and <a href="https://www.xero.com/uk/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Xero</a>, LocalStack gives developers and AI agents a more controlled way to validate application behavior, reduce external dependencies and catch integration issues earlier in the development cycle. </p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Ultimately, faster code generation only creates business value when teams can validate, secure, and reliably release what those agents produce. As agentic development matures, local emulation, deterministic testing and security isolation will become increasingly important components of the modern AppDev platform,&rdquo; added Nashawaty.</p>
+
+
+
+<h2 id="h-why-shared-sandboxes-are-not-child-s-play" class="wp-block-heading">Why shared sandboxes are not child&#8217;s play</h2>
+
+
+
+<p class="wp-block-paragraph">Use cases include developer sandboxes on local infrastructure to test code updates on demand, whether coding manually or via prompts to their coding agent. According to LocalStack, software teams typically validate integrations in shared sandbox environments that connect to live third-party APIs, which often leads to delays, imposes rate limits, and increases the risk of leaked credentials.&nbsp;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Traditional sandboxes also provide limited control over application state and behavior, making it difficult to reproduce complex business scenarios such as a specific sequence of historical billing transactions, payment lifecycle events, API failures or rate limiting.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Traditional sandboxes also provide limited control over application state and behavior, making it difficult to reproduce complex business scenarios such as a specific sequence of historical billing transactions, payment lifecycle events, API failures or rate limiting. As agentic AI workflows increase the volume of code, these challenges slow down velocity and increase the risk of failures in production,&rdquo; noted the company in a statement.</p>
+
+
+
+<p class="wp-block-paragraph">With LocalStack for SaaS Applications, the company says software developers and AI agents can emulate third-party applications on local infrastructure as single-tenant, on-demand sandboxes that provide instant integration validation without the delays, risks, or challenges of connecting to a live API. </p>
+
+
+
+<p class="wp-block-paragraph">This experience lets developers and AI agents simulate specific business scenarios in controlled, repeatable environments, unlocking more comprehensive test coverage and validation of business-critical application logic that is hard to achieve in traditional development sandboxes.</p>
+
+
+
+<h2 id="h-what-does-a-localstack-customer-say" class="wp-block-heading">What does a LocalStack customer say?</h2>
+
+
+
+<p class="wp-block-paragraph">Chief cloud architect and chief security officer at cloud-based payment platform company <a href="https://www.paynetworx.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">PayNetWorx</a>, <a href="https://www.linkedin.com/in/john-m-calhoun/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">John Calhoun</a>, features in a <a href="https://www.localstack.cloud/customer-stories/paynetworx" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">LocalStack customer story</a> to explain why he&rsquo;s a fan.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;LocalStack allows us to move away from costly shared test environments to local environments where developers can experiment freely and test aggressively without stepping on each other,&rdquo; confirmed Calhoun.</p>
+
+
+
+<p class="wp-block-paragraph">By bringing third-party SaaS emulation onto local machines, LocalStack wants to offer a practical alternative to brittle shared sandboxes and live API bottlenecks. If that means software engineers (who may already consider themselves cloud-native converts) have to weigh high-fidelity controls against a trade-off on the scale of real cloud environments, then so be it.</p>
+<p>The post <a href="https://thenewstack.io/localstack-saas-application-emulators/">AI coding agents keep hammering live APIs; LocalStack has a local fix</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

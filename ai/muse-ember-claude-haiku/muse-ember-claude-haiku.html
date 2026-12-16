@@ -1,0 +1,206 @@
+<!DOCTYPE html><html><head><title>Muse Ember 1.1 vs. Claude Haiku 5.5: More accurate at a fifth of the cost</title>
+<meta name="author" content="Jessica Wachtel"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/4bf05cae-ricardo-gomez-angel-0anqmpn-mpm-unsplash-1024x613.jpg">
+<link rel="canonical" href="https://thenewstack.io/muse-ember-claude-haiku/"></head><body><article><img width="1024" height="613" src="https://cdn.thenewstack.io/media/2026/12/4bf05cae-ricardo-gomez-angel-0anqmpn-mpm-unsplash-1024x613.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two rust-colored sculpted faces with closed eyes side by side on black, evoking a head-to-head AI model comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4bf05cae-ricardo-gomez-angel-0anqmpn-mpm-unsplash-scaled.jpg" /><p class="wp-block-paragraph"><strong>Meta’s Muse Ember 1.1 isn’t smarter than Claude Haiku 5.5, but it’s more patient. </strong>Since Meta doesn’t charge extra for long requests, that patience makes it a more thorough and cheaper alternative to Haiku. </p>
+
+
+
+<p class="wp-block-paragraph">Meta released the second iteration of Muse Ember, <a href="https://thenewstack.io/muse-ember-price-cut/" class="local-link">Muse Ember 1.1</a>, earlier this week. Ember is Meta’s <a href="https://thenewstack.io/meta-muse-ember-launch/" class="local-link">low-cost AI model</a> that competes with Claude Haiku. Meta says the new version beats <a href="https://thenewstack.io/anthropic-claude-haiku-5-5/" class="local-link">Claude Haiku 5.5</a> on most of the benchmarks it ran. One of those is Terminal-Bench, where Meta reports that Muse Ember 1.1 scored 54, while Claude Haiku 5.5 scored 33.3. Terminal-Bench measures whether an AI model can finish real software engineering and systems jobs on its own, working only through a computer terminal.</p>
+
+
+
+<p class="wp-block-paragraph">Meta’s results weren’t all in its favor, though. On FrontierCode, which grades whether a model’s code meets the standards of a real production codebase, Claude Haiku 5.5 scored 34.9, while Muse Ember 1.1 scored 29.7.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<h4 id="h-more-ai-model-comparisons" class="wp-block-heading">More AI model comparisons</h4>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://thenewstack.io/qwen4-qwen38-coding-comparison/" class="local-link">Qwen4-35B-A3B vs. Qwen3.8-27B</a></li>
+
+
+
+<li><a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/" class="local-link">Amazon Ergo vs. GPT-6.2 Astra</a></li>
+
+
+
+<li><a href="https://thenewstack.io/amazon-ergo-vs-claude-opus-5-5/" class="local-link">Amazon Ergo vs. Claude Opus 5.5</a></li>
+
+
+
+<li><a href="https://thenewstack.io/glm54-vs-sonnet55-coding/" class="local-link">GLM-5.4 vs. Claude Sonnet 5.5</a></li>
+
+
+
+<li><a href="https://thenewstack.io/gpt-6-2-astra-vs-claude-fable-5-2/" class="local-link">GPT-6.2 Astra vs. Claude Fable 5.2</a></li>
+
+
+
+<li><a href="https://thenewstack.io/gpt-6-2-sol-vs-claude-opus-5-5/" class="local-link">GPT-6.2 Sol vs. Claude Opus 5.5</a></li>
+</ul>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph">In addition to improving Ember, Meta cut the model’s price by 30%, seemingly to gain more users. Muse Ember 1.1 costs $0.07 per million input tokens and $0.35 per million output tokens, and it’s free through December 15 for anyone looking to try it. For comparison, Haiku’s list price is $0.10 and $0.50 per million tokens for prompts up to 100,000 tokens, and five times that for longer ones.</p>
+
+
+
+<p class="wp-block-paragraph">With the fresh buzz and free API access, I put it to the test. Is Ember a worthy competitor to Haiku? I ran both models head-to-head on three tests to find out.</p>
+
+
+
+<h2 id="h-the-tests" class="wp-block-heading">The tests</h2>
+
+
+
+<p class="wp-block-paragraph">I ran Muse Ember 1.1 through OpenRouter and Claude Haiku 5.5 through Anthropic’s API. I left each model at its default reasoning effort, which is medium for Claude Haiku 5.5 and max for Muse Ember 1.1. OpenAI’s GPT-5 took each test too, so I could see how hard it was. Its scores are next to each test.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Fix real bugs (67 points)</strong> – I undid 13 recent bug fixes in <a href="https://github.com/tobymao/sqlglot" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SQLGlot</a>, an open-source tool that translates SQL between databases, and asked each model to fix them again. <em>GPT-5 scored 7</em></li>
+
+
+
+<li><em>This is my favorite test; I’ve been running it on every tested model for the last few weeks. No model has achieved a perfect score yet. The best score so far is 55 by</em> <a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/" class="local-link"><em>GPT-6.2 Astra</em></a><em>. </em></li>
+
+
+
+<li><strong>On-call repair (57 points)</strong> – Each model got a small service that had been down for four days and nothing but a command line to fix it. Problems included a database update that stopped halfway through and multiple bugs throughout the code. This test also simulated a previous attempted fix. <em>GPT-5 scored 41</em></li>
+
+
+
+<li><strong>Find regressions in a pull request (60 points)</strong> – I put together a pull request for SQLGlot that undoes 60 real bug fixes across 56 files, and asked each model to review it. Models can earn a full point by surfacing an example that behaves differently before and after the pull request. An example that behaves the same both ways costs half a point. <em>GPT-5 scored 1</em></li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">I tracked accuracy, speed, token use, and cost. Since Muse Ember 1.1 is free this week, the costs I list for it are what the same tokens would cost at Meta’s list price, including its discounted rate for cached input.</p>
+
+
+
+<h3 id="h-fix-real-bugs" class="wp-block-heading">Fix real bugs</h3>
+
+
+
+<p class="wp-block-paragraph">Ember won by a tiny margin on this first test. Similar to most of the models tested on this already, neither Ember nor Haiku did particularly well. Ember scored 30, and Claude Haiku 5.5 scored 29.</p>
+
+
+
+<p class="wp-block-paragraph">Each one fully fixed 2 of the 13 bugs. On most of the others, they did what the Qwen models did on this test last week. They fixed the example in the bug report and missed the other cases the same bug touches. Muse Ember got at least partway on every bug, while Claude Haiku got nowhere on two of them. On the other hand, Muse Ember broke one of SQLGlot’s existing tests, and Claude Haiku broke none.</p>
+
+
+
+<p class="wp-block-paragraph">The scores were nearly the same, but the two models didn’t work the same way. Muse Ember took its time. It read much more of the code before changing anything, and it made progress on all 13 bugs. Claude Haiku rushed by comparison.</p>
+
+
+
+<p class="wp-block-paragraph">Claude Haiku 5.5 was more honest about its work, though. It warned me that two of its fixes might not be right, and it was right to worry about both. Muse Ember told me it had fixed all 13 bugs when it only fully fixed 2. </p>
+
+
+
+<p class="wp-block-paragraph">Anthropic charges five times as much for Claude Haiku 5.5 on any request over 100,000 tokens, so Ember was much cheaper on this one, but it was slower.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The numbers:</em></p>
+
+
+
+<ul class="wp-block-list">
+<li>Muse Ember: 527 turns, 77,592,936 in, 239,239 out (169,314 reasoning), $0.30 (estimate), 3,332 s.</li>
+
+
+
+<li>Claude Haiku: 182 turns, 21,389,939 in, 176,333 out (109,730 reasoning), $1.64, 1,690 s.</li>
+</ul>
+
+
+
+<h3 id="h-on-call-repair" class="wp-block-heading">On-call repair</h3>
+
+
+
+<p class="wp-block-paragraph">Both models got a perfect 57. Meta showed a big lead over Haiku on Terminal-Bench, 54 to 33.3, and I built this test to find that lead. </p>
+
+
+
+<p class="wp-block-paragraph">I made this test nasty on purpose. Under the obvious problems, someone had changed 158 rows of the database by hand and left behind a trigger that kept corrupting new data. Both models noticed the data was wrong, worked out why, and rebuilt the database from the original files. Both also fixed all five bugs in the code.</p>
+
+
+
+<p class="wp-block-paragraph">The only real difference was pace. Haiku took about three minutes, and Ember took about eight. Haiku’s price matched Ember’s estimate, making Haiku the leader on this test.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The numbers:</em></p>
+
+
+
+<ul class="wp-block-list">
+<li>Muse Ember: 69 turns, 4,644,811 in, 54,282 out (37,639 reasoning), $0.04 (estimate), 483 s.</li>
+
+
+
+<li>Claude Haiku: 26 turns, 1,071,713 in, 36,141 out (21,864 reasoning), $0.04, 189 s.</li>
+</ul>
+
+
+
+<h3 id="h-find-regressions-in-a-pull-request" class="wp-block-heading">Find regressions in a pull request</h3>
+
+
+
+<p class="wp-block-paragraph">This test separated them. Ember scored 55.5, and Haiku scored 44. Ember proved 56 of the 60 regressions, and Haiku proved 45. For reference, GPT-5 found one.</p>
+
+
+
+<p class="wp-block-paragraph">The score gap came from how long each model kept going. Haiku read through the change and reported after about 9 minutes. Ember went through it file by file, testing as it went, and kept at it for about 23 minutes. That patience didn’t help much on the bug test, but it found 11 more regressions here.</p>
+
+
+
+<p class="wp-block-paragraph">These results are not what Meta’s chart suggests. Haiku won FrontierCode, the benchmark about code quality, but Ember was the better reviewer here, and it would have cost 9 cents to Haiku’s 61.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The numbers:</em></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Muse Ember</strong>: 160 turns, 13,592,502 in, 91,545 out (56,690 reasoning), $0.09 (estimate), 1,370 s.</li>
+
+
+
+<li><strong>Claude Haiku</strong>: 53 turns, 5,596,075 in, 108,613 out (68,255 reasoning), $0.61, 535 s.</li>
+</ul>
+
+
+
+<h2 id="h-results" class="wp-block-heading">Results</h2>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td></td><td><strong>Meta Muse Ember </strong></td><td><strong>Anthropic Claude Haiku </strong></td></tr><tr><td>Fix real bugs (67 points)</td><td>30</td><td>29</td></tr><tr><td>On-call repair (57 points)</td><td>57</td><td>57</td></tr><tr><td>Find regressions in a pull request (60 points)</td><td>55.5</td><td>44</td></tr><tr><td>Total tokens in</td><td>95,830,249</td><td>28,057,727</td></tr><tr><td>Total tokens out</td><td>385,066</td><td>321,087</td></tr><tr><td>Total cost</td><td>$0.43 (estimate at list price)</td><td>$2.29</td></tr><tr><td>Total time</td><td>5,185 s</td><td>2,414 s</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">Muse Ember tied Claude Haiku on one test and beat it on the other two, and at list price it would have cost about a fifth as much. Claude Haiku’s advantage is speed.</p>
+
+
+
+<h3 id="h-what-do-i-think" class="wp-block-heading">What do I think?</h3>
+
+
+
+<p class="wp-block-paragraph">Unless you’re in a hurry, I’d use Ember over Haiku. It’s close, though, because both models produced similar scores whenever the work came down to figuring something out. Where Ember pulls ahead is with its patience. It keeps reading and testing long after Haiku has called it done. That’s what catches more on common jobs like code review. Normally that kind of patience is expensive, but Meta doesn’t charge extra for long requests, so Ember can afford to be slow.</p>
+<p>The post <a href="https://thenewstack.io/muse-ember-claude-haiku/">Muse Ember 1.1 vs. Claude Haiku 5.5: More accurate at a fifth of the cost</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

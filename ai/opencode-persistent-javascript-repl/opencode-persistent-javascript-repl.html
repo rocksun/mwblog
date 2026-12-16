@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><title>OpenCode wants to stop AI coding agents from rewriting the same code over and over</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/5fa34357-alexander-mils-wmyekb1-xq4-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/opencode-persistent-javascript-repl/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5fa34357-alexander-mils-wmyekb1-xq4-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Indication of repetition" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5fa34357-alexander-mils-wmyekb1-xq4-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>An AI coding agent working through a stubborn bug can end up writing the same JavaScript helper </strong>several times during a debugging session. Anomaly, the company behind the popular open source coding agent OpenCode, is experimenting with a way for agents to write that function once and call it whenever they need it throughout the conversation.</p>
+
+
+
+<p class="wp-block-paragraph">The experiment builds on Psychoscript, a JavaScript interpreter that Anomaly spun out of OpenCode late last month and released as a standalone open source project.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;initially when we decided to spin out psychoscript from opencode we thought it was just a fun thing to do.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;initially when we decided to spin out psychoscript from opencode we thought it was just a fun thing to do,&#8221; OpenCode co-creator <a href="https://thdxr.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dax Raad</a> <a href="https://x.com/thdxr/status/2132273623981285536" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">wrote on X on Sunday</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Raad, who <a href="https://thenewstack.io/opencode-browse-rust-rewrite/" class="local-link">recently rebuilt OpenCode&#8217;s browser tool in Rust and dropped its Node runtime for an embedded JavaScript engine</a>, explained in a <a href="https://x.com/thdxr/status/2131043007960928320" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dec. 10 post</a> that improvements to Psychoscript&#8217;s snapshot and resume capabilities let the team give OpenCode a read-eval-print loop (REPL).</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;we&#8217;ve seen it use this to write a helper function once and then continue to use it across turns.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;we&#8217;ve seen it use this to write a helper function once and then continue to use it across turns,&#8221; he wrote. Developers can ask OpenCode to enable the experimental feature, according to Raad.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI&#8217;s Codex CLI already offers a feature-gated JavaScript REPL that keeps a Node.js kernel running across tool calls. OpenCode&#8217;s bytecode virtual machine can serialize execution state and restore it in a separate process.</p>
+
+
+
+<h2 id="h-reusing-code-across-turns" class="wp-block-heading">Reusing code across turns</h2>
+
+
+
+<p class="wp-block-paragraph">When Anomaly detailed its <a href="https://thenewstack.io/opencode-2-shared-service/" class="local-link">architectural overhaul of OpenCode 2.0 in October</a>, one addition was Code Mode, which lets models write JavaScript to orchestrate calls to existing tools. Until now, the code an agent generated for those calls had a limited lifespan.</p>
+
+
+
+<p class="wp-block-paragraph">Reusing a 500-token helper function could save nearly 500 output tokens each time the model would otherwise regenerate it. The original definition remains in the conversation history, and OpenCode already supports filtering tool outputs through Code Mode.</p>
+
+
+
+<p class="wp-block-paragraph">Anomaly hasn&#8217;t published figures showing whether the experimental REPL reduces inference costs or improves task completion rates.</p>
+
+
+
+<h2 id="h-a-sandboxed-javascript-interpreter" class="wp-block-heading">A sandboxed JavaScript interpreter</h2>
+
+
+
+<p class="wp-block-paragraph">Developers building their own agent harnesses can also use <a href="https://github.com/anomalyco/psychoscript" target="_blank" rel="noreferrer noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Psychoscript independently of OpenCode</a>. The interpreter compiles JavaScript into bytecode and executes it inside a virtual machine without direct access to system resources.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Harness developers expose individual host functions to the interpreter, letting agents combine existing tools into new functions within the permissions the developer has granted.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Harness developers expose individual host functions to the interpreter, letting agents combine existing tools into new functions within the permissions the developer has granted.</p>
+
+
+
+<h2 id="h-cutting-the-token-bill" class="wp-block-heading">Cutting the token bill</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/minimax-harness-token-benchmark/" class="local-link">MiniMax recently ran the same 230 tasks through eight agent harnesses</a> and found that its M4 model consumed nearly three times as many tokens in Claude Code (48.23 million) as it did in pi (17.35 million).</p>
+
+
+
+<p class="wp-block-paragraph">Since OpenCode already supports filtering tool outputs through Code Mode, any additional token savings from the REPL would depend in part on how often agents reuse their functions. The original function definitions remain in the conversation history, and Anomaly hasn&#8217;t published data on inference costs or task completion rates.</p>
+
+
+
+<h2 id="h-snapshots-break-on-upgrade" class="wp-block-heading">Snapshots break on upgrade</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://github.com/anomalyco/psychoscript" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Psychoscript&#8217;s snapshot format</a> ties execution state to a hash of the interpreter&#8217;s build. An incompatible runtime upgrade triggers a <code>SnapshotError</code>, even if the original JavaScript remains valid.</p>
+
+
+
+<p class="wp-block-paragraph">A <a href="https://github.com/anomalyco/opencode/issues/69260" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dec. 8 GitHub issue</a> identified code paths that could delete recoverable REPL state after a failed restore.</p>
+<p>The post <a href="https://thenewstack.io/opencode-persistent-javascript-repl/">OpenCode wants to stop AI coding agents from rewriting the same code over and over</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

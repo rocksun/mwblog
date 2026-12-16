@@ -1,0 +1,217 @@
+<!DOCTYPE html><html><head><title>You deleted the document. Why is your RAG assistant still quoting it?</title>
+<meta name="author" content="Sharath Chandra Kampili"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash-1024x640.jpg">
+<link rel="canonical" href="https://thenewstack.io/rag-failures-database-problems/"></head><body><article><img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Distorted monochrome halftone graphic with fractured vertical stripes, representing stale or deleted records lingering in AI retrieval pipelines." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash.jpg" />
+<p class="wp-block-paragraph">When a RAG assistant gives a <a href="https://thenewstack.io/rag-retrieval-scaling-architecture/" data-type="link" data-id="https://thenewstack.io/rag-retrieval-scaling-architecture/" class="local-link">confident, wrong answer</a>, the first instinct is to blame the model. Teams swap in a bigger one, rewrite the prompt, or try a new embedding model. Sometimes that helps. More often, the answer was wrong because the system retrieved the wrong evidence, and it retrieved the wrong evidence because the underlying data was stale, out of sync, or visible to the wrong person.</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve spent 16 years running production databases, first as an Oracle DBA and later helping enterprises move mission-critical workloads to the cloud and to distributed SQL. When I look at a RAG pipeline, I see something very familiar. RAG takes a source of truth and produces a pile of derived copies: chunks, embeddings, metadata, summaries, and cached answers. Every database engineer knows what happens when derived copies drift from their source. We just stopped calling it a database problem because the copies live in a vector index.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Most retrieval-augmented generation failures in production are not model failures. They are the oldest problems in data engineering: freshness, deletes, permissions, and consistency.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The security community has noticed too. The 2025 OWASP Top 10 for LLM Applications added a new category, LLM08: <a href="https://thenewstack.io/enterprise-rag-permission-assembly/" data-type="link" data-id="https://thenewstack.io/enterprise-rag-permission-assembly/" class="local-link">Vector and Embedding Weaknesses</a>, which covers unauthorized access and data leakage through embedding stores. That&#8217;s a database risk showing up on an AI list.</p>
+
+
+
+<p class="wp-block-paragraph">Here are the five failures I see most often, the database concept each one maps to, and what to do about it.</p>
+
+
+
+<h2 id="h-failure-1-stale-answers-are-replication-lag" class="wp-block-heading">Failure 1: Stale answers are replication lag</h2>
+
+
+
+<p class="wp-block-paragraph">A policy document changes on Monday. The source system has the new version right away. The vector index still holds last quarter&#8217;s chunks because the re-embedding job runs weekly, failed silently on Tuesday, or only picks up new files and never updated ones. The assistant cites the old policy in the same fluent tone it uses for everything else, and nobody notices until a customer does.</p>
+
+
+
+<p class="wp-block-paragraph">Treat the vector index exactly like a read replica, because that&#8217;s what it is. A replica with unknown lag is a replica you can&#8217;t trust. So measure it, bound it, and alert on it.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Capture changes at the source with <a href="https://thenewstack.io/spark-4-2-ai-workloads/" data-type="link" data-id="https://thenewstack.io/spark-4-2-ai-workloads/" class="local-link">change data capture</a> (CDC) instead of a nightly crawl, so updates flow in within seconds or minutes.</li>
+
+
+
+<li>Store the source row&#8217;s ID and last-modified timestamp next to every embedding.</li>
+
+
+
+<li>Track &#8220;index lag&#8221; as a real metric: the gap between the newest change in the source and the newest change reflected in the index. Put it on a dashboard and page someone when it crosses your limit.</li>
+
+
+
+<li>At query time, drop any chunk whose stored version is older than the current source version.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">None of this is new. It&#8217;s how we&#8217;ve run replicas for decades. The only new part is remembering that an embedding is a replica too.</p>
+
+
+
+<h2 class="wp-block-heading">Failure 2: Deleted data that keeps answering is broken referential integrity</h2>
+
+
+
+<p class="wp-block-paragraph">A customer exercises their right to be forgotten, or legal deletes a document under a retention policy. The row disappears from the source database. Its embeddings don&#8217;t. They are still in the index, still semantically relevant and still ranking well. Your assistant is now quoting content that, legally, should no longer exist.</p>
+
+
+
+<p class="wp-block-paragraph">In a relational database, we would never let a child row outlive its parent. We&#8217;d use a foreign key with a cascading delete. Chunks need the same rule. Every chunk carries the primary key of the record it came from, and deleting the source must remove its chunks from the index within a defined time, the same way you&#8217;d define an SLA for any other downstream copy.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Most teams only test for what should come back. The expensive bugs live in what shouldn&#8217;t.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Then test it. A good retrieval test suite includes forbidden evidence: queries whose correct answer is &#8220;nothing,&#8221; because the only matching documents were deleted or restricted. If those queries ever return a result, your delete pipeline is broken. Most teams only test for what should come back. The expensive bugs live in what shouldn&#8217;t.</p>
+
+
+
+<h2 class="wp-block-heading">Failure 3: The permission leak is an authorization problem</h2>
+
+
+
+<p class="wp-block-paragraph">The most serious RAG incident I hear about <a href="https://thenewstack.io/rag-pipeline-hybrid-search/" data-type="link" data-id="https://thenewstack.io/rag-pipeline-hybrid-search/" class="local-link">isn&#8217;t a hallucination</a>. It&#8217;s an assistant that retrieved a document the user was never allowed to see, because access control lived in the application UI and the retrieval layer knew nothing about it. An HR policy draft, a board deck, another customer&#8217;s ticket. The model didn&#8217;t make anything up. It faithfully summarized something it should never have been handed.</p>
+
+
+
+<p class="wp-block-paragraph">Databases solved this long ago, and the fix is to push authorization down into the query. Store access labels (tenant, department, clearance) with each chunk, and apply them in the same query that does the similarity search, using the identity of the person asking. If your database supports row-level security, use it so the engine enforces the rule rather than relying on every developer to remember to add a filter.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The model didn&#8217;t make anything up. It faithfully summarized something it should never have been handed.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s a subtle trap here. Many vector indexes find the nearest neighbors first and apply filters afterward. If a user can see only 10% of the corpus, filtering the top 40 results may leave you with four, or none. The model then gets two weak chunks and fills the gaps with guesses. The pgvector docs describe exactly this &#8220;overfiltering&#8221; problem, and version 0.8.0 added iterative index scans that keep searching until enough rows pass the filter. Whatever engine you use, check how it handles filtered search, because that&#8217;s where recall and security meet.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+-- Permission-aware retrieval in PostgreSQL with pgvector
+SET hnsw.iterative_scan = relaxed_order;
+
+
+SELECT chunk_id, content
+FROM doc_chunks
+WHERE tenant_id = $1
+  AND access_level &amp;lt;= $2
+  AND is_current
+ORDER BY embedding &amp;lt;=&gt; $3
+LIMIT 8;
+</pre></div>
+
+
+<h2 class="wp-block-heading">Failure 4: Two systems with no transaction is a consistency problem</h2>
+
+
+
+<p class="wp-block-paragraph">Many RAG stacks keep business data in one database and vectors in another. Every update becomes a write to two systems with no transaction across them. The source write succeeds, the index write times out, and now the two disagree with nothing in place to notice, let alone fix it. This is the classic dual-write problem, and it doesn&#8217;t go away just because one system stores vectors.</p>
+
+
+
+<p class="wp-block-paragraph">You have three honest options:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Keep vectors in the same database as the source data, so a single transaction covers both. This is the simplest option and often good enough at moderate scale.</li>
+
+
+
+<li>Use the transactional outbox pattern. Write the business change and an &#8220;index this&#8221; event to an outbox table in the same transaction, then let a relay or a CDC tool such as Debezium apply the event to the vector store. The event exists only if the business write committed, and it can always be replayed.</li>
+
+
+
+<li>Accept eventual consistency on purpose. Measure the gap, and run a reconciliation job that compares source and index on a schedule and repairs differences.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">The option that doesn&#8217;t work is pretending two independent API calls are atomic. Pick a consistency model deliberately, write it down, and make it visible on a dashboard.</p>
+
+
+
+<h2 class="wp-block-heading">Failure 5: The index nobody can rebuild is an untested backup</h2>
+
+
+
+<p class="wp-block-paragraph">Embedding models get upgraded, and when they do, old and new vectors live in different spaces. Comparing a vector from one model with a vector from another produces a mathematically valid but semantically meaningless similarity score. Mix them in one index and retrieval quality quietly decays. Teams that can&#8217;t rebuild their index from source in a known amount of time end up stuck on an old model, or worse, unable to recover from a corrupted index.</p>
+
+
+
+<p class="wp-block-paragraph">This is a backup-and-restore problem. Treat the index as disposable and rebuildable, never as the system of record.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Record which model and version produced every vector, and refuse to mix versions in one index.</li>
+
+
+
+<li>Keep the original chunk text next to the vector so you can re-embed without re-parsing every source document.</li>
+
+
+
+<li>Migrate the way you&#8217;d migrate a database: build the new index alongside the old one, run your retrieval tests against both, then switch traffic and keep the old index for rollback.</li>
+
+
+
+<li>Time a full rebuild regularly. A rebuild you&#8217;ve never timed is a restore you&#8217;ve never tested.</li>
+</ol>
+
+
+
+<h2 class="wp-block-heading">What to do on Monday</h2>
+
+
+
+<p class="wp-block-paragraph">You don&#8217;t need a new platform to fix most of this. You need to apply database discipline to the retrieval layer. Here&#8217;s the checklist I give teams:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Name the source of truth for every corpus, and treat the vector index as a derived replica.</li>
+
+
+
+<li>Measure index lag as a real metric, with an alert.</li>
+
+
+
+<li>Put the source primary key on every chunk, propagate deletes, and test that deleted content no longer comes back.</li>
+
+
+
+<li>Enforce permissions inside the retrieval query, using the identity of the person asking.</li>
+
+
+
+<li>Choose a consistency model on purpose: same database, transactional outbox, or measured eventual consistency.</li>
+
+
+
+<li>Version your embeddings, keep the source text, and time a full rebuild.</li>
+
+
+
+<li>Test retrieval separately from generation, including queries whose correct answer is &#8220;nothing.&#8221;</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Models will keep getting better, and that&#8217;s good news. But a better model reading stale, leaked, or half-written evidence still gives you a wrong answer, just a more convincing one. The teams that get RAG into production, and keep it there, stop treating retrieval as a prompt problem and start treating it as what it is: a database problem.</p>
+<p>The post <a href="https://thenewstack.io/rag-failures-database-problems/">You deleted the document. Why is your RAG assistant still quoting it?</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

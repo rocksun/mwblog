@@ -1,0 +1,631 @@
+<!DOCTYPE html><html><head><title>Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3</title>
+<meta name="author" content="Peter Barnett"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D green and black digital waveform surging into sharp peaks, illustrating zero-shot time series forecasting." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>On July 22, hourly electricity demand on the Texas grid</strong> <a href="https://www.eia.gov/todayinenergy/detail.php?id=67906" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">hit a record 91.1 GW</a>. By then, the window to prepare for that evening&rsquo;s peak had already narrowed. The useful forecast would have come a day earlier, when operators could still act on it. So how close can a model get to predicting when demand will peak, and how high it will go using just three days of hourly readings?</p>
+
+
+
+<p class="wp-block-paragraph">Classic forecasting can mean fitting and maintaining a model for every series, which breaks down when you have hundreds or thousands. <a href="https://thenewstack.io/google-timesfm-3-multivariate-forecasting/" data-type="link" data-id="https://thenewstack.io/google-timesfm-3-multivariate-forecasting/" class="local-link">Time series foundation models</a> change this by forecasting on <a href="https://www.influxdata.com/learn/what-is-time-series-data-and-analysis/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">time series data</a> they have never seen before, with no training step required. Chronos-2, Amazon&#8217;s open-source time series model, provides a series&#8217; recent history and returns a probabilistic forecast, with no training on your data.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Time series foundation models change this by forecasting on time series data they have never seen before, with no training step required.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In this tutorial, you&#8217;ll pull real ERCOT electricity demand from the US Energy Information Administration every hour and store it in a <a href="https://www.influxdata.com/learn/what-is-time-series-database/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">time series database</a>. Then you&#8217;ll forecast the next 24 hours with Chronos-2, chart real data against the forecast, and see how the model did on the record day. Everything runs inside InfluxDB 3.</p>
+
+
+
+<p class="wp-block-paragraph">You&#8217;ll learn how to:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Run <a href="https://thenewstack.io/how-a-python-processing-engine-speeds-time-series-data-processing/" data-type="link" data-id="https://thenewstack.io/how-a-python-processing-engine-speeds-time-series-data-processing/" class="local-link">InfluxDB 3</a> and InfluxDB 3 Explorer with Docker Compose</li>
+
+
+
+<li>Write a scheduled Processing Engine plugin that ingests data directly from an API</li>
+
+
+
+<li>Add zero-shot forecasting with the official Chronos-2 plugin</li>
+</ul>
+
+
+
+<h2 id="h-what-are-time-series-foundation-models" class="wp-block-heading">What are time series foundation models?</h2>
+
+
+
+<p class="wp-block-paragraph">Time series foundation models are pretrained on massive collections of real and synthetic <a href="https://thenewstack.io/influxdata-ceo-evan-kaplan-interview/" data-type="link" data-id="https://thenewstack.io/influxdata-ceo-evan-kaplan-interview/" class="local-link">time series data</a>, the way LLMs are pretrained on text. They work zero-shot: hand the model a series&#8217; history, and it returns a forecast.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">There is no per-series training, tuning, or retraining pipeline. One model serves many series and gives useful forecasts from short histories. The output is probabilistic, so you get quantiles you can turn into prediction intervals. All of this means far less ML operations work. However, they are not magic; check forecasts against simple baselines on your own data before relying on them in production.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;There is no per-series training, tuning, or retraining pipeline. One model serves many series and gives useful forecasts from short histories.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.amazon.science/blog/introducing-chronos-2-from-univariate-to-universal-forecasting" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Chronos-2</a> is Amazon&#8217;s time series foundation model, released by the Amazon Sciences team. It is a 120M-parameter encoder-only model that handles univariate, multivariate, and covariate forecasting. It returns quantile forecasts, so you get a median plus a range of likely outcomes, and accepts up to 8,192 context tokens. It is Apache 2.0 licensed and runs on CPU, so you don&#8217;t need a GPU for lighter workloads. InfluxData ships an official Chronos forecasting plugin for the <a href="https://docs.influxdata.com/influxdb3/enterprise/plugins/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB 3 Processing Engine</a>, which is what we&#8217;ll use in this tutorial.</p>
+
+
+
+<h2 class="wp-block-heading">Getting started</h2>
+
+
+
+<p class="wp-block-paragraph">Two Processing Engine triggers do all the work. One fetches the latest ERCOT demand every hour; the other forecasts the next 24 hours every 6 hours. <a href="https://docs.influxdata.com/influxdb3/explorer/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB Explorer</a> charts both tables. No extra services, schedulers, or model servers.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/7629f900-image-1024x563.png" alt="Infographic of the tutorial pipeline." class="wp-image-22846299" /></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h3 class="wp-block-heading">Prerequisites</h3>
+
+
+
+<ul class="wp-block-list">
+<li>Docker with Compose v2</li>
+
+
+
+<li>A free EIA API key from <a href="https://www.eia.gov/opendata/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">eia.gov/opendata</a></li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Create the project folder</h3>
+
+
+
+<p class="wp-block-paragraph">The plugins folder will hold your plugin code:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+mkdir chronos-influxdb &amp;amp;&amp;amp; cd chronos-influxdb
+mkdir plugins
+</pre></div>
+
+
+<h3 class="wp-block-heading">Create a .env file</h3>
+
+
+
+<p class="wp-block-paragraph">This file will hold two secrets: your EIA key and a random key that keeps Explorer&#8217;s saved connection across container restarts. Docker Compose reads <code>.env</code> automatically and fills in each $<code>{...}</code> in <code>compose.yaml</code>. This keeps the EIA key out of trigger settings, which anyone with a token can read. To keep the EIA key out of your shell history, add that line in an editor instead. If you change <code>.env</code> later, run docker <code>compose up -d</code> again to apply it.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+echo &quot;EIA_API_KEY=paste-your-eia-key-here&quot; &amp;gt; .env
+echo &quot;SESSION_SECRET_KEY=$(openssl rand -hex 32)&quot; &amp;gt;&amp;gt; .env
+</pre></div>
+
+
+<h3 class="wp-block-heading">Create your Docker compose file</h3>
+
+
+
+<p class="wp-block-paragraph">This file configures Docker to run InfluxDB 3 Core with the Processing Engine enabled, plus InfluxDB 3 Explorer.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+services:
+  influxdb3-core:
+    image: influxdb:3.12.2-core
+    container_name: influxdb3-core
+    ports:
+      - &quot;127.0.0.1:8181:8181&quot;
+    command:
+      - influxdb3
+      - serve
+      - --node-id=node0
+      - --object-store=file
+      - --data-dir=/var/lib/influxdb3/data
+      - --plugin-dir=/plugins
+      - --virtual-env-location=/var/lib/influxdb3/venv
+      # Optional: allow more than 432 Parquet files per query
+      # (for longer history; see the query file limit note).
+      # - --query-file-limit=1000
+    environment:
+      EIA_API_KEY: ${EIA_API_KEY}
+      HF_HOME: /var/lib/influxdb3/hf_cache
+    volumes:
+      - influxdb3-data:/var/lib/influxdb3
+      - ./plugins:/plugins:ro
+
+  explorer:
+    image: influxdata/influxdb3-ui:1.11.2
+    container_name: influxdb3-explorer
+    ports:
+      - &quot;127.0.0.1:8888:8080&quot;
+    environment:
+      SESSION_SECRET_KEY: ${SESSION_SECRET_KEY}
+    volumes:
+      - explorer-db:/db
+
+volumes:
+  influxdb3-data:
+  explorer-db:
+</pre></div>
+
+
+<p class="wp-block-paragraph">A few details are worth knowing:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Both ports bind to <code>127.0.0.1</code>, so only your machine can reach them, even before you create a token.</li>
+
+
+
+<li>The <code>influxdb3-data</code> volume holds your data, the <a class="wpil_keyword_link local-link" href="https://thenewstack.io/the-top-5-python-packages-and-what-they-do" title="Python packages" data-wpil-keyword-link="linked" data-wpil-monitor-id="4143">Python packages</a>, and the downloaded model, so all three survive <code>docker compose down</code> and <code>up</code>.</li>
+
+
+
+<li>Your <code>plugins</code> folder is mounted read-only: InfluxDB can run your plugin code but never change it.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Now, start everything with the following command:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker compose up -d
+</pre></div>
+
+
+<h3 class="wp-block-heading">Create an admin token</h3>
+
+
+
+<p class="wp-block-paragraph">Copy it from the output (it starts with <code>apiv3_</code> and is shown only once), then export it.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 create token --admin
+</pre></div>
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+export INFLUXDB3_AUTH_TOKEN=&quot;paste-your-token-here&quot;
+</pre></div>
+
+
+<p class="wp-block-paragraph">Your shell fills in <code>$INFLUXDB3_AUTH_TOKEN</code> in the commands below. Export it again in any new terminal.</p>
+
+
+
+<h3 class="wp-block-heading">Create a database</h3>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 create database energy \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot;
+</pre></div>
+
+
+<h3 class="wp-block-heading">Install the Python packages the Chronos plugin needs</h3>
+
+
+
+<p class="wp-block-paragraph">The first line of this requirements file points pip at PyTorch&#8217;s CPU-only builds</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+cat &amp;gt; plugins/requirements.txt &amp;lt;&amp;lt;&#039;EOF&#039;
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+chronos-forecasting
+influxdata-plugin-utils
+EOF
+</pre></div>
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 install package \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  -r /plugins/requirements.txt
+</pre></div>
+
+
+<p class="wp-block-paragraph">The installation should take a few minutes.</p>
+
+
+
+<h3 class="wp-block-heading">Connect Explorer</h3>
+
+
+
+<p class="wp-block-paragraph">Open http://localhost:8888 and select <strong>Add Server</strong>, then enter a name, the URL <code>http://influxdb3-core:8181</code> (the Compose service name), and your token.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="649" src="https://cdn.thenewstack.io/media/2026/12/6bbe6a5c-image-1024x649.png" alt="Screenshot of the &quot;Add New Server&quot; function in Explorer." class="wp-image-22846301" /><figcaption class="wp-element-caption"><em>Adding the InfluxDB 3 Core connection in Explorer. The URL uses the Compose service name.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h3 class="wp-block-heading">A note on InfluxDB 3 Core&#8217;s query file limit</h3>
+
+
+
+<p class="wp-block-paragraph">InfluxDB 3 Core limits each query to 432 Parquet files by default (<a href="https://docs.influxdata.com/influxdb3/core/reference/config-options/#query-file-limit" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><code>--query-file-limit</code></a>). Core stores data in 10-minute files, so that covers up to 72 hours. It covers less if the same 10-minute block is written at different times. This tutorial stays inside the default: it forecasts 72 hours of history, writes each hour of demand only once, and refreshes the forecast every six hours. Always filter queries by time. For longer histories, uncomment <code>--query-file-limit</code> in <code>compose.yaml</code>, at the cost of more memory and slower queries. Or use <a href="https://www.influxdata.com/products/influxdb3-enterprise/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB 3 Enterprise</a>, which compacts files to maintain query performance across larger datasets.</p>
+
+
+
+<h2 class="wp-block-heading">Ingesting ERCOT demand every hour</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.eia.gov/electricity/930-content/about.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">EIA-930</a> is hourly data from balancing authorities across the Lower 48 states. Each UTC timestamp marks the end of its hour. The <a href="https://www.eia.gov/opendata/documentation.php" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">API</a> returns at most 5,000 rows per request, with values as strings.</p>
+
+
+
+<p class="wp-block-paragraph">Each run asks InfluxDB for the newest hour it has and fetches only newer hours. The first run loads the 72 most recent hours. After that, it writes each hour once.</p>
+
+
+
+<p class="wp-block-paragraph">Create <code>plugins/eia_ingest.py</code>:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+EIA_URL = &quot;https://api.eia.gov/v2/electricity/rto/region-data/data/&quot;
+
+
+def newest_stored_hour(influxdb3_local, region):
+    &quot;&quot;&quot;Return the newest hour already in grid_demand, or None if there is none.&quot;&quot;&quot;
+    try:
+        rows = influxdb3_local.query(
+            &quot;SELECT max(time) AS last FROM grid_demand &quot;
+            &quot;WHERE region = $region AND time &amp;gt; now() - INTERVAL &#039;3 days&#039;&quot;,
+            {&quot;region&quot;: region},
+        )
+    except Exception:
+        return None  # grid_demand doesn&#039;t exist until the first write
+    if not rows or rows&#x5B;0]&#x5B;&quot;last&quot;] is None:
+        return None
+    return datetime.fromtimestamp(rows&#x5B;0]&#x5B;&quot;last&quot;] / 1e9, tz=timezone.utc)
+
+
+def fetch_eia(api_key, params):
+    url = EIA_URL + &quot;?&quot; + urllib.parse.urlencode(params)
+    request = urllib.request.Request(url, headers={&quot;X-Api-Key&quot;: api_key})
+    with urllib.request.urlopen(request, timeout=30) as resp:
+        return json.load(resp)&#x5B;&quot;response&quot;]&#x5B;&quot;data&quot;]
+
+
+def process_scheduled_call(influxdb3_local, call_time, args=None):
+    args = args or {}
+    region = args.get(&quot;region&quot;, &quot;ERCO&quot;)
+    backfill_hours = int(args.get(&quot;backfill_hours&quot;, &quot;72&quot;))
+    api_key = os.environ.get(&quot;EIA_API_KEY&quot;)
+    if not api_key:
+        influxdb3_local.error(&quot;EIA_API_KEY is not set in the InfluxDB container&quot;)
+        return
+
+    params = {
+        &quot;frequency&quot;: &quot;hourly&quot;,
+        &quot;data&#x5B;0]&quot;: &quot;value&quot;,
+        &quot;facets&#x5B;respondent]&#x5B;]&quot;: region,
+        &quot;facets&#x5B;type]&#x5B;]&quot;: &quot;D&quot;,
+        &quot;sort&#x5B;0]&#x5B;column]&quot;: &quot;period&quot;,
+    }
+    last = newest_stored_hour(influxdb3_local, region)
+    if last is None:
+        # First run: the newest backfill_hours hours that EIA has published.
+        params.update({&quot;sort&#x5B;0]&#x5B;direction]&quot;: &quot;desc&quot;, &quot;length&quot;: backfill_hours})
+    else:
+        # Later runs: only hours newer than the newest one stored.
+        start = last + timedelta(hours=1)
+        params.update({
+            &quot;sort&#x5B;0]&#x5B;direction]&quot;: &quot;asc&quot;,
+            &quot;start&quot;: start.strftime(&quot;%Y-%m-%dT%H&quot;),
+            &quot;length&quot;: 5000,
+        })
+
+    try:
+        rows = fetch_eia(api_key, params)
+    except urllib.error.HTTPError as err:
+        influxdb3_local.error(f&quot;EIA request failed with HTTP {err.code}; check EIA_API_KEY in .env&quot;)
+        return
+    except urllib.error.URLError as err:
+        influxdb3_local.error(f&quot;Cannot reach the EIA API: {err.reason}&quot;)
+        return
+
+    written = 0
+    for row in rows:
+        if row&#x5B;&quot;value&quot;] is None:
+            continue  # EIA sometimes publishes an hour before its value
+        ts = datetime.strptime(row&#x5B;&quot;period&quot;], &quot;%Y-%m-%dT%H&quot;).replace(tzinfo=timezone.utc)
+        line = LineBuilder(&quot;grid_demand&quot;)
+        line.tag(&quot;region&quot;, row&#x5B;&quot;respondent&quot;])
+        line.float64_field(&quot;demand_mwh&quot;, float(row&#x5B;&quot;value&quot;]))
+        line.time_ns(int(ts.timestamp()) * 1_000_000_000)
+        influxdb3_local.write(line)
+        written += 1
+
+    influxdb3_local.info(f&quot;Wrote {written} new hours of {region} demand&quot;)
+</pre></div>
+
+
+<p class="wp-block-paragraph">The Processing Engine supplies <code>LineBuilder</code> and <code>influxdb3_local</code>. Now create the hourly trigger. <code>--path</code> is relative to the plugin directory, and <code>--trigger-arguments</code> sets the region and backfill length.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  --path &quot;eia_ingest.py&quot; \
+  --trigger-spec &quot;every:1h&quot; \
+  --trigger-arguments &quot;region=ERCO,backfill_hours=72&quot; \
+  eia_ingest
+</pre></div>
+
+
+<p class="wp-block-paragraph">An <code>every:1h</code> trigger first runs at the top of the next hour, not when you create it. To load data now, create a temporary copy that runs every minute:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  --path &quot;eia_ingest.py&quot; \
+  --trigger-spec &quot;every:1m&quot; \
+  --trigger-arguments &quot;region=ERCO,backfill_hours=72&quot; \
+  eia_ingest_now
+</pre></div>
+
+
+<p class="wp-block-paragraph">Wait a minute for the plugin to run, then check the logs for <code>Wrote 72 new hours of ERCO demand</code>. If you see an <code>EIA request failed with HTTP 403</code> instead, fix the key in .env and run <code>docker compose up -d</code> to confirm your API token is valid and able to request data from the API.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 query --database _internal \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  &quot;SELECT event_time, trigger_name, log_text FROM system.processing_engine_logs WHERE event_time &amp;gt; now() - INTERVAL &#039;1 hour&#039; ORDER BY event_time DESC LIMIT 10&quot;
+</pre></div>
+
+
+<p class="wp-block-paragraph">Then delete the temporary trigger so the hourly one takes over.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 delete trigger \
+  --database energy \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  --force \
+  eia_ingest_now
+</pre></div>
+
+
+<p class="wp-block-paragraph">To check the data, open <strong>Query Data &gt; Data Explorer</strong>, select the energy database, run this query, and switch the view to <strong>Line</strong>. EIA publishes with a short delay so that the newest point may be an hour or two old. Explorer shows times in your browser&#8217;s time zone, while the data is stored in UTC.&nbsp;</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+SELECT time, demand_mwh
+FROM grid_demand
+WHERE time &amp;gt; now() - INTERVAL &#039;72 hours&#039;
+ORDER BY time
+</pre></div>
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/25dc148f-image-1024x640.png" alt="Chart showing three days of ERCOT demand." class="wp-image-22846308" /><figcaption class="wp-element-caption"><em>Three days of ERCOT demand, loaded by the ingest plugin.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading">Forecasting the next 24 hours</h2>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://docs.influxdata.com/influxdb3/core/plugins/library/official/chronos-forecasting/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Chronos plugin</a> reads a window of history, runs Chronos-2, and writes the forecast back as a regular table. The <code>gh:</code> prefix loads it straight from the <a href="https://docs.influxdata.com/influxdb3/core/plugins/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">plugin library</a>, so there is nothing to download.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  --path &quot;gh:influxdata/chronos_forecasting/chronos_forecasting.py&quot; \
+  --trigger-spec &quot;cron:0 5 */6 * * *&quot; \
+  --trigger-arguments &quot;source_measurement=grid_demand,field=demand_mwh,window=72h,horizon_steps=24,model=amazon/chronos-2,target_measurement=demand_forecast&quot; \
+  chronos_forecast
+</pre></div>
+
+
+<p class="wp-block-paragraph">What the arguments do:</p>
+
+
+
+<ul class="wp-block-list">
+<li><code>source_measurement</code> and <code>field:</code> the series to forecast.</li>
+
+
+
+<li><code>window=72h:</code> 72 hours of history, which stays inside Core&#8217;s default query file limit.</li>
+
+
+
+<li><code>horizon_steps=24</code>: 24 steps at the data&#8217;s hourly spacing, so 24 hours.</li>
+
+
+
+<li><code>model=amazon/chronos-2</code>: the plugin defaults to the smaller <code>chronos-bolt-tiny</code>, so set Chronos-2 explicitly.</li>
+
+
+
+<li><code>target_measurement=demand_forecast</code>: a simple table name to query.</li>
+
+
+
+<li><code>cron:0 5 */6 * * *</code>: every 6 hours, at 00:05, 06:05, 12:05 and 18:05 UTC. The 5-minute offset lets the hourly ingest finish first, so each forecast starts from the newest hour. Each run rewrites the next 24 hours, so fewer runs mean fewer files per hour.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Each row in <code>demand_forecast</code> is one future hour, starting one step after the last actual:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Fields: <code>forecast</code> (the median), <code>lower_80/upper_80</code> and <code>lower_50/upper_50</code> (the bounds of the 80% and 50% intervals), plus <code>step</code>, <code>points_read</code> and <code>run_time</code>.</li>
+
+
+
+<li>Tags: <code>field</code>, <code>model</code>, <code>source_measurement</code>, and the series tag <code>region</code>.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">For a first forecast now, use the same one-minute trick:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  --path &quot;gh:influxdata/chronos_forecasting/chronos_forecasting.py&quot; \
+  --trigger-spec &quot;every:1m&quot; \
+  --trigger-arguments &quot;source_measurement=grid_demand,field=demand_mwh,window=72h,horizon_steps=24,model=amazon/chronos-2,target_measurement=demand_forecast&quot; \
+  chronos_forecast_now
+</pre></div>
+
+
+<p class="wp-block-paragraph">The first run also downloads the model weights (about 450 MB). Rerun the log query from earlier during the data ingestion section until you see <code>Wrote 24 forecast rows</code>, then delete the temporary trigger.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+docker exec influxdb3-core influxdb3 delete trigger \
+  --database energy \
+  --token &quot;$INFLUXDB3_AUTH_TOKEN&quot; \
+  --force \
+  chronos_forecast_now
+</pre></div>
+
+
+<p class="wp-block-paragraph">Later runs reuse the loaded model or reload it from the cache in the influxdb3-data volume after a restart, and the forecast itself takes under a second on CPU. If it runs before ingest has data, the log shows <code>Table 'grid_demand' not found</code>, or <code>too_few_points</code> with fewer than 10 points.</p>
+
+
+
+<h2 class="wp-block-heading">Actual data vs forecast in Explorer</h2>
+
+
+
+<p class="wp-block-paragraph">The query below returns the last 48 hours of actual demand, the forecast, and its 80% band. Paste it into Data Explorer and pick <strong>Line</strong>.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+SELECT time,
+       demand_mwh AS actual,
+       CAST(NULL AS DOUBLE) AS forecast,
+       CAST(NULL AS DOUBLE) AS lower_80,
+       CAST(NULL AS DOUBLE) AS upper_80
+FROM grid_demand
+WHERE time &amp;gt; now() - INTERVAL &#039;48 hours&#039;
+UNION ALL
+SELECT time, CAST(NULL AS DOUBLE), forecast, lower_80, upper_80
+FROM demand_forecast
+WHERE time &amp;gt; now() - INTERVAL &#039;24 hours&#039;
+ORDER BY time
+</pre></div>
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/ea8b2b30-image-1024x640.png" alt="Chart showing actual demand, then the Chronos-2 forecast and its 80% prediction interval." class="wp-image-22846309" /><figcaption class="wp-element-caption"><em>Actual demand, then the Chronos-2 forecast and its 80% prediction interval.</em></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">The chart keeps itself current. New demand arrives at the top of every hour, and a new forecast arrives at 00:05, 06:05, 12:05, and 18:05 UTC.</p>
+
+
+
+<p class="wp-block-paragraph">Each run overwrites the hours it covers, so the table holds the latest forecast for every hour. Forecasts for past hours stay, so you can soon see forecasts and actual data side by side.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading">Extending the tutorial</h2>
+
+
+
+<p class="wp-block-paragraph">Here are a few ways you can take what you&rsquo;ve built here and expand on it:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Utilize more historical data.</strong> Weeks of context let Chronos-2 learn weekday and weekend patterns. Raise <code>--query-file-limit</code> on Core, or move to InfluxDB 3 Enterprise, which compacts files so long ranges stay fast.</li>
+
+
+
+<li><strong>Measure accuracy.</strong> Keep each run&#8217;s forecast with a forecast-origin tag. Compare it against live data, EIA&#8217;s own day-ahead forecast (type DF in the same route), and a seasonal-naive baseline.</li>
+
+
+
+<li><strong>Plan for peaks.</strong> Chronos-2 returns quantiles from 1% to 99%, and the plugin writes 50% and 80% intervals by default. Adding 95% and 99% upper bounds gives a capacity-planning view of how high demand could go.</li>
+
+
+
+<li><strong>Flag anomalies.</strong> Flag anomalies when new data falls far outside the forecast range, and alert on it.</li>
+
+
+
+<li><strong>Add what you know about the future.</strong> Pass holidays, maintenance windows, or a temperature forecast to Chronos-2 as covariates to sharpen forecasts around known events.</li>
+
+
+
+<li><strong>Forecast more regions.</strong> Add an ingest trigger per balancing authority, such as PJM or NYIS, with its own <code>region</code> argument. Then add <code>group_by=region</code> to the forecast trigger so each region gets its own forecast.</li>
+
+
+
+<li><strong>Forecast on demand.</strong> The same plugin supports an HTTP trigger that returns a forecast as JSON for apps and notebooks.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Wrapping up</h2>
+
+
+
+<p class="wp-block-paragraph">Real grid data now flows in every hour, Chronos-2 forecasts the next 24 hours every six hours, and Explorer shows both. No model training and no extra service to run.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The same two triggers work for any series in InfluxDB, from servers to sensors.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The same two triggers work for any series in InfluxDB, from servers to sensors.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.influxdata.com/influxdb-signup/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Download InfluxDB 3</a> and point the Chronos plugin at your own data. Browse the <a href="https://docs.influxdata.com/influxdb3/core/plugins/library/official/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">plugin library</a> for more Processing Engine plugins to see how you can combine them to do more with your data.</p>
+<p>The post <a href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/">Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

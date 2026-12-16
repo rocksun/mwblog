@@ -1,0 +1,183 @@
+<!DOCTYPE html><html><head><title>Fewer bugs per change, more incidents: the math of agentic development</title>
+<meta name="author" content="Arjun Iyer"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/f894cbcd-aakash-dhage-dfkqic6js7u-unsplash-1024x563.jpg">
+<link rel="canonical" href="https://thenewstack.io/agentic-development-incident-math/"></head><body><article><img width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/f894cbcd-aakash-dhage-dfkqic6js7u-unsplash-1024x563.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract diagonal blue light rays and dark shadows representing hidden blind spots in AI agent software testing" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f894cbcd-aakash-dhage-dfkqic6js7u-unsplash.jpg" />
+<p class="wp-block-paragraph">Incident.io shared a number this fall that every engineering leader running coding agents should look at closely. In September, the company <a href="https://newsletter.pragmaticengineer.com/p/the-pulse-details-of-incidentios" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">shipped 3.4 times as many pull requests to production</a> as in the same month a year earlier. Incidents per 1,000 pull requests fell 60%. Total incidents still went up.</p>
+
+
+
+<p class="wp-block-paragraph">They got better at shipping safe changes, but they still had more incidents. This isn&#8217;t a story about bad AI code. It&#8217;s arithmetic. Incremental improvements in code verification are not enough to keep up with the growing rate of output.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Coding agents are the reason the arithmetic matters now. Teams are giving agents more autonomy, from picking up a ticket to opening a pull request, and every agent they add raises the number of changes headed for production. Most teams test those changes the way they did in a slower world, when people wrote the code and could explain it.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;They got better at shipping safe changes, but they still had more incidents. This isn&#8217;t a story about bad AI code. It&#8217;s arithmetic.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">I talk with platform teams every week, and I pulled together <a href="https://www.signadot.com/blog/ai-generated-code-production-incidents/?utm_source=tns&amp;utm_medium=sponsorship&amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">the 2026 data on AI-written code and production incidents</a> because the same pattern keeps showing up at companies with little else in common. Here&#8217;s what I think is new.</p>
+
+
+
+<h2 id="h-post-merge-testing-rested-on-two-assumptions" class="wp-block-heading">Post-merge testing rested on two assumptions</h2>
+
+
+
+<p class="wp-block-paragraph">For about 20 years, catching integration bugs after merge, in a <a href="https://thenewstack.io/agent-code-validation-bottleneck/" data-type="link" data-id="https://thenewstack.io/agent-code-validation-bottleneck/" class="local-link">shared staging environment</a>, was good enough. It worked because of two assumptions.</p>
+
+
+
+<p class="wp-block-paragraph">First, the number of changes was capped by how fast people could write code. A team could only open so many pull requests a week, so staging could only get so crowded, and on-call could only see so many new failures.</p>
+
+
+
+<p class="wp-block-paragraph">Second, when a change broke, the person who wrote it understood it. They knew what they meant the change to do, and debugging started from that knowledge.</p>
+
+
+
+<p class="wp-block-paragraph">Coding agents removed both assumptions.</p>
+
+
+
+<h2 id="h-incidents-scale-with-changes-not-with-headcount" class="wp-block-heading">Incidents scale with changes, not with headcount</h2>
+
+
+
+<p class="wp-block-paragraph">Production incidents per week come down to two numbers: changes per week, and the share of those changes that fail. Most of the debate about AI code quality is about the second number. The first one is moving much faster.</p>
+
+
+
+<p class="wp-block-paragraph">By September 2026, <a href="https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">more than 40% of pull requests on GitHub started with an agent&#8217;s first draft</a>, up from 17% in March. Merged pull requests on GitHub reached 1.3 billion, against 538 million the year before. Across more than 500 companies, DX found <a href="https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">pull requests per developer up 75% in four quarters, while change failure rate barely moved</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Put those together. If the failure rate stays flat and volume doubles, incidents double. If you are as good as incident.io and cut the failure rate by 60%, a 3.4 times jump in volume still leaves you with about 40% more incidents than before.&nbsp;</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="512" src="https://cdn.thenewstack.io/media/2026/12/923619ef-image-1024x512.png" alt="Infographic comparing on-call capacity a year earlier against with coding agents." class="wp-image-22846515"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading">Nobody on call wrote this code</h2>
+
+
+
+<p class="wp-block-paragraph">The second assumption fails with less warning, and I think it matters more.</p>
+
+
+
+<p class="wp-block-paragraph">When an agent writes a change, the author is a session that no longer exists. The engineer who approved it read a diff (or a report from an agent that did). The engineer paged at 2 a.m. may never have seen it.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;When an agent writes a change, the author is a session that no longer exists. The engineer paged at 2 a.m. may never have seen it.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Anthropic <a href="https://www.anthropic.com/research/AI-assistance-coding-skills" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ran a randomized trial on this</a> early in 2026. Engineers who used AI to write code scored 50% on a comprehension quiz afterward, against 67% for engineers who wrote it by hand. Debugging showed the widest gap. It was a small study of mostly junior engineers using a chat assistant rather than agents, but the direction is hard to ignore.</p>
+
+
+
+<p class="wp-block-paragraph">So each bug that escapes now costs more to find. And when the fix is also agent-written, proving it works becomes the slow part of the incident.</p>
+
+
+
+<h2 class="wp-block-heading">A green build says less than it used to</h2>
+
+
+
+<p class="wp-block-paragraph">Agents write plenty of tests. The trouble is that the same agent usually writes the code, the unit tests, and the mocks, so all three share the same assumptions. If the agent misreads a contract with another service, the mock encodes the misreading and the test passes.</p>
+
+
+
+<p class="wp-block-paragraph">Researchers see this pattern in benchmarks. In one 2026 cross-repository benchmark, an agent&#8217;s change to two services failed because <a href="https://arxiv.org/pdf/2609.33382" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">both implementations and the added tests shared the same incorrect assumption</a>, so the local tests passed without delivering the required behavior. Missing tests aren&#8217;t the issue. In a study of Java repositories, <a href="https://arxiv.org/pdf/2610.35297" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">agent-supported pull requests were more likely to add tests than human-authored ones in the same repository</a>. The issue is that nothing in the loop checks the agent&#8217;s assumptions against anything the agent didn&#8217;t write.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The trouble is that the same agent usually writes the code, the unit tests, and the mocks, so all three share the same assumptions.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That gap matters because many production incidents start between components, not inside them. In a Microsoft Research study of 152 high-severity incidents in Microsoft Teams, <a href="https://dl.acm.org/doi/10.1145/3542929.3563482" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">code bugs caused only 27%</a>. Dependency failures, infrastructure, deployment errors, and configuration bugs caused most of the rest.</p>
+
+
+
+<p class="wp-block-paragraph">None of that shows up in a unit test with mocks. It shows up when the change meets the rest of the system.</p>
+
+
+
+<h2 class="wp-block-heading">After merge is too late</h2>
+
+
+
+<p class="wp-block-paragraph">Code review still matters, and so do unit tests. They catch a lot, and they&#8217;re cheap. But they check text and isolated pieces, and many failures happen between services.</p>
+
+
+
+<p class="wp-block-paragraph">The check that doesn&#8217;t share the agent&#8217;s blind spots is running the change in a production-like environment, against the services, contracts, and data shapes it will meet in production. That check has to happen before merge, because volume breaks the post-merge model. A shared staging environment that sees 10 agent changes land together has to work out which one broke it, and that backlog grows with every agent a team adds.</p>
+
+
+
+<p class="wp-block-paragraph">CircleCI&#8217;s 2026 data already shows the strain. For the median team, <a href="https://circleci.com/blog/five-takeaways-2026-software-delivery-report" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">feature-branch throughput rose 15% while main-branch throughput fell 7%</a>, and main-branch success hit its lowest level in over five years. Agents are <a href="https://thenewstack.io/ci-bottleneck-agent-verification/" data-type="link" data-id="https://thenewstack.io/ci-bottleneck-agent-verification/" class="local-link">writing more code</a> than teams can safely merge.</p>
+
+
+
+<h2 class="wp-block-heading">Every change needs its own production-like environment</h2>
+
+
+
+<p class="wp-block-paragraph">Three requirements follow from that. The first is isolation per change: every pull request, whether a person or an agent opened it, gets its own environment, so a failure points to one change.</p>
+
+
+
+<p class="wp-block-paragraph">The second is production-like dependencies, so the change runs against the services it calls instead of mocks the agent wrote for itself.</p>
+
+
+
+<p class="wp-block-paragraph">The third is agent speed. Verification has to finish in minutes, not wait in a queue, and it has to be cheap enough to run on every change.</p>
+
+
+
+<p class="wp-block-paragraph">Copying the whole stack for every pull request meets the first two requirements and fails the third, because it gets expensive fast. The pattern that holds up shares most of the system. One environment runs stable versions of every service. For each change, only the services it modifies are deployed, test traffic for that change reaches those versions, and every other call falls through to the shared stable services.</p>
+
+
+
+<p class="wp-block-paragraph">In practice, an agent opens a pull request, gets its own environment in seconds, and runs its checks against the rest of the system before anyone reviews the change. A failure lands on that pull request alone, and the agent can fix it while the context is still in its session.</p>
+
+
+
+<p class="wp-block-paragraph">This also changes where engineers spend their time. The scarce hour is now the one spent judging whether a change is right. Spent reading a diff, that hour doesn&#8217;t scale with agent output.</p>
+
+
+
+<p class="wp-block-paragraph">Spent watching the change run in a production-like environment, the same hour lets one engineer approve far more changes with confidence. This is the pattern Signadot packages as lightweight ephemeral environments for distributed applications.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="725" src="https://cdn.thenewstack.io/media/2026/12/c237e034-image-1024x725.png" alt="Infographic comparing verify after merge against verifying each change before merge." class="wp-image-22846518"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading">Ready to merge needs a new definition</h2>
+
+
+
+<p class="wp-block-paragraph">Agents made code cheap, but they didn&#8217;t make being wrong cheap. The teams handling this well changed what ready to merge means: reviewed, tested, and seen running in a production-like environment. Run the numbers for your own team by multiplying changes per week by your <a href="https://thenewstack.io/ai-development-speed-resilience/" data-type="link" data-id="https://thenewstack.io/ai-development-speed-resilience/" class="local-link">change failure rate</a>, then ask what your on-call rotation looks like at three times the volume. We built Signadot to make that last check fast enough to run on every change, and our list of requirements <a href="https://www.signadot.com/blog/checks-for-ai-generated-prs/?utm_source=tns&amp;utm_medium=sponsorship&amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">before an AI-generated pull request merges</a> is a practical place to start.</p>
+<p>The post <a href="https://thenewstack.io/agentic-development-incident-math/">Fewer bugs per change, more incidents: the math of agentic development</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

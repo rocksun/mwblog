@@ -1,0 +1,291 @@
+<!DOCTYPE html><html><head><title>I’m running browser tests from my terminal in natural language</title>
+<meta name="author" content="Bhawana Kumari"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/natural-language-browser-testing/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract digital glitch art with sharp red and blue geometric fragments symbolizing hidden software bugs caught during AI-assisted development." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash.jpg" />
+<p class="wp-block-paragraph">I&#8217;ve found a faster way to test my code: describe what I want to test in plain English, run it from my terminal, and let a tool do the clicking.</p>
+
+
+
+<p class="wp-block-paragraph">I needed this because I&#8217;ve been <a href="https://thenewstack.io/ai-agents-outpacing-testing/" data-type="link" data-id="https://thenewstack.io/ai-agents-outpacing-testing/" class="local-link">using AI coding agents</a>, especially Claude Code and Codex, to build fast. But speed doesn&#8217;t help if I still have to open the browser manually, click through the app, and confirm everything works. I was doing that every time, for every change.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Speed doesn&#8217;t help if I still have to open the browser manually, click through the app, and confirm everything works.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The tool I used to solve this problem is <a href="https://www.testmuai.com/kane-cli/?utm_source=thenewstack&amp;utm_medium=content_collab&amp;utm_campaign=browser-tests-from-my-terminal" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Kane CLI</a>, built by TestMu AI (formerly LambdaTest). You give it a plain-English description of what you want it to test, and it opens a real Chrome browser, performs the task you asked for, and tells you whether it worked.</p>
+
+
+
+<p class="wp-block-paragraph">Let me walk you through how I used it to test an application I built, including a bug it caught that I wasn&#8217;t expecting.</p>
+
+
+
+<h2 id="h-getting-kane-cli-set-up" class="wp-block-heading">Getting Kane CLI set up</h2>
+
+
+
+<p class="wp-block-paragraph">Before I could use Kane CLI, I had to install it on my local machine. I wasn&#8217;t sure what to expect, but it turned out to be one of the easier parts of the whole process.</p>
+
+
+
+<p class="wp-block-paragraph">I ran this command in my terminal, and within a few seconds, it was ready to go:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+npm install -g @testmuai/kane-cli
+</pre></div>
+
+
+<p class="wp-block-paragraph">One thing to know: if you&#8217;re installing with npm, you&#8217;ll need Node.js 18 or higher and Chrome installed separately, since npm doesn&#8217;t bundle it. If you&#8217;re on macOS or Linux, you can also use Homebrew, which installs Chrome for you automatically and skips the Node.js requirement entirely.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+brew install LambdaTest/kane/kane-cli
+</pre></div>
+
+
+<p class="wp-block-paragraph">The <a href="https://www.testmuai.com/docs/kane-cli-installation" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">installation docs</a> cover platform-specific details if you run into anything unexpected.</p>
+
+
+
+<p class="wp-block-paragraph">After installing Kane CLI, I needed to log in before I could use it. I ran:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli login
+</pre></div>
+
+
+<p class="wp-block-paragraph">That command opened my browser and showed me an authorization screen, asking me to confirm that I wanted Kane CLI to access my <a href="https://www.testmuai.com/?utm_source=thenewstack&amp;utm_medium=content_collab&amp;utm_campaign=browser-tests-from-my-terminal" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><strong>TestMu AI</strong></a> account.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="582" src="https://cdn.thenewstack.io/media/2026/12/caa1a17e-image1-1024x582.png" alt="Screenshot of Kane CLI requesting access of TestMu AI account." class="wp-image-22846314"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">After approval, the browser displayed a quick confirmation. I was signed in, and I could head back to my terminal.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="575" src="https://cdn.thenewstack.io/media/2026/12/6e976ee5-image3-1024x575.png" alt="Screenshot of login confirmation." class="wp-image-22846315"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">And that was it. Kane CLI was installed, authenticated, and ready to start testing.</p>
+
+
+
+<h2 class="wp-block-heading">Running browser tests from the terminal</h2>
+
+
+
+<p class="wp-block-paragraph">The app I tested is a Next.js project I was already working on. It has a checkout page where you pick a product, choose a quantity, and optionally enter a coupon code before completing a purchase. Nothing too complicated, but enough going on to give Kane CLI something real to test.</p>
+
+
+
+<p class="wp-block-paragraph">That checkout page is what I pointed Kane CLI at for every test in this guide.</p>
+
+
+
+<h3 class="wp-block-heading">Coupon verification</h3>
+
+
+
+<p class="wp-block-paragraph">The first thing I wanted to check was whether applying a coupon code actually changed the total the way it was supposed to. My checkout page has a coupon field, and entering SAVE20 should cut 20% off the price.</p>
+
+
+
+<p class="wp-block-paragraph">So I described that in plain English and ran it as a command in my terminal. The command has three parts:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong><code>kane-cli run</code></strong>, which tells Kane CLI to start a new test</li>
+
+
+
+<li>A sentence in quotes, written in plain English, that describes exactly what I want it to check</li>
+
+
+
+<li><strong><code>--url</code></strong>, followed by the page I want Kane CLI to open and test against</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Here&rsquo;s what I ran:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli run &#039;Enter the coupon code SAVE20 and verify the final total shows $80.00&#039; --url http://localhost:3000/checkout
+</pre></div>
+
+
+<p class="wp-block-paragraph">Kane CLI opened Chrome, navigated to the checkout page, entered SAVE20 in the coupon field, and read the final total from the order summary to verify it against my expectations.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="581" src="https://cdn.thenewstack.io/media/2026/12/ead3995d-image2-1024x581.png" alt="Screenshot of Kane CLI carrying out the task and passing it in 4 steps." class="wp-image-22846316"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">It passed in 4 steps. Kane confirmed the coupon was applied, and the final total came to exactly $80.00, as expected.</p>
+
+
+
+<h3 class="wp-block-heading">Quantity verification</h3>
+
+
+
+<p class="wp-block-paragraph">Next, I wanted to verify that changing the quantity correctly updated the total. If I change the quantity from 1 to 2, the total should double.</p>
+
+
+
+<p class="wp-block-paragraph">I described that and ran it the same way:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli run &#039;Change the quantity from 1 to 2 and verify the final total shows $200.00&#039; --url http://localhost:3000/checkout
+</pre></div>
+
+
+<p class="wp-block-paragraph">Kane CLI opened the checkout page, updated the quantity field from 1 to 2, and verified the final total against my expectations.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="528" src="https://cdn.thenewstack.io/media/2026/12/8210c94c-image5-1024x528.png" alt="Kane CLI passing the next test in 4 steps." class="wp-image-22846317"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">It passed in 4 steps too. The total updated to $200.00, confirming the quantity change was reflected correctly in the order summary.</p>
+
+
+
+<h3 class="wp-block-heading">A bug Kane CLI caught</h3>
+
+
+
+<p class="wp-block-paragraph">Before I got the discount logic right, Kane CLI <a href="https://thenewstack.io/ai-generated-tests-false-passes/" data-type="link" data-id="https://thenewstack.io/ai-generated-tests-false-passes/" class="local-link">caught a bug</a> in my code.</p>
+
+
+
+<p class="wp-block-paragraph">I ran the same coupon test you saw earlier, expecting the same pass:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+kane-cli run &#039;Enter the coupon code SAVE20 and verify the final total shows $80.00&#039; --url http://localhost:3000/checkout
+</pre></div>
+
+
+<p class="wp-block-paragraph">Instead, it failed. Kane entered SAVE20, read the final total, and got $90.00 instead of $80.00.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="629" src="https://cdn.thenewstack.io/media/2026/12/ead060a8-image4-1024x629.png" alt="Screenshot of Kane CLI applying the 20% coupon, yet only getting a 10% discount." class="wp-image-22846318"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">What made this useful wasn&rsquo;t just that it failed; it was what Kane CLI told me. It noted that the coupon was accepted and applied, but checkout applied only a 10% discount to the $100 item, not the 20% the coupon was supposed to provide. So instead of a $20 discount, it only cut off $10, landing on $90.00 instead of $80.00.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The discount logic was applying the wrong percentage, even though the page copy still said &#8216;SAVE20 applied, 20% discount added.'&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That&rsquo;s when I realized the bug wasn&rsquo;t in my test. It was in my code. The discount logic was applying the wrong percentage, even though the page copy still said &ldquo;SAVE20 applied, 20% discount added.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Once I fixed the calculation, I reran the same test, and it passed with the total landing on $80.00, which is the result you saw in the coupon verification section above.</p>
+
+
+
+<h2 class="wp-block-heading">What I learned from the experiment</h2>
+
+
+
+<p class="wp-block-paragraph">Plain English objectives worked exactly as expected for both the coupon and quantity checks. I described what I wanted to verify, and Kane CLI did it without me <a href="https://thenewstack.io/automate-ai-agent-verification/" data-type="link" data-id="https://thenewstack.io/automate-ai-agent-verification/" class="local-link">writing a single line</a> of test code.</p>
+
+
+
+<p class="wp-block-paragraph">What stood out more was how Kane CLI explained itself when something failed. It didn&#8217;t just say &#8220;failed&#8221;; it told me exactly why, which made the failure useful instead of just a red X to ignore.</p>
+
+
+
+<p class="wp-block-paragraph">A few things didn&rsquo;t go smoothly on the first try, and they&rsquo;re worth calling out:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Stale browser state</strong>: One of my early runs failed because text from a previous run was still in the coupon field. Refreshing the page before each run fixed it.</li>
+
+
+
+<li><strong>Shell quoting</strong>: This one had nothing to do with Kane CLI. I originally put &#8220;<strong>$80.00&#8243;</strong> in double quotes. The shell interpreted <strong>$8</strong> as a positional parameter and expanded it before Kane CLI ever received the command, turning <strong>$80.00</strong> into <strong>0.00</strong>. Switching to single quotes stopped the shell from expanding the <strong>$</strong>. It&#8217;s an easy trap if your objective contains a dollar sign, especially since Kane CLI never sees the mistake; it just runs whatever the shell hands it. It&#8217;s worth noting that Kane CLI&#8217;s own documentation examples use double quotes, so anyone copying that pattern with a price in their objective could run into the same thing.</li>
+</ul>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;It didn&#8217;t just say &#8216;failed&#8217;; it told me exactly why, which made the failure useful instead of just a red X to ignore.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">As for the limitations, Kane CLI only tests what you point it at. It needs a URL it can reach, whether that&#8217;s local, staging, or production, and it checks the specific outcome you describe. It doesn&#8217;t explore your app on its own or look for unrelated issues elsewhere on the page.</p>
+
+
+
+<h2 class="wp-block-heading">Where this workflow fits</h2>
+
+
+
+<p class="wp-block-paragraph">This solved the problem I was facing at the moment. It lets me verify that the code my AI coding agent generates actually works, without having to click through the app myself every time.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s also useful for quick smoke tests. Sometimes I just want to know if something still works after a change. Writing one plain English sentence for that is faster than writing and maintaining a test script.</p>
+
+
+
+<p class="wp-block-paragraph">There are probably other places Kane CLI could fit in, such as CI pipelines and regression checks, though I haven&#8217;t tested that myself. For now, this is the problem I needed it to solve, and it&#8217;s not meant to replace a full test suite. It&#8217;s a faster way to confirm that one specific thing works, right when I need to know.</p>
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+<p class="wp-block-paragraph">I didn&#8217;t expect a plain English sentence in my terminal to catch a real bug in my own code. But that&#8217;s exactly what happened. Kane CLI didn&#8217;t just confirm my checkout page worked; it caught something I would&#8217;ve missed if I&#8217;d only glanced at the page myself.</p>
+
+
+
+<p class="wp-block-paragraph">Testing from the terminal, in plain English, turned out to be more than just a faster way to click through a flow. It showed me something a quick manual check probably wouldn&#8217;t have caught.</p>
+<p>The post <a href="https://thenewstack.io/natural-language-browser-testing/">I&#8217;m running browser tests from my terminal in natural language</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

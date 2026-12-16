@@ -1,0 +1,161 @@
+<!DOCTYPE html><html><head><title>The stitched-together AI search pilot is dead. Here’s what comes next.</title>
+<meta name="author" content="Dustin Coates"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/2e27423b-a-c-2jqarv2swu4-unsplash-1024x762.jpg">
+<link rel="canonical" href="https://thenewstack.io/elasticsearch-hybrid-vector-search/"></head><body><article><img width="1024" height="762" src="https://cdn.thenewstack.io/media/2026/12/2e27423b-a-c-2jqarv2swu4-unsplash-1024x762.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="3D orange cube assembling from scattered blocks, evoking a stitched-together AI search stack consolidated into one system" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2e27423b-a-c-2jqarv2swu4-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Enterprises can spend too much time and money assembling</strong> the infrastructure behind AI search. Preparing business data for retrieval is part of the work. But so is keeping the services that process, index, and search that data working together as the application moves from pilot to production.</p>
+
+
+
+<p class="wp-block-paragraph">A proof of concept might combine a vector database, a separate keyword search service, an embedding API, and custom code for splitting documents into passages, or chunks. That setup can carry a pilot. Once the catalog changes throughout the day or customers start searching from another region, the team has to scale two search services and keep them in sync. </p>
+
+
+
+<p class="wp-block-paragraph">An update that reaches the keyword index first can leave the same product searchable by its new name in one system and its old description in the other.</p>
+
+
+
+<p class="wp-block-paragraph">Every network hop can add latency and another point of failure. Maintaining raw text in one search system and its vector representations in another also means coordinating updates, access controls, retention, and deletion across both. Sending content to an external model service adds another processing boundary to review for security and governance.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Every network hop can add latency and another point of failure.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Those costs become more visible at production scale. IT leaders need to consider infrastructure, inference usage, data transfer, and staff time alongside search quality and response speed. The goal is to reduce the integration work between services while keeping control over how data is processed.</p>
+
+
+
+<h2 id="h-where-does-hybrid-search-help-enterprises" class="wp-block-heading">Where does hybrid search help enterprises?</h2>
+
+
+
+<p class="wp-block-paragraph">For users, that infrastructure&#8217;s value comes down to finding useful information quickly.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.elastic.co/search-labs/blog/ecommerce-search-governance-improve-retrieval" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">E-commerce companies</a> have to distinguish a shopper who knows exactly what to buy from one who wants ideas. Consider two shoppers looking for running shoes. One shopper types &ldquo;black trail running shoes in men&rsquo;s size 10.&rdquo; The store can filter its catalog by color, size, and shoe type. The other shopper types &ldquo;something with good grip for muddy trails.&rdquo; Semantic search can surface shoes described as having deep lugs, even if the product description never mentions mud.</p>
+
+
+
+<p class="wp-block-paragraph">Inside a bank or a healthcare organization, employees may need to search across policy documents, support tickets, and email to answer one question. Some answers sit outside the text. A technician looking for a particular part might recognize it in a PDF diagram or a frame from a training video. Multimodal search makes those materials searchable alongside written instructions.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">A product identifier may require an exact match; a policy question may depend on meaning.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">These applications need different kinds of matching. A product identifier may require an exact match; a policy question may depend on meaning. Combining lexical and semantic retrieval lets teams address both in one search workflow.</p>
+
+
+
+<h2 id="h-reduce-the-work-between-search-components" class="wp-block-heading">Reduce the work between search components</h2>
+
+
+
+<p class="wp-block-paragraph">For IT managers, the architectural challenge is determining how much of that workflow the platform can handle, and how much the team must build and operate itself.</p>
+
+
+
+<p class="wp-block-paragraph">A <a href="https://www.elastic.co/what-is/vector-database" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">vector database</a> stores, indexes, and searches embeddings. An embedding model creates <a href="https://www.elastic.co/jina-search-models" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">vector embeddings</a>: lists of numbers that represent aspects of a piece of content&#8217;s meaning. <a href="https://www.elastic.co/what-is/vector-search" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Vector search</a> compares a query&#8217;s embedding with stored embeddings to find similar content.</p>
+
+
+
+<p class="wp-block-paragraph">Keyword, or lexical, search works differently: it matches terms in the indexed text. <a href="https://www.elastic.co/docs/solutions/search/hybrid-search" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Hybrid retrieval</a> combines lexical and vector results into one ranked list. Reranking is a further step that uses a model to reorder retrieved candidates by relevance to the query.</p>
+
+
+
+<p class="wp-block-paragraph">Bringing models closer to the data can reduce integration work, but teams still need to examine where inference runs. A single API or vendor relationship can simplify operations without necessarily keeping all processing inside one database or eliminating network dependencies.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h4 class="wp-block-heading has-text-align-center" id="h-go-deeper"><em>Go deeper:</em></h4>
+
+
+
+<p class="wp-block-paragraph">For a practical next step, read Elastic&#8217;s ebook, <a href="https://www.elastic.co/resources/search/ebook/5-best-practices-implementing-vector-database-semantic-search" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>5 best practices for implementing a vector database for semantic search</em></a>, which covers model selection, data preparation, indexing, and query tuning.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 id="h-elastic-takes-a-unified-approach-to-solve-ai-data-problems" class="wp-block-heading">Elastic takes a unified approach to solve AI data problems</h2>
+
+
+
+<p class="wp-block-paragraph">Business data provides the context that makes AI useful for a particular organization. At <a href="https://www.elastic.co/enterprise-search" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Elastic</a>, we help teams retrieve that context without running separate systems for every search method.</p>
+
+
+
+<p class="wp-block-paragraph">That starts with combining search capabilities and data management in Elasticsearch.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.elastic.co/elasticsearch" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Elasticsearch</a> is a distributed search and analytics engine and a vector database. It can store text, structured fields, and embeddings in the same documents and combine keyword and vector retrieval in one request. An agent can use that request to find a policy by meaning and filter by its effective date before acting on it. Its inference <a href="https://www.elastic.co/docs/explore-analyze/elastic-inference/inference-api" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">API</a> connects search and indexing workflows to embedding and reranking models.</p>
+
+
+
+<p class="wp-block-paragraph">Using Elasticsearch as a <a href="https://www.elastic.co/elasticsearch/vector-database" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">unified vector database</a> means teams can keep searchable content, metadata, and vector representations together. In an <a href="https://www.elastic.co/docs/solutions/vector-database" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Elasticsearch Vector Database project on Elastic Cloud Serverless</a>, teams supply their documents and queries. Elastic runs the infrastructure and tunes the vector index. Teams can also use managed inference to generate embeddings as they index and search their content.</p>
+
+
+
+<h2 id="h-technical-deep-dive-hybrid-search-in-elasticsearch" class="wp-block-heading">Technical deep dive: Hybrid search in Elasticsearch</h2>
+
+
+
+<h3 id="h-chunking-and-embedding-at-ingest" class="wp-block-heading">Chunking and embedding at ingest</h3>
+
+
+
+<p class="wp-block-paragraph">A team can configure an inference endpoint for a supported Jina embedding model through <a href="https://www.elastic.co/docs/explore-analyze/elastic-inference/eis" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Elastic Inference Service (EIS)</a>, then reference that endpoint in a <a href="https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/semantic-text" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">semantic_text</a> field mapping. As documents come in, Elasticsearch automatically splits long text into chunks, sends each chunk to the model, and stores its embedding with the document.</p>
+
+
+
+<p class="wp-block-paragraph">At query time, the configured model generates a compatible query embedding so Elasticsearch can retrieve similar passages. The semantic_text field also handles the underlying dense or sparse vector fields the model needs. Teams that want more control can manage dense embeddings explicitly in <a href="https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">dense_vector</a> fields.</p>
+
+
+
+<p class="wp-block-paragraph">Hybrid retrieval can then combine semantic matches with keyword results, using methods such as <a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">reciprocal rank fusion</a> to produce a single ranked list. A reranker can refine the candidate results. This reduces the application code needed to call separate search systems and combine their responses.</p>
+
+
+
+<p class="wp-block-paragraph">Elastic acquired Jina AI in October 2025. <a href="https://www.elastic.co/jina-search-models" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jina&#8217;s search models</a> provide embedding and reranking capabilities, so customers don&#8217;t need to train their own models. Multimodal models such as <a href="https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-jina" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jina v5 omni</a> can represent text, images, audio, video, and documents in a shared vector space.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The model, inference task, and field support depend on the deployment and version: semantic_text accepts text, while the semantic field supports multimodal input in Elastic Stack 9.5 and later.</p>
+
+
+
+<h3 id="h-where-inference-runs" class="wp-block-heading">Where inference runs</h3>
+
+
+
+<p class="wp-block-paragraph">EIS provides managed inference without requiring teams to provision model-serving infrastructure. It is separate from the Elasticsearch cluster: Jina and ELSER requests on EIS are processed within Elastic&#8217;s inference infrastructure, <a href="https://www.elastic.co/docs/explore-analyze/elastic-inference/eis-region-and-hosting" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">potentially in a different region</a> from the deployment.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Compatible models can also run on Elasticsearch machine learning nodes, and the inference API supports external providers. Teams should choose the model and hosting arrangement that meet their latency, residency, and governance requirements.</p>
+
+
+
+<h3 id="h-shrinking-the-vector-memory-footprint" class="wp-block-heading">Shrinking the vector memory footprint</h3>
+
+
+
+<p class="wp-block-paragraph">The economic benefit is reducing duplicated search infrastructure, synchronization work, and application overhead. As vector collections grow, memory also matters. Elasticsearch&#8217;s <a href="https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/bbq" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Better Binary Quantization (BBQ)</a> compresses the vector representation used for search, reducing its memory footprint.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">In a Serverless Vector Database project, every new index uses the <a href="https://www.elastic.co/search-labs/blog/elasticsearch-vector-search-vectordb-document-mode/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">vectordb_document mode</a>. One default halves the space needed for raw vectors by storing each value in 16 bits instead of 32. Another lets Elasticsearch merge index segments in parallel as new data comes in, so searches have fewer segments to check. Those are two tuning decisions the team gets to skip.</p>
+<p>The post <a href="https://thenewstack.io/elasticsearch-hybrid-vector-search/">The stitched-together AI search pilot is dead. Here’s what comes next.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

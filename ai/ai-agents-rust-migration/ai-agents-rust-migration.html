@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><title>AI rewrote legacy code and passed 4,339 tests — but the job wasn’t done</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/2c4a98c4-getty-images-fmx5m3lg8oi-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agents-rust-migration/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/2c4a98c4-getty-images-fmx5m3lg8oi-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Robotic image around servers and abstract lighting" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2c4a98c4-getty-images-fmx5m3lg8oi-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>When autonomous software development company Blitzy rewrote the Linux Bluetooth stack</strong>, BlueZ, from C to Rust, 4,339 tests passed without a single failure, and another 27 were marked as ignored. Yet the company&#8217;s own <a href="https://github.com/Blitzy-Sandbox/blitzy-bluez/blob/blitzy-f8bb386e-3c8b-4390-9101-fe00403e916e/blitzy/documentation/Project%20Guide.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">project documentation</a> estimates another 120 hours of engineering work, including hardware integration testing and performance benchmarking against the original C implementation.</p>
+
+
+
+<p class="wp-block-paragraph">As AI agents make large-scale migrations from C and C++ to memory-safe languages such as Rust more feasible, preserving decades of accumulated business logic and undocumented dependencies remains a challenge.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Most of the unwritten rules aren&#8217;t actually unwritten.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;Most of the unwritten rules aren&#8217;t actually unwritten,&#8221; <a href="https://www.linkedin.com/in/neerajdeshmukh/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Neeraj Deshmukh</a>, field CTO of Blitzy, tells <em>The New Stack</em>. &#8220;They&#8217;re just distributed across code and processes &mdash; like in a batch schedule that decides what runs before reconciliation, in a config file, in a copybook or header shared by 300 programs, and in a commit from 2009 that explains why a particular rounding step exists.&#8221;</p>
+
+
+
+<h2 id="h-building-a-software-world-model" class="wp-block-heading">Building a software world model</h2>
+
+
+
+<p class="wp-block-paragraph">Blitzy reverse-engineers an organization&#8217;s codebase into what it calls a persistent software world model, using deterministic static analysis to establish a knowledge graph&#8217;s structure before introducing LLMs to interpret the underlying business logic. Models from different families cross-check one another&#8217;s findings, while an ontology schema requires every relationship in the graph to cite the repository, commit, file, and line of code supporting it.</p>
+
+
+
+<p class="wp-block-paragraph">Rather than retrieving source files based on semantic similarity, individual agents query the shared graph for specific dependencies and business rules. According to Deshmukh, malformed queries fail without returning speculative results.</p>
+
+
+
+<p class="wp-block-paragraph">During Blitzy&#8217;s <a href="https://blitzy.com/blog/c-to-rust-in-3-days-blitzy-autonomously-rewrote-dnsmasq" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">rewrite of dnsmasq</a>, reverse engineering revealed error handling that relied on C return codes and the global errno variable, requiring engineers to decide how to preserve that behavior in Rust.</p>
+
+
+
+<p class="wp-block-paragraph">Engineers determine which behaviors to preserve and which to correct before code generation begins. Subject-matter experts can also supplement the graph with business rules that cannot be recovered from source code.</p>
+
+
+
+<h2 id="h-proving-parity-not-passing-tests" class="wp-block-heading">Proving parity, not passing tests</h2>
+
+
+
+<p class="wp-block-paragraph">&#8220;When the AI that writes the code also writes the tests, passing tests can just mean the code agrees with itself,&#8221; Deshmukh tells <em>The New Stack</em>. &#8220;Functional parity has to be proven against the legacy system&#8217;s real behavior.&#8221;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Functional parity has to be proven against the legacy system&#8217;s real behavior.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">For its <a href="https://blitzy.com/blog/zip-with-blitzy-zlib" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Rust implementation of zlib</a>, Blitzy ported the original C library&#8217;s test/example.c and test/infcover.c test harnesses. The rewritten library prohibits unsafe code in the core Rust crate and confines unsafe operations to a foreign function interface (FFI) boundary crate, providing a C-compatible shared library, libz. so, intended to work with existing applications without requiring source code changes.so, intended to work with existing applications without requiring source code changes.</p>
+
+
+
+<p class="wp-block-paragraph">Blitzy allows engineers to restrict agents to compatibility-only migrations, deferring architectural changes to separate projects. Deshmukh recommends differential testing using historical production inputs and outputs from the legacy system to evaluate the rewritten implementation.</p>
+
+
+
+<h2 id="h-where-autonomous-validation-stops" class="wp-block-heading">Where autonomous validation stops</h2>
+
+
+
+<p class="wp-block-paragraph">Blitzy&#8217;s BlueZ rewrite implemented 51 D-Bus interfaces, but runtime compatibility with the original C implementation remains unverified. Although agents produced benchmark suites, Blitzy&#8217;s CI environment lacked the Bluetooth hardware needed to determine whether the rewrite meets its latency and throughput requirements.</p>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://github.com/Blitzy-Sandbox/blitzy-bluez/blob/blitzy-f8bb386e-3c8b-4390-9101-fe00403e916e/blitzy/documentation/Project%20Guide.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">project guide</a> also identifies 272 unsafe Rust blocks confined to FFI boundary modules that still require a manual security audit on target hardware.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;In a tuned system, the regression you don&#8217;t measure is the one that gets you paged at 3 a.m.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;In a tuned system, the regression you don&#8217;t measure is the one that gets you paged at 3 a.m.,&#8221; Deshmukh tells <em>The New Stack. &nbsp;</em>&#8220;Benchmarks against the original, on production-shaped load, need to be run before the merge, not after go-live.&#8221;</p>
+
+
+
+<h2 id="h-approval-becomes-the-bottleneck" class="wp-block-heading">Approval becomes the bottleneck</h2>
+
+
+
+<p class="wp-block-paragraph">Engineers approve Blitzy&#8217;s action plan before agents begin generating code and retain responsibility for merging pull requests. Each run produces a project guide detailing the outstanding engineering work and estimated time to completion.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;And as understanding gets faster, approval becomes the bottleneck, so the right move is to staff and design for review instead of pretending it can be skipped,&#8221; he says.</p>
+<p>The post <a href="https://thenewstack.io/ai-agents-rust-migration/">AI rewrote legacy code and passed 4,339 tests — but the job wasn&#8217;t done</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

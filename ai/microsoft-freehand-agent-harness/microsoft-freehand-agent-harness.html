@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><title>“Mainstream harnesses have grown heavy”: Microsoft open-sourced a Bash-only agent that outscores Claude Code and Codex</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/d0a377ca-landscape-illustration-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/microsoft-freehand-agent-harness/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/d0a377ca-landscape-illustration-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of a person weighed down by an AI interface, symbolizing the burden of complex agent harnesses." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d0a377ca-landscape-illustration-scaled.jpg" />
+<p class="wp-block-paragraph">Who should decide how an AI agent tackles a task: the people who built the harness, or the model itself?<br><br>That&#8217;s a question that a team of researchers from Microsoft and three Chinese universities set out to answer with <a href="https://microsoft.github.io/FreeHand/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Freehand</a>, an experimental open-source agent harness that gives AI models far greater autonomy over how they operate.</p>
+
+
+
+<p class="wp-block-paragraph">And, it&#8217;s fair to say, developers have taken notice. Since Microsoft quietly published the code on Dec. 1, the <a href="https://github.com/microsoft/FreeHand/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Freehand repository</a> has gathered more than 11,000 GitHub stars and 900 forks. In the week to Dec. 13, it was the eighth-fastest-growing repository on all of GitHub, <a href="https://moststarred.com/trending/week" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">according to the star-tracking site MostStarred</a>, while it also ranks among the five most-starred <em>new </em>repos created in the past month, according <a href="https://github.com/search?q=created%3A%3E2026-11-13&amp;type=repositories&amp;s=stars&amp;o=desc" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">to GitHub&#8217;s repository search</a>.</p>
+
+
+
+<h2 id="h-the-bitter-lesson" class="wp-block-heading">The bitter lesson</h2>
+
+
+
+<p class="wp-block-paragraph">In <a href="https://arxiv.org/pdf/2612.02442" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">a paper</a> published in early December titled &#8220;<em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em>,&#8221; the authors contend that many of the mechanisms built into popular agent harnesses such as Claude Code and Codex are increasingly detrimental to the performance of the models they are designed to support.</p>
+
+
+
+<p class="wp-block-paragraph">The title, in fact, is a nod to an <a href="https://bitterlesson.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">influential 2019 essay</a> by reinforcement learning pioneer and Turing Award winner <a href="https://www.researchgate.net/profile/Richard-Sutton-6" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Rich Sutton</a>. Drawing on seven decades of AI research, Sutton argued that general-purpose methods that exploit increasing computing power ultimately outperform those that rely on human expertise explicitly encoded into systems &#8212; the &#8220;bitter lesson&#8221; being that much of the painstaking work researchers put into building knowledge into AI systems ultimately becomes redundant.</p>
+
+
+
+<p class="wp-block-paragraph">The Freehand researchers argue that a similar pattern is playing out in agent harness design. At its most basic, a harness operates a loop: it supplies context to the model, executes the actions the model requests, and feeds the results back so the model can decide what to do next.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Mainstream harnesses have grown heavy.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Around this loop, the authors note that &ldquo;mainstream harnesses have grown heavy.&rdquo; Codex, for example, supplies thousands of words of behavioral instructions and more than 20 callable tools; Claude Code has a similarly extensive tool set and issues reminders during execution; and Gemini CLI prescribes a sequence of research, planning and execution.</p>
+
+
+
+<p class="wp-block-paragraph">Such mechanisms were introduced to compensate for the limitations of earlier generations of AI models. As those models become more capable, the researchers argue, the very mechanisms designed to support them risk getting in their way.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;For weaker models these presets are a crutch; for frontier models they become a cage,&rdquo; the researchers note.</p>
+
+
+
+<p class="wp-block-paragraph">There is already some precedent for stripping back the agent harness. Projects such as <a href="https://thenewstack.io/deepseek-harness-open-source-plugins/" class="local-link">DeepSeek&#8217;s open-source agent harness</a>, which debuted in August, include a minimalist mode that exposes just two tools to the model: a Bash shell and a text editor.</p>
+
+
+
+<p class="wp-block-paragraph">And then <a href="https://thenewstack.io/pi-agent-mcp-codemode/" class="local-link">there is Pi</a>, a lightweight, extensible coding agent that has sought to conserve context space by allowing models to discover Model Context Protocol (MCP) tools as needed rather than loading their definitions upfront.</p>
+
+
+
+<p class="wp-block-paragraph">Freehand&#8217;s authors, in fact, highlight Pi as an influence on their own project. </p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Among practitioner systems, Pi is a key conceptual precursor that inspired the minimalist direction, arguing that frontier models already know how to act as coding agents without heavy prompts and advocating lightweight shell tooling,&#8221; they wrote. </p>
+
+
+
+<p class="wp-block-paragraph">With Freehand, the researchers essentially sought to test what happens when models are given little more than a Bash shell, the ability to manage their own working memory, and information about their resource consumption.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;As models grow stronger, the best harness is the one that decides the least,&rdquo; the researchers conclude.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;As models grow stronger, the best harness is the one that decides the least.&#8221;</p>
+</blockquote>
+
+
+
+<h2 id="h-putting-freehand-to-work" class="wp-block-heading">Putting Freehand to work</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft has released Freehand under a permissive MIT license, with developers able to use it as a standalone coding agent through a terminal, browser, or desktop application.</p>
+
+
+
+<p class="wp-block-paragraph">Freehand is part of Microsoft Research&#8217;s wider <a href="https://github.com/microsoft/FreeHand/#agentopt-series" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AgentOpt series</a>, a collection of research projects exploring how different components of AI agent systems, including skills, training environments and evaluators, can be improved.</p>
+
+
+
+<p class="wp-block-paragraph">The desktop application, currently in beta, sports a familiar chat-based interface alongside a file browser, Git controls and a terminal. In one demonstration, the researchers task OpenAI&#8217;s GPT-6-astra model with adding a <code>word_count</code> function to a Python file called <code>textkit.py</code>, complete with tests. The model inspects the existing code, implements the function, writes seven new tests, and runs the full test suite, with all 12 tests passing in 22 seconds.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can switch between the desktop and terminal interfaces without losing their session, or access Freehand through compatible code editors via the <a href="https://agentclientprotocol.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Agent Client Protocol</a>.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="800" height="547" src="https://cdn.thenewstack.io/media/2026/12/d8c0d71f-gifmain.gif" alt="Freehand's desktop coding agent in action." class="wp-image-22846367"/><figcaption class="wp-element-caption"><em>Freehand&#8217;s desktop coding agent in action.</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">What happens behind the scenes, however, differs considerably from most coding agents. Freehand&#8217;s default system prompt runs to around 200 words and serves primarily to explain the environment in which the model is operating. With access to Bash, the model can devise its own tools and scripts, determine how long commands should run, and directly edit its conversation history to discard information it no longer needs.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can enable automatic context compaction if they wish, though it&#8217;s disabled by default. Freehand also retains a fallback mechanism that summarizes the conversation when it can no longer fit within the model&#8217;s context window.</p>
+
+
+
+<p class="wp-block-paragraph">The researchers found that this approach could have a particularly pronounced impact on costs. Across five benchmarks using OpenAI&#8217;s GPT-6-astra and Anthropic&#8217;s Claude Opus 5.5, Freehand achieved an average score of 63.2%, compared with 58.4% for the models&#8217; respective first-party harnesses, Codex and Claude Code. The average cost per task was $3.41, versus $6.48 &#8212; a reduction of around 47%.</p>
+
+
+
+<p class="wp-block-paragraph">Freehand also came out ahead of OpenCode, Pi, and DeepSeek Harness on both measures. The differences in execution time were less pronounced, with Freehand averaging 31.7 minutes per task, compared with 33 minutes for the first-party harnesses.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bad7688b-readme-header-benchmarks-1024x576.png" alt="Freehand benchmark results against rival agent harnesses." class="wp-image-22846368"/><figcaption class="wp-element-caption"><em>Freehand benchmark results against rival agent harnesses.</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">There is an important qualification to those results, however. When the researchers ran a separate set of tests using less capable models, including Claude Sonnet 5.5 and GPT-6 Sol, those models performed better with their respective first-party harnesses. This suggests that developers considering Freehand will need to be particularly mindful of which models they use with it.</p>
+
+
+
+<h2 id="h-giving-models-a-free-hand" class="wp-block-heading">Giving models a free hand</h2>
+
+
+
+<p class="wp-block-paragraph">Freehand is available to install from the <a href="https://pypi.org/project/freehand-ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Python Package Index (PyPI)</a> via <code>pip install freehand-ai</code>, after which developers can authenticate with their preferred model provider and launch the agent from a project directory.</p>
+
+
+
+<p class="wp-block-paragraph">Freehand supports OpenAI and Anthropic directly, as well as models available through Amazon Bedrock, Microsoft Foundry, Google Vertex AI, and OpenAI-compatible APIs. ChatGPT Plus and Pro subscribers can also sign in using their existing accounts, and developers can switch between models and providers mid-session.</p>
+
+
+
+<p class="wp-block-paragraph">Freehand supports macOS and Linux, with its terminal and browser interfaces also accessible on Windows through Windows Subsystem for Linux (WSL2). Developers can download the desktop application directly from the project&#8217;s <a href="https://github.com/microsoft/FreeHand/releases" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">GitHub Releases page</a>, with preview installers available for Apple Silicon Macs and Linux. The installers are currently unsigned, though developers can also build the application from source. Native Windows support is in development.</p>
+
+
+
+<p class="wp-block-paragraph">One of the more consequential aspects of Freehand&#8217;s design, however, concerns security. The project, which Microsoft designates as alpha-stage software, has no built-in sandboxing or command approval mechanism.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Alpha. Freehand has no sandbox: the model&#8217;s commands run with your permissions and nothing asks first,&rdquo; the developers caution in the project&#8217;s <a href="https://github.com/microsoft/FreeHand/blob/main/README.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">README</a>.</p>
+
+
+
+<p class="wp-block-paragraph">This means the agent can access the user&#8217;s files, network, credentials and environment variables. Microsoft recommends running Freehand inside a container or virtual machine when working with untrusted code. The project also says it collects no telemetry, and that project-specific instructions and skills are loaded only from directories the user has explicitly trusted.</p>
+
+
+
+<p class="wp-block-paragraph">The research could also have implications for how developers build their own agents. In a <a href="https://devblogs.microsoft.com/agent-framework/freehand-with-maf/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a> last Thursday, Microsoft senior software engineer <a href="https://www.linkedin.com/in/eavanvalkenburg/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Eduard van Valkenburg</a> demonstrated how developers can replicate Freehand&#8217;s core design using existing components of the <a href="https://github.com/microsoft/agent-framework" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Microsoft Agent Framework</a>, without requiring any changes to the framework itself. His Python sample also uses Docker to isolate command execution.</p>
+
+
+
+<p class="wp-block-paragraph">To put the approach to the test, van Valkenburg tasked GitHub Copilot CLI and his Freehand-inspired agent, running four different models, with fixing a serialization bug in the Agent Framework codebase. All five attempts produced the same fix and passed 48 independent checks, though the estimated costs of running the four models through the experimental harness ranged from $0.79 with GPT-6-astra to half a cent with Claude Haiku 5.5.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;What stands out is that a small assembly of existing Agent Framework components reached the same fix, and that the model choice becomes a direct cost lever you can see on the meter.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Van Valkenburg acknowledged that the bug was relatively straightforward, and that more complex tasks might require a more capable model. But the experiment illustrates how developers might build lightweight agents of their own and adjust their choice of model according to the demands of individual tasks.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;What stands out is that a small assembly of existing Agent Framework components reached the same fix, and that the model choice becomes a direct cost lever you can see on the meter,&rdquo; van Valkenburg wrote.</p>
+<p>The post <a href="https://thenewstack.io/microsoft-freehand-agent-harness/">&#8220;Mainstream harnesses have grown heavy&#8221;: Microsoft open-sourced a Bash-only agent that outscores Claude Code and Codex</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

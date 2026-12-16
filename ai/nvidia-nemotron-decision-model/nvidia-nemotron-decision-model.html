@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head><title>Nvidia’s new Nemotron decision model gives AI agents two modes to choose from</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2025/12/ac9a49ad-img_0477-edit-scaled-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/nvidia-nemotron-decision-model/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2025/12/ac9a49ad-img_0477-edit-scaled-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="The crowd leaving Nvidia&#039;s GTC 2025 event in San Jose, CA." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2025/12/ac9a49ad-img_0477-edit-scaled.jpg" />
+<p class="wp-block-paragraph">Nvidia on Tuesday launched <a href="https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Nemotron 3.5 Decision</a>, a new open decision model based on Mistral that aims to be small (at 8B), fast, and accurate.</p>
+
+
+
+<p class="wp-block-paragraph">Decision models are still fairly new and skip text generation altogether. Developers give them some context (a support ticket or a proposed tool call, for example), a question, and a short list of possible answers, and the model scores every one of those answers, usually in just a token or two.</p>
+
+
+
+<p class="wp-block-paragraph">For agents, which often make dozens of these small calls on every run, that&#8217;s a lot faster and cheaper than having a full LLM reason through each call. And since those scores are probabilities, an application can pass the calls the model isn&#8217;t sure about to a larger model or a human.</p>
+
+
+
+<p class="wp-block-paragraph">Nvidia says decision models already accounted for 21% of all requests on <a href="https://openrouter.ai/rankings/decisions" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenRouter</a> between mid-September and late October.</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<div class="youtube-embed-wrapper"><iframe loading="lazy" title="Introducing NVIDIA Nemotron 3.5 Decision" width="500" height="281" src="https://www.youtube.com/embed/fAKIghb2pXg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">And while it feels like everybody is now <a href="https://thenewstack.io/decision-models-system-one/" class="local-link">launching a decision model</a>, Nvidia is doing something interesting here by giving the model two operating modes: there is a &#8216;fast&#8217; mode that can read the context of a question once and then provide answers to several questions in the same pass, and an &#8216;accurate&#8217; mode, which reads the context once per question. That takes longer, but provides better answers.</p>
+
+
+
+<p class="wp-block-paragraph">Joey Conway, Nvidia&#8217;s senior director of generative AI software for enterprise, tells <em>The New Stack</em> that the company&#8217;s goal is always to &#8220;try and find ways to make things as open as we can, and then also make things as secure and efficient as we can.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Conway recommends the fast mode for scenarios where latency is critical, like cybersecurity. &#8220;If you&#8217;re inside an agentic loop and you&#8217;re thinking about tool calling, it&#8217;s probably worth doing the smarter, accurate mode because taking 10, 20, 100 milliseconds longer isn&#8217;t going to make a big difference inside an agentic loop,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">Nemotron 3.5 Decision is a dense model with about 8.5 billion parameters and a 128K-token context window. A single request can include up to 512 questions with as many as 256 options each.</p>
+
+
+
+<p class="wp-block-paragraph">Conway says that in Nvidia&#8217;s 4-bit <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NVFP4</a> format, it needs about 4 to 6 GB of memory (the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">BF16 version</a> needs about 17 GB). At that size, developers can run several copies side by side to allow agents to work through thousands of decisions &#8212; or run it locally on a desktop machine like Nvidia&#8217;s <a href="https://thenewstack.io/nvidia-dgx-spark-the-new-stack-developers-guide/" class="local-link">DGX Spark</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Like with most other Nemotron models, Nvidia is not just making the model weights available but also the necessary checkpoints for others to post-train the model on their own examples with the help of open recipes in <a href="https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NVIDIA NeMo AutoModel</a> and <a href="https://github.com/NVIDIA/model-distillation-finetuning-recipes" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">PyTorch</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Companies like DocuSign, Plurai, and Writer have already used the base model to post-train it on their data and seen double-digit accuracy increases on some of their tasks.</p>
+
+
+
+<p class="wp-block-paragraph">Since decision models are small, Conway notes, it will be easier for businesses and researchers to tune these models to their needs.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Because it&#8217;s a little bit smaller model, and having a lot of the open data, it enables more researchers to get involved and more iterations to happen,&#8221; he says. &#8220;And so I think that&#8217;s like another exciting benefit to this approach. Plus it gives enterprises a lot more control and flexibility. It gives them the transparency, so they can see the data that went into it and understand how we trained it.&#8221;</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/39c02a9b-figure-3-post-training-results-docusign-plurai-writer-1024x576.png" alt="" class="wp-image-22846623"/><figcaption class="wp-element-caption">Nemotron 3.5 Decision after post-training. Credit: Nvidia.</figcaption></figure>
+
+
+
+<h2 id="h-routing-security-and-triage" class="wp-block-heading">Routing, security, and triage</h2>
+
+
+
+<p class="wp-block-paragraph">Conway says most of the early adoption for these models falls into three areas: screening incoming prompts, routing queries to the right open or closed model, and picking the right tool or enterprise API to work on a given task.</p>
+
+
+
+<p class="wp-block-paragraph">For routing, Nvidia is pairing the model with <a href="https://github.com/NVIDIA-NeMo/Switchyard" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NeMo Switchyard</a>, its open source library for routing queries across a mix of open and closed models. Until now, Switchyard relied on algorithms, classifier models, or larger LLMs to make those calls, Conway says. A decision model, especially one post-trained on a company&#8217;s most common workloads, can route a query in tens of milliseconds. ServiceNow is already using that combination in its Arc agent.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We actually think it&#8217;ll make it easier for companies to adopt that paradigm of closed and open because a decision model can be quick in routing queries, so the end user doesn&#8217;t necessarily feel a delay,&#8221; Conway says.</p>
+
+
+
+<p class="wp-block-paragraph">He also expects more teams to use decision models for re-ranking in RAG pipelines, where they can sometimes beat dedicated re-rankers on speed.</p>
+
+
+
+<h2 id="h-built-on-mistral" class="wp-block-heading">Built on Mistral</h2>
+
+
+
+<p class="wp-block-paragraph">&#8220;The base model the team built off of is a Mistral model,&#8221; Conway says. &#8220;And that way we&#8217;re able to keep some of, we&#8217;ll say, the Western safety and security standards that go into those models.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">According to the model card, Nvidia developed Nemotron 3.5 Decision from <a href="https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-8B" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Nemotron-Labs-Diffusion-8B</a>, a research model it released in May that can switch between autoregressive, diffusion, and self-speculative decoding. The card lists the architecture as a <a href="https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Ministral 3</a> dense transformer with bidirectional attention.</p>
+
+
+
+<p class="wp-block-paragraph">Mistral is a member of the <a href="https://thenewstack.io/nvidia-tier2-nemotron-coalition/" class="local-link">Nemotron Coalition</a>, which Nvidia launched in March. But Conway notes Mistral&#8217;s (and the coalition&rsquo;s) contribution to the decision model was informal, though he expects more formal contributions from the coalition going forward.</p>
+
+
+
+<p class="wp-block-paragraph">Most of the training data was either synthetic or open source, he says, and the model card puts the training set at more than 19 million examples. Getting all of it ready took about three months, in part because the team checks the licenses on every dataset before it ships.</p>
+
+
+
+<p class="wp-block-paragraph">Conway says Nvidia views these open models as &#8220;strategic assets for US industries and cybersecurity&rdquo; (though the base for this model comes from Paris).</p>
+
+
+
+<h2 id="h-availability-and-license" class="wp-block-heading">Availability and license</h2>
+
+
+
+<p class="wp-block-paragraph">Nemotron 3.5 Decision is available now on Hugging Face (in <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">BF16</a> and <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NVFP4</a> versions) and <a href="https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">build.nvidia.com</a>, as well as on OpenRouter and Blackbox AI. </p>
+
+
+
+<p class="wp-block-paragraph">Developers can also deploy it through Amazon SageMaker JumpStart, Google Cloud, and Microsoft Foundry, use GPU clouds like Crusoe, DeepInfra, and Lambda, or run it locally with vLLM, SGLang, or llama.cpp.</p>
+
+
+
+<p class="wp-block-paragraph">Nvidia is releasing the model under <a href="https://openmdw.ai/license/1-1/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenMDW 1.1</a>, the same permissive license it uses for its other Nemotron 3.5 models. It covers the weights as well as the associated data, documentation, and code, and puts no restrictions on what developers do with the model&#8217;s outputs.</p>
+
+
+
+<h2 id="h-what-s-next" class="wp-block-heading">What&#8217;s next</h2>
+
+
+
+<p class="wp-block-paragraph">Conway says a mixture-of-experts (MoE) version probably won&#8217;t happen in the short term, since the model is already small enough. Instead, the team is looking at a different architecture.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Maybe you could have an autoregressive and a decision model merged into one,&#8221; Conway says. &#8220;And so you could then have two modes of reasoning, like this mode of a decision model where it&#8217;s just quick and simple, like one output token. And it could maybe also decide itself that it needs to reason through something longer inside the same model.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Nvidia has already done something similar with Nemotron-Labs-Diffusion, which handles three decoding modes in a single model. The decision model also hasn&#8217;t made the jump to Nvidia&#8217;s <a href="https://thenewstack.io/nvidia-nemotron-4-models/" class="local-link">Nemotron 4 family</a> yet, which Conway says is coming next.</p>
+<p>The post <a href="https://thenewstack.io/nvidia-nemotron-decision-model/">Nvidia&#8217;s new Nemotron decision model gives AI agents two modes to choose from</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

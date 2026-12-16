@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head><title>Factory’s mobile app has no human owner — a fleet of AI agents runs it instead</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/259425d5-getty-images-0gfedlukaji-unsplash-1-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/factory-workstreams-coding-agents/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/259425d5-getty-images-0gfedlukaji-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Fleet of robots" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/259425d5-getty-images-0gfedlukaji-unsplash-1-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Factory is rolling out Workstreams, the successor to the one-shot Missions model it shipped in January. </strong>The persistent, model-agnostic harness uses a goal-based orchestrator to coordinate fleets of coding agents across an engineering organization, letting them share memory and operate across multiple services and backends.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Most coding agents today are built around one developer working with one agent. That&#8217;s great for individual productivity, but it&#8217;s not how software gets built at a large enterprise.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;Most coding agents today are built around one developer working with one agent. That&#8217;s great for individual productivity, but it&#8217;s not how software gets built at a large enterprise,&#8221; <a href="https://www.linkedin.com/in/enoreyes/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Eno Reyes</a>, CTO/cofounder of Factory tells <em>The New Stack</em>.</p>
+
+
+
+<p class="wp-block-paragraph">Some enterprises have tried to address this by <a href="https://thenewstack.io/enterprise-ai-agent-harness/" class="local-link">owning the harness layer themselves</a> rather than the model. Factory is already using Workstreams to maintain its own software, including its mobile application and the <a href="https://thenewstack.io/nvidia-droid-harness-nemotron/" class="local-link">underlying agent harness</a>.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Our mobile app has no human owner (100% of PRs have been created and reviewed by the fleet of agents in the single workstream), and our harness is entirely maintained by workstreams that propose fixes to it and merge them automatically when they pass the team&rsquo;s checks,&#8221; Reyes tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph">Workstreams is also in use at T-Mobile, while Factory&#8217;s broader customer base includes Adyen, RBC, Blackstone, and Nvidia.</p>
+
+
+
+<h2 id="h-how-the-orchestrator-coordinates-agents" class="wp-block-heading">How the orchestrator coordinates agents</h2>
+
+
+
+<p class="wp-block-paragraph">Rather than following a predetermined coordination structure, Factory&#8217;s orchestrator decides how to distribute assignments during execution.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;A goal-based orchestrator designs the coordination as it goes, a bit like a CEO, and works out with the individual agents how to split and merge the work.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;A goal-based orchestrator designs the coordination as it goes, a bit like a CEO, and works out with the individual agents how to split and merge the work,&#8221; Reyes tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph">The architecture resembles the <a href="https://thenewstack.io/cursor-google-multiplayer-swarm/" class="local-link">coordinator-and-worker pattern adopted by rival tools</a>, in which one agent manages the broader objective while delegating assignments to other agents.</p>
+
+
+
+<p class="wp-block-paragraph">The orchestrator can distribute work directly among a handful of agents but relies on Git to coordinate larger fleets. Each agent retains ownership of a particular area for the duration of the workstream and resolves merge conflicts arising from its own PRs.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Agents don&#8217;t inherit each other&#8217;s conversations. They compact their own context as they work and write plans, notes and findings to a shared folder that every agent reads, so when the work moves to a new agent or a different model, the context is already there,&#8221; Reyes tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph">The company hasn&#8217;t detailed how active execution state transfers between agent runtimes or how agents reconcile contradictory information in shared memory.</p>
+
+
+
+<h2 id="h-parallel-vulnerability-remediation" class="wp-block-heading">Parallel vulnerability remediation</h2>
+
+
+
+<p class="wp-block-paragraph">One of the first applications built on Workstreams is a vulnerability remediation system that polls an organization&#8217;s existing security scanners every hour and assigns individual agents to investigate newly identified vulnerabilities.</p>
+
+
+
+<p class="wp-block-paragraph">Agents assess whether vulnerabilities affect production software, submit tested fixes for human approval and resume remediation if subsequent scans detect the vulnerability again.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Normal automation fires blind and walks away,&#8221; Reyes tells <em>The New Stack</em>, referring to dependency-update bots that can overlook pinned versions and downstream build compatibility.</p>
+
+
+
+<h2 id="h-allocating-tokens-by-outcome" class="wp-block-heading">Allocating tokens by outcome</h2>
+
+
+
+<p class="wp-block-paragraph">More than 60% of Factory&#8217;s tokens are now allocated by outcome, up from zero in September. Administrators can set monthly usage limits across engineering teams and adjust budgets based on each team&#8217;s results.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;An interesting data point is that teams that were spending more on inference weren&#8217;t necessarily getting better results,&#8221; Reyes tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph">The company&#8217;s recently published <a href="https://factory.com/enterprise-intelligence-index" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Enterprise Intelligence Index</a> found that starting at low reasoning effort and escalating only when tests failed consumed 26% to 47% fewer credits than running both attempts at a model&#8217;s best-scoring reasoning setting, reinforcing findings from other evaluations on the relationship between <a href="https://thenewstack.io/astra-reasoning-effort-cost/" class="local-link">reasoning effort and cost per task</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Factory has not disclosed how much additional inference the orchestrator consumes as the fleet grows.</p>
+
+
+
+<h2 id="h-where-git-coordination-fails" class="wp-block-heading">Where Git coordination fails</h2>
+
+
+
+<p class="wp-block-paragraph">Agents modifying separate files can introduce incompatible changes without triggering a merge conflict, particularly when their assignments involve interdependent services or shared dependencies.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;With Workstreams, every fix goes through the same required checks as any change a person writes. If it fails a check or collides with another fix, it goes back to the agent that opened it until it&#8217;s green.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;With Workstreams, every fix goes through the same required checks as any change a person writes. If it fails a check or collides with another fix, it goes back to the agent that opened it until it&#8217;s green,&#8221; Reyes tells <em>The New Stack.</em></p>
+
+
+
+<p class="wp-block-paragraph">As Workstreams scales, its reliability will depend in part on an organization&#8217;s existing test infrastructure and how effectively the orchestrator manages dependencies between concurrent assignments. Factory has yet to publish performance data establishing the practical limits of the architecture.</p>
+<p>The post <a href="https://thenewstack.io/factory-workstreams-coding-agents/">Factory&#8217;s mobile app has no human owner — a fleet of AI agents runs it instead</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

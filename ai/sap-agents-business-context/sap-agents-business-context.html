@@ -1,0 +1,237 @@
+<!DOCTYPE html><html><head><title>“It’s never just SAP”: what SAP’s own executives really think about AI agent context</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/9b1df2e6-img_5739-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/sap-agents-business-context/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/9b1df2e6-img_5739-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9b1df2e6-img_5739-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>SAP&#8217;s pitch for managing a business&#8217; AI agents</strong> rests on a straightforward argument: The company also runs many of the systems where its customers&#8217; business actually happens, so its agents should understand that business better than any general-purpose model ever could.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s an argument that came up in almost every conversation&nbsp;<em>The New Stack</em>&nbsp;had with SAP executives at the company&#8217;s recent&nbsp;<a href="https://www.sap.com/blogs/top-sap-connect-2026-announcements" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Connect conference</a>&nbsp;in Las Vegas in October, where, among other things, SAP launched a new batch of&nbsp;<a href="https://thenewstack.io/sap-sapphire-ai-context/" class="local-link">Joule</a>&nbsp;assistants for finance, procurement and other parts of a business&#8217; daily operations.</p>
+
+
+
+<p class="wp-block-paragraph">But many businesses are still wary of handing that work to a language model.</p>
+
+
+
+<p class="wp-block-paragraph">As <a href="https://www.linkedin.com/in/manojswaminathan/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Manoj Swaminathan</a>, the president and chief product officer for <a href="https://www.sap.com/products/business-applications.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SAP Autonomous Suite</a>, noted in an interview at Connect, &#8220;The fear that people have is because these are language models; they are phenomenal with their reasoning ability, but they don&#8217;t give you consistency, right? So how can you, as part of the business, give the consistency without compromising on the reasoning intelligence? That&#8217;s what this context layer really provides.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Yet, while SAP knows a lot about a company&#8217;s operations, it still only creates and manages a part of that overall business context.</p>
+
+
+
+<p class="wp-block-paragraph">Quite a lot of data, after all, also tends to sit in platforms like Salesforce, Snowflake, and often homegrown systems&mdash;and the definitions that make one company different from the next belong to the customer, not SAP. Also, some of the most useful knowledge in a company never gets written down at all.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Not one vendor will claim or can claim to own the entire customer&#8217;s data gravity. It&#8217;s highly distributed.&#8221; &mdash; Irfan Khan</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">As <a href="https://www.linkedin.com/in/irfan-ak-khan/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Irfan Khan</a>, SAP&#8217;s president and chief product officer for data and analytics, tells&nbsp;<em>The New Stack</em>, &#8220;Not one vendor will claim or can claim to own the entire customer&#8217;s data gravity. It&#8217;s highly distributed.&#8221;</p>
+
+
+
+<h2 id="h-what-sap-already-knows" class="wp-block-heading">What SAP already knows</h2>
+
+
+
+<p class="wp-block-paragraph">The context SAP does own goes well beyond what its public APIs expose, Swaminathan says. The company&#8217;s <a href="https://www.sap.com/products/artificial-intelligence/knowledge-graph.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Knowledge Graph</a> and ontology also draw on its data models, the relationships between them and the business rules in its code, including private methods and APIs SAP doesn&#8217;t publish. SAP says this graph currently&nbsp;<a href="https://news.sap.com/2026/10/sap-connect-sap-puts-autonomous-enterprise-to-work/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">maps more than 7 million data fields</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can tap into that context, too. When they, for example, describe what they want to build in Joule Studio, SAP&#8217;s agent development environment, it uses the same graph to generate the agent or workflow, and it carries over the user permissions from the backend systems it connects to.</p>
+
+
+
+<p class="wp-block-paragraph">The data SAP generates still stays in its applications, and Swaminathan notes that SAP&#8217;s agents run on top of those applications and aren&#8217;t meant to replace them.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Without that, you don&#8217;t have the right context. So then, you&#8217;re no different than any public LLM at that point of time, which is not of a high value, right?&#8221; he says.</p>
+
+
+
+<h2 id="h-the-data-sap-doesn-t-own" class="wp-block-heading">The data SAP doesn&#8217;t own</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/dominik-mark-metzger/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dominik Metzger</a>, president and global head of&nbsp;<a href="https://news.sap.com/2026/10/industry-ai-deep-industry-knowledge-fde-measurable-value" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Industry AI</a>&nbsp;at SAP, says, &#8220;It&#8217;s never just SAP, right? There&#8217;s always an app, a legacy system here, there, right?&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">For the most part, SAP now wants to leave all of that non-SAP data right where it is. With Dremio, which&nbsp;<a href="https://news.sap.com/2026/07/sap-completes-dremio-acquisition/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SAP acquired</a>&nbsp;this year, Business Data Cloud (SAP&#8217;s platform for pulling SAP and non-SAP data together) can reach Apache Iceberg tables in other data lakes through a shared Polaris catalog instead of copying them.</p>
+
+
+
+<p class="wp-block-paragraph">Khan says customers who copy SAP data into another platform usually end up building pipelines and rebuilding its semantics there before their agents can use it.</p>
+
+
+
+<p class="wp-block-paragraph">In our conversation, Khan uses the example of a business with one record for a customer and 15 others that actually might be the same customer. You can match and merge those, but before long, another version shows up in a different system. Now you need a rule for which one survives.</p>
+
+
+
+<p class="wp-block-paragraph">Similarly, a renewals agent needs to know that the account up for renewal in Salesforce is the same customer with an overdue invoice in SAP.</p>
+
+
+
+<p class="wp-block-paragraph">SAP&#8217;s own Master Data Governance tool only ever handled this for its core ERP system, Khan says. That&#8217;s a big reason SAP&nbsp;<a href="https://news.sap.com/2026/05/sap-completes-acquisition-of-reltio/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">bought Reltio</a>, whose master data software is API-first and comes with prebuilt templates for industries like pharma and healthcare.</p>
+
+
+
+<p class="wp-block-paragraph">Reltio is now&nbsp;<a href="https://www.sap.com/products/data-cloud/reltio.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">generally available in Business Data Cloud</a>, where it reconciles records across SAP and third-party systems.</p>
+
+
+
+<h2 id="h-sap-s-ontology-and-yours" class="wp-block-heading">SAP&#8217;s ontology, and yours</h2>
+
+
+
+<p class="wp-block-paragraph">&#8220;Does SAP have an ontology layer? Yes, we do. Does the customer have one? Yes, they do. So then, how do you build the bridge between all of these?&#8221; Khan tells&nbsp;<em>The New Stack</em>.</p>
+
+
+
+<p class="wp-block-paragraph">SAP will supply the definitions that come with its applications, Khan says, &#8220;but there&#8217;s a whole load of non-SAP data, and we don&#8217;t have that naturally mapped into our ontology layer.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">At TechEd in Berlin, a few weeks after Connect, SAP announced&nbsp;<a href="https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Ontology Manager</a>, a Business Data Cloud tool that will let teams build their own views of the Knowledge Graph for a specific job. A beta is scheduled for the first quarter of 2027.</p>
+
+
+
+<h2 id="h-industry-knowledge" class="wp-block-heading">Industry knowledge</h2>
+
+
+
+<p class="wp-block-paragraph">Metzger&#8217;s Industry AI team, which for now focuses at least on SAP&#8217;s largest customers, builds those definitions with them.</p>
+
+
+
+<p class="wp-block-paragraph">In our conversation, Metzger uses the example of a pharmaceutical customer that spent the first two weeks of an engagement with a frontier model company just explaining how batch production works. Only after those two weeks could the two sides even start talking about what the customer actually wanted to build.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We know the domain and really, really complex stuff super well, right? Because we have essentially reinvented processes in these industry verticals for decades,&#8221; Metzger says.</p>
+
+
+
+<p class="wp-block-paragraph">By default, his team only works through forward-deployed engineers. A typical engagement, Metzger explains, starts with two to four weeks of defining the problem with the customer, followed by another eight to 12 weeks of building a proof of value in the customer&#8217;s own environment.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I always tell our customers it&#8217;s technically free of charge, but you invest a lot, right? Because you need to bring your A-game people, and yes, they might be tied up in firefighting a supply chain disruption, or yes, they might be deep in your S/4HANA program. But still, without them, let&#8217;s not even get started,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">SAP&#8217;s data labs, meanwhile, build the industry ontologies for these projects and, in some cases, also train the models. This usually means pretraining an open-weight model on synthetic data and then post-training it on the customer&#8217;s own data.</p>
+
+
+
+<p class="wp-block-paragraph">SAP does this, Metzger says, in areas where the frontier models don&#8217;t have much data to learn from, like regulatory compliance, bills of materials, or shop floor configurations. He acknowledges that this isn&#8217;t happening at scale yet, though.</p>
+
+
+
+<p class="wp-block-paragraph">Ideally, SAP can then reuse what it learned from these engagements for the next customer in the same industry (without ever sharing any data, of course), which should make every new engagement go a bit faster.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;If we ultimately are not better than a frontier lab or any AI company in time to value, a lot of the hypotheses of hey, it takes more industry depth, it takes more context, are also a little bit going out of the window,&#8221; Metzger says.</p>
+
+
+
+<h2 id="h-who-s-asking" class="wp-block-heading">Who&#8217;s asking</h2>
+
+
+
+<p class="wp-block-paragraph">Most users will run into all of that context in Joule, SAP&#8217;s AI assistant and the front door to its agents. But <a href="https://www.linkedin.com/in/tedway/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Ted Way</a>, vice president and chief product officer for SAP Business AI Product Engineering, whose team builds Joule, doesn&#8217;t expect everyone to use Joule either.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;You should be where your center of gravity is. If it means a Microsoft Copilot, a Google Gemini, or anything like that, or your own homegrown agent, that&#8217;s where your users spend the majority of the day. Great! You still have the power of Joule agents in the background that your agent can orchestrate,&#8221; Way says.</p>
+
+
+
+<p class="wp-block-paragraph">A user in Copilot, for example, might ask about late payments. Copilot can then hand that question to a Joule collections agent through SAP&#8217;s agent gateway, using the open Agent2Agent (A2A) protocol, and the Joule agent then runs it against the SAP systems and sends the answer back.</p>
+
+
+
+<p class="wp-block-paragraph">That Joule agent still has to respect what the original user is allowed to see, of course.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We&#8217;re at this conference and maybe you get a voucher for a meal, you go into the restaurant. You exchange that voucher for the restaurant gift card, and then you can use that gift card in the restaurant,&#8221; Way says.</p>
+
+
+
+<p class="wp-block-paragraph">In SAP&#8217;s case, that means a user might come in with a Microsoft Entra token, which then gets swapped for one from SAP&#8217;s own identity service. That token carries the user&#8217;s access restrictions into the SAP systems.</p>
+
+
+
+<h2 id="h-how-much-context-is-enough" class="wp-block-heading">How much context is enough</h2>
+
+
+
+<p class="wp-block-paragraph">However, as more of these agents start calling each other, the orchestrating agent also has to choose from many more of them.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;There&#8217;s a tension between giving the agents the universe and a very, very curated set of things, right? If I only say these are the only five agents that you have access to, then I&#8217;m limiting what I can do. But if I say here&#8217;s a billion agents, how do I reason over that, right?&#8221; Way says.</p>
+
+
+
+<p class="wp-block-paragraph">The same goes for the&nbsp;<a href="https://modelcontextprotocol.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Model Context Protocol</a>&nbsp;(MCP) servers and other tools these agents call.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Something like an MCP server might give you a ton of context, and how do you figure out what&#8217;s the best way to design an MCP server to make sure that it&#8217;s the most efficient, right?&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">In a&nbsp;<a href="https://news.sap.com/2026/11/build-first-agentic-use-case-new-whitepaper-road-map-enterprise-ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">recent demo from Reltio</a>, for example, a customer-success agent had to find the renewal accounts that needed attention. Without the company&#8217;s business definitions, it returned 23 accounts. With them, it returned 13 accounts and, according to SAP, used about 25% fewer tokens because it knew where to look.</p>
+
+
+
+<p class="wp-block-paragraph">Swaminathan notes that Joule also routes requests between different models to keep costs down, and when an agent moves to a different model, a prompt optimizer then adjusts its prompts for that model.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;We are also caching, so that means for a similar model call, I don&#8217;t hit the model; I hit the cache,&#8221; he says.</p>
+
+
+
+<p class="wp-block-paragraph">For Metzger&#8217;s Industry AI customers, the token bill is actually SAP&#8217;s problem, he says. Those customers pay a flat subscription; after all, that&#8217;s based on the value SAP and the customer agree a project can deliver, and SAP then takes 10% to 30% of that value.</p>
+
+
+
+<p class="wp-block-paragraph">Which model to use and how many tokens a job burns then becomes &#8220;an engineering problem, not a customer problem,&#8221; Metzger says. But that also means that for this business to work, as he notes, &#8220;we have to increase accuracy while reducing token cost.&#8221;</p>
+
+
+
+<h2 id="h-what-nobody-wrote-down" class="wp-block-heading">What nobody wrote down</h2>
+
+
+
+<p class="wp-block-paragraph">And then there&#8217;s all the knowledge that never gets written down. Every Joule agent keeps its own memory of how a given user works with it, Swaminathan says. But quite a lot of what a company knows sits outside of any one agent and, often enough, outside of any system at all.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;If you are a salesperson, how do you determine on the spot to give more discounts than a documented discount practice? So that&#8217;s knowledge that&#8217;s only in that salesperson.&#8221; &mdash; Manoj Swaminathan</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;If you are a salesperson, how do you determine on the spot to give more discounts than a documented discount practice? So that&#8217;s knowledge that&#8217;s only in that salesperson. How do you bring that into this, right?&#8221; Swaminathan says.</p>
+
+
+
+<p class="wp-block-paragraph">A sales system only records the price that salesperson ended up charging. A year later, when the same customer comes up for renewal, an agent would have no way of knowing why the discount was there in the first place.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s the kind of institutional knowledge SAP now wants to capture with&nbsp;<a href="https://www.signavio.com/company-memory/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Company Memory</a>, a layer for the policies and know-how that aren&#8217;t tied to any single agent. Swaminathan says SAP&#8217;s customers have shown strong interest, but for now, it&#8217;s still in closed beta.</p>
+<p>The post <a href="https://thenewstack.io/sap-agents-business-context/">&#8220;It&#8217;s never just SAP&#8221;: what SAP&#8217;s own executives really think about AI agent context</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

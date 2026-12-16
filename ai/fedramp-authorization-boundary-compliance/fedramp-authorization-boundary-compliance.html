@@ -1,0 +1,167 @@
+<!DOCTYPE html><html><head><title>FedRAMP compliance: The boundaries that most often get missed</title>
+<meta name="author" content="Zeen Rachidi"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/96479f08-getty-images-ftowcxy_fxe-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/fedramp-authorization-boundary-compliance/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/96479f08-getty-images-ftowcxy_fxe-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract digital waves of glowing blue and magenta particles curving against a dark background, symbolizing FedRAMP cloud authorization boundaries." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/96479f08-getty-images-ftowcxy_fxe-unsplash.jpg" />
+<p class="wp-block-paragraph">On December 7, FedRAMP&#8217;s <a href="https://thenewstack.io/machine-speed-vulnerability-discovery/" data-type="link" data-id="https://thenewstack.io/machine-speed-vulnerability-discovery/" class="local-link">vulnerability detection</a> and response (VDR) and vulnerability evaluation and reporting (VER) rules became <a href="https://fedramp.gov/notices/0017" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">mandatory</a> for every FedRAMP-certified cloud offering.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Providers under a corrective action plan get a grace period until March 7, 2027. The remediation clocks, summarized by <a href="https://www.bleepingcomputer.com/news/security/fedramp-vdr-and-ver-daily-scans-are-only-the-beginning/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">BleepingComputer</a>, run from 192 days at the gentle end to 12 hours for the worst case on the highest class. Rev5 holders validate machine-based resources at least monthly. The 20x rules follow on January 1, 2027, and FedRAMP stops accepting new Rev5 applications on June 11, 2027.</p>
+
+
+
+<p class="wp-block-paragraph">Each of those clocks starts with a finding, and each finding needs an asset. The <a href="https://fedramp.gov/2026/providers/rev5/rules/vulnerability-detection-and-response/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">detection rules</a> cover the whole cloud service offering, and the cadences for sampling resources run from every 14 days at Class A to daily at Class D. However, the rules don&#8217;t say how to find out what you have; they assume you already know.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Hostnames and account IDs are data too, and the boundary doesn&#8217;t make exceptions for metadata.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Most tools fail on the first requirement. A federal platform team on FedRAMP Moderate told us the standard SaaS version of a cloud inventory tool was out of the question, because nothing can leave the authorization boundary. Hostnames and account IDs are data too, and the boundary doesn&#8217;t make exceptions for metadata.</p>
+
+
+
+<p class="wp-block-paragraph">An authorization boundary is a list, and the list has to match the cloud.</p>
+
+
+
+<h2 id="h-1-run-the-inventory-inside-the-boundary" class="wp-block-heading">1. Run the inventory inside the boundary</h2>
+
+
+
+<p class="wp-block-paragraph">CloudQuery&#8217;s CLI runs in your environment and writes to a database you run, whether that&#8217;s Postgres, RDS, Aurora, or S3. With an offline license, sync and migrate run without a connection to the CloudQuery API, and integrations are installed into your own image.</p>
+
+
+
+<p class="wp-block-paragraph">The AWS source syncs every partition, GovCloud included, so the same configuration covers all regions. Keep your GovCloud and commercial regions separate. A global database company has run the CLI self-hosted <a href="https://thenewstack.io/governance-as-code-your-infrastructures-missing-guardrail/" data-type="link" data-id="https://thenewstack.io/governance-as-code-your-infrastructures-missing-guardrail/" class="local-link">across AWS, Azure, and GCP</a> since 2022. When it stood up its <a href="https://thenewstack.io/okta-ai-agents-fedramp/" data-type="link" data-id="https://thenewstack.io/okta-ai-agents-fedramp/" class="local-link">FedRAMP workloads in GovCloud</a>, it gave them a separate env zero organization, both because auditors like clean lines, and because a GovCloud agent should never be one misclick away from becoming the default for a commercial project. A separate deployment per partition does the same for inventory: same schema, same queries, no shared control plane.</p>
+
+
+
+<p class="wp-block-paragraph">Then ask the question your system security plan has to answer.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: sql; gutter: false; notranslate">
+SQL
+-- ssp_inventory: one row per documented component, keyed by resource_id
+SELECT i.account_id, i.region, i.instance_id,
+       i.tags-&gt;&gt;&#039;owner&#039; AS owner,
+       i._cq_sync_time AS observed_at
+FROM aws_ec2_instances i
+LEFT JOIN ssp_inventory s
+  ON s.resource_id = i.instance_id
+WHERE s.resource_id IS NULL
+   OR coalesce(i.tags-&gt;&gt;&#039;owner&#039;, &#039;&#039;) = &#039;&#039;
+ORDER BY i.account_id, i.region;
+</pre></div>
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The observed_at column matters as much as the rows, because evidence that doesn&#8217;t say when it was observed is an anecdote.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Every row is either a component the package doesn&#8217;t mention or one nobody has claimed. Both are findings you&#8217;d prefer to discover before the assessor does. The <code>observed_at</code> column matters as much as the rows, because evidence that doesn&#8217;t say when it was observed is an anecdote.</p>
+
+
+
+<h2 class="wp-block-heading">2. Make the plan say what it is</h2>
+
+
+
+<p class="wp-block-paragraph">The query finds drift after the fact. An env zero <a href="https://docs.envzero.com/guides/policies-governance/approval-policies" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">approval policy</a> prevents it in the first place, by refusing any new resource that doesn&#8217;t carry a person as its owner and an identifier for the component it belongs to.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+package env0
+
+import future.keywords.contains
+import future.keywords.if
+import future.keywords.in
+
+tag_attrs := &#x5B;&quot;tags_all&quot;, &quot;tags&quot;, &quot;labels&quot;]
+required := &#x5B;&quot;owner&quot;, &quot;component_id&quot;]
+
+taggable(rc) if {
+	some attr in tag_attrs
+	object.get(rc.change.after, attr, &quot;__absent__&quot;) != &quot;__absent__&quot;
+}
+
+has_tag(rc, key) if {
+	some attr in tag_attrs
+	v := rc.change.after&#x5B;attr]&#x5B;key]
+	is_string(v)
+	v != &quot;&quot;
+}
+
+deny contains msg if {
+	some rc in object.get(input.plan, &quot;resource_changes&quot;, &#x5B;])
+	&quot;create&quot; in rc.change.actions
+	taggable(rc)
+	some key in required
+	not has_tag(rc, key)
+	msg := sprintf(&quot;%s: missing %s tag&quot;, &#x5B;rc.address, key])
+}
+
+allow if count(deny) == 0
+</pre></div>
+
+
+<p class="wp-block-paragraph">The <code>component_id</code> value is the key into the <code>ssp_inventory</code> table above, so a resource that passes the gate arrives already matched to the document that describes it. The catch is the policy only governs deployments that go through env zero, so anything created by hand inside the boundary is the query&#8217;s job to catch, and the reason to run it regularly</p>
+
+
+
+<h2 class="wp-block-heading">3. Start the clock</h2>
+
+
+
+<p class="wp-block-paragraph">A remediation deadline starts when someone evaluates a finding. Join scanner findings to the inventory on resource ID, and the owner column tells you who gets the ticket and which clock they&#8217;re racing. The findings your scanner never produced are the bigger challenge; it&#8217;s harder when you don&#8217;t know what you don&#8217;t know, and the left join above shows the resources the scanner didn&#8217;t see.</p>
+
+
+
+<p class="wp-block-paragraph">Sampling cadences vary by class, so pick the interval that matches yours.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: sql; gutter: false; notranslate">
+SQL
+SELECT account_id, max(_cq_sync_time) AS last_seen
+FROM aws_ec2_instances
+GROUP BY account_id
+HAVING max(_cq_sync_time) &lt; now() - interval &#039;3 days&#039;;
+</pre></div>
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;An account that has stopped syncing doesn&#8217;t appear as an error; it disappears from the inventory, making the inventory look complete.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">An account that has stopped syncing doesn&#8217;t appear as an error; it disappears from the inventory, making the inventory look complete. Accounts that never synced won&#8217;t show up either, so compare the result against the list of accounts your boundary claims to contain.</p>
+
+
+
+<h2 class="wp-block-heading">What else assessors ask for</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Evidence for the package.</strong> The inventory supports component inventory evidence (CM-8) on every sync, and the same data feeds the indicators 20x asks you to validate persistently. This is an illustrative mapping to NIST 800-53, so confirm it with your assessor.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Forgotten resources.</strong> Find unused S3 buckets, detached volumes, and Lambda functions that never run. Each is an attack surface nobody remembers paying for, and each shows up in the inventory with an age and a name once the policy is in place.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Access reviews.</strong> IAM users, roles, keys, and permissions are tables too, so an AC-2 review is a query with a date on it.</p>
+
+
+
+<h2 class="wp-block-heading">Test the boundaries</h2>
+
+
+
+<p class="wp-block-paragraph">From December 7, providers are expected to show their work continuously, on assets they know exist, with durations that start the moment a finding is evaluated. Boundaries can&#8217;t just be drawn on diagrams; they must be reconciled against what&#8217;s actually running in the cloud. When the clock on a finding starts, it won&#8217;t wait for you to figure out what the finding was attached to, and every tick could have consequences.</p>
+<p>The post <a href="https://thenewstack.io/fedramp-authorization-boundary-compliance/">FedRAMP compliance: The boundaries that most often get missed</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

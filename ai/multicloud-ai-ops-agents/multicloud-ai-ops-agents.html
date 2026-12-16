@@ -1,0 +1,179 @@
+<!DOCTYPE html><html><head><title>Ops agents have arrived. The operating model hasn’t.</title>
+<meta name="author" content="Raj Nagarajan"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/5f9dc6a4-shubham-dhage-mjl0yidsi18-unsplash-1024x614.jpg">
+<link rel="canonical" href="https://thenewstack.io/multicloud-ai-ops-agents/"></head><body><article><img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/5f9dc6a4-shubham-dhage-mjl0yidsi18-unsplash-1024x614.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Interlocking 3D pill-shaped blocks in purple, pink, and blue gradients, evoking coordinated AI ops agents across clouds" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5f9dc6a4-shubham-dhage-mjl0yidsi18-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>During my 14 years building developer platforms</strong> and eCommerce services at eBay and Amazon, the most costly outages were rarely complex to resolve &mdash; they were hard to diagnose. </p>
+
+
+
+<p class="wp-block-paragraph">The network team observed packet loss, database engineers saw lock contention, and application teams faced timeouts. Ultimately, the root cause was often a configuration change made days earlier by an unrelated team. We didn&#8217;t lack monitoring tools; we lacked shared visibility into system dependencies and operational changes.</p>
+
+
+
+<p class="wp-block-paragraph">I thought about those bridge calls a lot as I followed re:Invent this year.</p>
+
+
+
+<p class="wp-block-paragraph">AWS recently <a href="https://aws.amazon.com/ops-agent/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">rebranded DevOps Agent to AWS Ops Agent</a> and <a href="https://devops.com/aws-extends-reach-of-devops-ai-agent-to-all-of-it-operations" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">expanded its scope</a> across IT operations. What began as an automated incident responder now reviews pull requests for production risk, evaluates IAM policy impacts, links multi-team investigations via &#8220;Constellations,&#8221; and executes human-approved mitigation plans. Specialized domain agents for networking and FinOps operate within this same unified context.</p>
+
+
+
+<p class="wp-block-paragraph">During his <a href="https://www.youtube.com/watch?v=z8R2Bu9C7y8" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">re:Invent keynote</a>, Swami Sivasubramanian highlighted that proliferating isolated agents creates operational friction. AWS&#8217;s solution was to unify the underlying context across domain agents, establishing shared context as a fundamental cloud building block alongside compute and storage.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft and Google are heading in the same direction. Google coordinates multiple agents behind a single <a href="https://cloud.google.com/blog/products/application-development/gemini-cloud-assist-at-next26" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Gemini Cloud Assist</a> experience, while <a href="https://techcommunity.microsoft.com/blog/appsonazureblog/-/4573607" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Microsoft lets agents collaborate</a> over the open A2A protocol.</p>
+
+
+
+<p class="wp-block-paragraph">For enterprises running several clouds and dozens of tools, the question is who coordinates those agents. That responsibility can&rsquo;t sit with any one cloud provider. Platform teams will have to own it.</p>
+
+
+
+<h2 id="h-from-incident-responder-to-lifecycle-participant" class="wp-block-heading"><strong>From incident responder to lifecycle participant</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Early operational AI focused on summarizing alerts and drafting postmortems while leaving workflows unchanged. Today&#8217;s agents directly participate across the lifecycle &#8211; evaluating code changes in CI/CD pipelines, executing verified remediations, and monitoring post-deployment stability.</p>
+
+
+
+<p class="wp-block-paragraph">Each cloud draws the line between building and operating in a different place. AWS Ops Agent reviews code changes for production risk before they deploy. Microsoft leaves code with GitHub Copilot and starts Azure SRE Agent&rsquo;s job at runtime. Google&rsquo;s Cloud Assist reaches back to design, producing deployable Terraform through Application Design Center. The development and operations sides of the DevOps loop are distinct, and the vendors disagree on where the seam sits. Wherever it sits, context has to cross it. A production risk flagged at code review is only useful if the agent investigating the incident later can see it.</p>
+
+
+
+<p class="wp-block-paragraph">I find it helpful to think about three stages:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Automated infrastructure.</strong> Pipelines, scripts, and infrastructure as code make repeatable work consistent. Engineers still make every judgment call.</li>
+
+
+
+<li><strong>AI-assisted infrastructure.</strong> Models generate code, summarize incidents, and recommend fixes. Engineers are faster, but the model of work is unchanged and still fragmented across tools.</li>
+
+
+
+<li><strong>Autonomous operations.</strong> Agents hold a continuous picture of infrastructure state, dependencies, and policy. They coordinate across domains, act within defined limits, and verify outcomes. Engineers move from executing operational work to governing the systems that do it.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Most enterprises I talk to sit firmly in stage two. The announcements at re:Invent clearly signal that the industry is building for stage three.</p>
+
+
+
+<h2 id="h-the-incident-never-belongs-to-one-team" class="wp-block-heading"><strong>The incident never belongs to one team</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Production incidents rarely respect organizational boundaries; a single outage frequently spans infrastructure code, network rules, IAM policies, and application changes owned by separate teams. Research shows that over 52% of cloud outages stem from root causes outside the surface service (<a href="https://arxiv.org/abs/2103.03649" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ICSE 2021</a>), and cross-team reassignments increase triage time by up to 10x (<a href="https://www.microsoft.com/en-us/research/?p=575580" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ICSE-SEIP 2019</a>).</p>
+
+
+
+<p class="wp-block-paragraph">Domain-specific agents inevitably stall at system boundaries without shared context &#8211; a real-time, authoritative topology of architecture, dependencies, state changes, and ownership. Connecting operational tools is insufficient without unifying system knowledge.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Connecting the tools has not connected the knowledge.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Most organizations don&#8217;t have that map today. The knowledge exists, but it&#8217;s scattered across Git repositories, cloud consoles, CMDBs, runbooks, Slack threads, and the heads of a few senior engineers. Connecting the tools has not connected the knowledge.</p>
+
+
+
+<h2 id="h-autonomy-is-earned-per-action" class="wp-block-heading"><strong>Autonomy is earned per action</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Autonomy in production is not a binary switch but a risk-adjusted spectrum. Operations should be categorized by blast radius and reversibility:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Recommend.</strong> The agent explains what it would do and why.</li>
+
+
+
+<li><strong>Prepare.</strong> It stages the change, such as a pull request, a rollback plan, or a scaling action, for a human to approve.</li>
+
+
+
+<li><strong>Execute with approval.</strong> It acts once a named human signs off, and logs everything.</li>
+
+
+
+<li><strong>Execute and verify.</strong> For low-risk, well-understood actions, it acts within policy and proves the outcome.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">StackGen&#8217;s <a href="https://stackgen.com/state-of-reliability-2026/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>State of Reliability 2026</em></a> study indicates that ~10% of disclosed incidents stem from AI actions, underscoring that explicit governance controls are essential prerequisites for safe production autonomy.</p>
+
+
+
+<h2 id="h-what-platform-teams-can-do-now" class="wp-block-heading"><strong>What platform teams can do now</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Platform teams should focus on the following core prerequisites:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Standardize System Context.</strong> Ensure resources, dependencies, and ownership are automatically mapped and accessible to agents.</li>
+
+
+
+<li><strong>Implement Agent Identities.</strong> Assign scoped, auditable least-privilege identities rather than shared credentials.</li>
+
+
+
+<li><strong>Define Autonomy Boundaries.</strong> Classify standard operational actions into approval tiers based on system impact.</li>
+
+
+
+<li><strong>Automate Verification.</strong> Require automated verification of system health before closing remediations.</li>
+
+
+
+<li><strong>Structure Operational Memory.</strong> Convert postmortems, runbooks, and architecture decisions into machine-readable assets.</li>
+
+
+
+<li><strong>Plan past one provider.</strong> Keep the coordination layer under your control, spanning every cloud and tool you run.</li>
+</ol>
+
+
+
+<h2 id="h-the-operating-model-is-the-real-product" class="wp-block-heading"><strong>The operating model is the real product</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Every major infrastructure shift followed the same arc. Cloud, DevOps, and platform engineering each began as tooling and ended as a new operating model. The organizations that gained most redesigned how work flowed instead of bolting new tools onto old processes.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The winners won&#8217;t be the teams with the most agents.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Agentic operations will follow that arc. The winners won&#8217;t be the teams with the most agents. They&#8217;ll be the teams that combine specialized intelligence, shared context, cross-platform coordination, and enforceable governance into one coherent way of running infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph">At <a href="https://stackgen.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">StackGen</a>, that is the bet behind what we call the Autonomous Operations Factory: an operating model in which governed AI agents build, operate, observe, and remediate infrastructure across the lifecycle, with humans setting the policy and the boundaries. AWS&#8217;s announcement strongly signals that the broader industry sees the same destination.</p>
+
+
+
+<p class="wp-block-paragraph">Picture one of those old bridge calls in that model. An agent finds the configuration change in minutes, shows who owns it and what depends on it, proposes the rollback, and waits for human approval. Ten years ago that was a research project. Today it&#8217;s an architecture decision.</p>
+
+
+
+<p class="wp-block-paragraph">The agents have arrived. Now the work is building the operating model they deserve.</p>
+<p>The post <a href="https://thenewstack.io/multicloud-ai-ops-agents/">Ops agents have arrived. The operating model hasn&#8217;t.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

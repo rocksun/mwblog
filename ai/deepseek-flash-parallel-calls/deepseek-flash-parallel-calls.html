@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><title>DeepSeek’s cheapest AI model just beat GPT-6.2 Sol and Claude Opus 5.5 on a coding benchmark</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/f18f1693-adrian-newell-yo_ezwlsofo-unsplash-1-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/deepseek-flash-parallel-calls/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/f18f1693-adrian-newell-yo_ezwlsofo-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blue neon light trails against a dark background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f18f1693-adrian-newell-yo_ezwlsofo-unsplash-1-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Developers running coding agents through DeepSeek&rsquo;s API are getting a substantial performance </strong>upgrade today without having to change a line of code.</p>
+
+
+
+<p class="wp-block-paragraph">DeepSeek released <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">DeepSeek-V4.1-Flash-1214</a> on Monday and says improvements to parallel tool calling have substantially reduced the time agents spend waiting for results without much change in token output since October.</p>
+
+
+
+<p class="wp-block-paragraph">On Terminal-Bench 4.1, the updated model scored 61.1%, up from 39.2% in October, according to DeepSeek&rsquo;s evaluations using Anthropic&rsquo;s Claude Code harness. That puts Flash within half a percentage point of OpenAI&rsquo;s GPT-6.2 Sol, which scored 61.5% in DeepSeek&rsquo;s comparison, behind Kimi K3.1 Pro at 68.2% and Anthropic&rsquo;s Claude Opus 5.5 at 66.4%.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">With API pricing unchanged, developers running long-horizon agentic workloads could see substantial improvements in execution time&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">With API pricing unchanged, developers running long-horizon agentic workloads could see substantial improvements in execution time, although DeepSeek has yet to disclose how much it costs to successfully complete a task with the new model compared with its predecessor.</p>
+
+
+
+<h2 id="h-where-coding-agents-wait" class="wp-block-heading">Where coding agents wait</h2>
+
+
+
+<p class="wp-block-paragraph">When a build fails, an agent can pull the CI logs and search the codebase for a problematic dependency in the same turn instead of waiting for the logs to come back before issuing another request.</p>
+
+
+
+<p class="wp-block-paragraph">DeepSeek reports improvements in performance relative to wall-clock time on both DeepSWE v1.1 and Terminal-Bench 4.1, crediting parallel tool calling with &ldquo;dramatically shortening end-to-end task completion time.&rdquo;</p>
+
+
+
+<h2 id="h-harness-decides-the-savings" class="wp-block-heading">Harness decides the savings </h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/minimax-harness-token-benchmark/" class="local-link">MiniMax recently tested the same model across eight agent harnesses</a> and found that one configuration consumed nearly three times as many tokens as another for a difference of less than four percentage points in benchmark performance.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">When Flash requests multiple operations in a single turn, a harness that executes them sequentially saves on inference calls but does nothing to shorten the time those operations take to finish.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">When Flash requests multiple operations in a single turn, a harness that executes them sequentially saves on inference calls but does nothing to shorten the time those operations take to finish.</p>
+
+
+
+<p class="wp-block-paragraph">An agent that starts running tests before it finishes applying a patch could spend several costly inference calls debugging a failure that would have disappeared once the patch was complete.</p>
+
+
+
+<p class="wp-block-paragraph" id="h-flash-scored-46-5-on-terminal-bench-science-0-1-up-from-11-3-in-october-overtaking-both-minimax-m4-and-kimi-k3-1-pro">Flash scored 46.5% on Terminal-Bench Science 0.1, up from 11.3% in October, overtaking both MiniMax M4 and Kimi K3.1 Pro.</p>
+
+
+
+<h2 id="h-flash-wins-only-swe-sweep" class="wp-block-heading">Flash wins only SWE-sweep</h2>
+
+
+
+<p class="wp-block-paragraph">Of the five benchmarks DeepSeek published, Flash won only SWE-sweep. Its score rose from 4.9% to 13.1%, beating GPT-6.2 Sol at 11.6% and Claude Opus 5.5 at 10.1%.</p>
+
+
+
+<p class="wp-block-paragraph">How much credit parallel tool calling deserves for those gains is difficult to determine. DeepSeek didn&#8217;t publish an ablation comparing the December checkpoint with parallel tool calling enabled and disabled, nor did it specify whether competing models ran under identical Claude Code configurations.</p>
+
+
+
+<h2 id="h-what-a-task-really-costs" class="wp-block-heading">What a task really costs</h2>
+
+
+
+<p class="wp-block-paragraph">During off-peak hours, developers pay $0.15 per million uncached input tokens and $0.60 per million output tokens, dropping to just $0.003 per million for cached input. DeepSeek doubles all three rates during peak hours.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://thenewstack.io/claude-prompt-cache-costs/" class="local-link">Requesty recently found</a> that prompt cache expiration accounted for 23.1% of Claude spending across 30 days of traffic on its platform.</p>
+
+
+
+<p class="wp-block-paragraph">Fewer inference calls could lower costs by reducing how often Flash processes its conversation history, but an agent that retrieves several large files at once could rack up thousands of unnecessary input tokens if the first file contained everything it needed.</p>
+
+
+
+<p class="wp-block-paragraph">The bigger savings could come from completing more tasks on the first attempt. A <a href="https://thenewstack.io/coding-agent-harness-costs/" class="local-link">FrontierHarness benchmark of 22 configurations</a> attributed nearly 65% of estimated inference spending to runs that failed verification or timed out. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Given the improvement in Flash&rsquo;s benchmark scores, developers could spend considerably less per successful task even if individual attempts consume more tokens.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Given the improvement in Flash&rsquo;s benchmark scores, developers could spend considerably less per successful task even if individual attempts consume more tokens. DeepSeek hasn&rsquo;t published a cost comparison between the two versions to confirm those savings.</p>
+
+
+
+<p class="wp-block-paragraph">DeepSeek automatically upgraded existing <code>deepseek-flash</code> API customers on Monday and released the model weights under an MIT license.</p>
+<p>The post <a href="https://thenewstack.io/deepseek-flash-parallel-calls/">DeepSeek’s cheapest AI model just beat GPT-6.2 Sol and Claude Opus 5.5 on a coding benchmark</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
