@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><title>OpenCode ditches Electron for Rust and claims its desktop app is up to 100x faster</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/145c865c-getty-images-qpvue7pvgzi-unsplash-1-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/opencode-rust-desktop-rewrite/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/145c865c-getty-images-qpvue7pvgzi-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blur indicating speed and fast motion" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/145c865c-getty-images-qpvue7pvgzi-unsplash-1-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>OpenCode 2.6.0, released Thursday, replaces Electron with a native Rust desktop application built on Rune. </strong>OpenCode claims performance improvements of up to 100x, memory usage as low as 40 MB on the CPU side, and 90 MB on the GPU side in Windows Task Manager, and installers up to 40% smaller.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">OpenCode claims performance improvements of up to 100x&#8230;</p>
+</blockquote>
+
+
+
+<h2 id="h-rust-replaces-electron" class="wp-block-heading">Rust replaces Electron</h2>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://github.com/anomalyco/opencode/pull/70567" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">rewrite</a> replaces OpenCode&#8217;s SolidJS web client with a Rust-based WebAssembly implementation that requires JavaScript Promise Integration (JSPI) and optionally supports WebGPU.</p>
+
+
+
+<p class="wp-block-paragraph">The desktop application incorporates Ghostty&#8217;s terminal engine and <a href="https://github.com/anomalyco/opencode/blob/dev/packages/desktop/README.md" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">virtualized code views</a>, and the move extends a pattern OpenCode developer <a href="https://thdxr.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dax Raad </a>has already pushed lower in the stack, having <a href="https://thenewstack.io/opencode-browse-rust-rewrite/" class="local-link">rebuilt the Browse automation tool in Rust</a> and cut its per-connector memory use by around 97%. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">By removing Chromium from the startup process, OpenCode avoids loading a browser engine unless the integrated browser is enabled&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">By removing Chromium from the startup process, OpenCode avoids loading a browser engine unless the integrated browser is enabled, in which case a separate 134 MB to 186 MB download runs in the background.</p>
+
+
+
+<p class="wp-block-paragraph">The release notes, however, don&rsquo;t specify which operations are up to 100x faster or how those performance gains were measured.</p>
+
+
+
+<h2 id="h-where-the-tokens-go" class="wp-block-heading">Where the tokens go</h2>
+
+
+
+<p class="wp-block-paragraph">The company had previously let Claude sessions with a 1-million-token context window reach 850,000 tokens before automatically compacting them. That threshold has been lowered to 367,200 tokens, following <a href="https://thenewstack.io/claude-code-400k-autocompact/" class="local-link">Anthropic&rsquo;s decision to reduce Claude Code&rsquo;s working context window to 400,000 tokens</a>.</p>
+
+
+
+<p class="wp-block-paragraph">In the <a href="https://github.com/anomalyco/opencode/pull/69198" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">pull request</a>, a contributor analyzed 60 days of usage from one OpenCode user who worked primarily with Claude Opus 5.5. Only 252 of the 3,962 sessions surpassed 367,000 tokens, but they accounted for 74% of spending.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The contributor calculated that earlier compaction could cut the cost of a 320-step session from $36.90 to $20.60, saving an estimated 17% across the 60 days analyzed.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The contributor calculated that earlier compaction could cut the cost of a 320-step session from $36.90 to $20.60, saving an estimated 17% across the 60 days analyzed.</p>
+
+
+
+<p class="wp-block-paragraph">Longer sessions will compact roughly 2.6 times as often, and the cost estimates don&#8217;t factor in agents having to reread files or recover lost context. Developers who want to keep the full context window can override the default using <code>limit.context</code>.</p>
+
+
+
+<h2 id="h-aligning-with-codex-limits" class="wp-block-heading">Aligning with Codex limits</h2>
+
+
+
+<p class="wp-block-paragraph">The harness now <a href="https://github.com/anomalyco/opencode/pull/70839" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">matches Codex&rsquo;s 500,000-token input limit</a> for GPT-6.1 and newer Sol and Terra models accessed through direct OpenAI API keys. Higher long-context pricing still kicks in above 272,000 tokens.</p>
+
+
+
+<h2 id="h-two-levels-of-delegation" class="wp-block-heading">Two levels of delegation</h2>
+
+
+
+<p class="wp-block-paragraph">OpenCode has <a href="https://github.com/anomalyco/opencode/pull/70264" target="_blank" rel="noreferrer noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">raised the default subagent nesting depth from one to two</a>, giving the built-in <code>general</code> agent permission to delegate work while keeping the restriction on <code>explore</code>. <a href="https://github.com/anomalyco/opencode/pull/71503" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Cross-session tools</a> are now enabled by default in local environments but remain unavailable in workspace sandboxes.</p>
+
+
+
+<p class="wp-block-paragraph">The terminal now <a href="https://github.com/anomalyco/opencode/pull/71264" target="_blank" rel="noreferrer noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">tracks spending by immediate child agents</a>. OpenCode hasn&#8217;t quantified the cost of nested delegation, but Anthropic&#8217;s recent <a href="https://thenewstack.io/anthropic-claude-harness-audit" target="_blank" rel="noreferrer noopener" class="local-link">harness audit</a> found that mandatory delegation to a specialist subagent increased costs per ticket by roughly 55% in some enterprise deployments.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/opencode-rust-desktop-rewrite/">OpenCode ditches Electron for Rust and claims its desktop app is up to 100x faster</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
