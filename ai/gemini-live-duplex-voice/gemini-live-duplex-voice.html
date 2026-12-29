@@ -1,0 +1,135 @@
+<!DOCTYPE html><html><head><title>Google’s Gemini Live Duplex 1 can listen, watch, and talk at the same time</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/10/30d2e7d0-google_logo-1024x768.jpg">
+<link rel="canonical" href="https://thenewstack.io/gemini-live-duplex-voice/"></head><body><article><img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/10/30d2e7d0-google_logo-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/30d2e7d0-google_logo-scaled.jpg" />
+<p class="wp-block-paragraph">Google on Wednesday <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">launched</a> <a href="http://ai.studio/live-1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Gemini Live 1</a> and <a href="https://aistudio.google.com/live?model=gemini-live-duplex-1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Gemini Live Duplex 1</a>, two new AI models for powering real-time voice agents.</p>
+
+
+
+<p class="wp-block-paragraph">Both models are based on Gemini 4 Live, which Google launched two weeks ago, and while they both focus on low-latency audio conversations, they are also meant for very different use cases.</p>
+
+
+
+<p class="wp-block-paragraph">Gemini Live 1, Google says, is meant for use cases where developers need a &#8220;production-grade real-time dialogue model.&#8221; </p>
+
+
+
+<p class="wp-block-paragraph">It can handle more than 70 languages and features over 2,000 different voices, and compared to Google&#8217;s previous model, it is better at handling multilingual task completions and multi-step tool calls.</p>
+
+
+
+<h2 id="h-full-duplex" class="wp-block-heading">Full duplex</h2>
+
+
+
+<p class="wp-block-paragraph">But while the Live 1 model can use a user&#8217;s camera or see their screen (when granted access), the Live Duplex 1 model pushes this further, getting much closer to human-like interactions with these agents.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="633" src="https://cdn.thenewstack.io/media/2026/12/5deb6530-screenshot-2026-12-16-at-1.59.25-pm-1024x633.png" alt="" class="wp-image-22846878"/><figcaption class="wp-element-caption">Gemini Live 1 and Live Duplex 1 benchmarks. Credit: Google.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">As a full-duplex model, Duplex 1 can listen and talk at the same time, but also concurrently see what a user is showing it through a camera or on a screen. The duplex model has been optimized for English and also supports over 2,000 voices.</p>
+
+
+
+<p class="wp-block-paragraph">For Live Duplex 1, all incoming audio and video feeds are combined into a single stream the model can watch and react to. The model&#8217;s own speech is part of that stream, too, so it doesn&#8217;t have to stop watching or listening while it talks. Google says that also lets it handle interruptions and offer the small listening cues people use to show they&#8217;re following along.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="633" src="https://cdn.thenewstack.io/media/2026/12/c6500125-screenshot-2026-12-16-at-2.03.37-pm-1024x633.png" alt="" class="wp-image-22846882"/><figcaption class="wp-element-caption">Gemini Live 1 and Live Duplex 1 benchmarks. Credit: Google.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Google says Duplex 1 now ranks first on Artificial Analysis&#8217; Speech-to-Speech Index, with Live 1 in third place, and that it leads Full-Duplex-Bench v1.5 with an average score of 88.4 percent. Google also introduced a benchmark of its own for real-time audio-visual models, which it calls LiveAV-Bench.</p>
+
+
+
+<h2 id="h-remember-google-s-project-astra" class="wp-block-heading">Remember Google&#8217;s Project Astra?</h2>
+
+
+
+<p class="wp-block-paragraph">Back in 2024, Google first showed off <a href="https://youtu.be/NVwUMyYuLtw?t=191" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Project Astra</a>, a demo of a user talking to the model while also giving it access to the camera to see what the user is seeing. With Gemini Live, we&#8217;ve now seen a few iterations of this idea, but Duplex 1 feels like the first version that will allow users to hold a conversation the way the original demo promised. </p>
+
+
+
+<h2 id="h-availability" class="wp-block-heading">Availability</h2>
+
+
+
+<p class="wp-block-paragraph">The new models are live in Google&#8217;s AI Studio right now, which also means you can give Duplex 1 a test there if you allow it to watch your camera or screen. In the short tests we have done here at The New Stack, this definitely feels like some of the most natural conversations we&#8217;ve had with agents.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can access the Duplex 1 model through the Live Interactions API, while using WebRTC and WebSocket to power its real-time video and audio connections. Through that API, Duplex 1 also supports asynchronous tool calling and grounding with Google Search.</p>
+
+
+
+<p class="wp-block-paragraph">Google is also rolling Live 1 out to the Gemini app on mobile, while Duplex 1 is only available to developers for now.</p>
+
+
+
+<p class="wp-block-paragraph">Developers who don&#8217;t want to build on Google&#8217;s API directly can also use platforms like LiveKit, Pipecat, Agora, and Vercel, which Google says can integrate with the Gemini Live API. And with more than 2,000 voices to choose from, Google notes that every audio stream these models generate carries its inaudible SynthID watermark.</p>
+
+
+
+<h2 id="h-pricing" class="wp-block-heading">Pricing</h2>
+
+
+
+<p class="wp-block-paragraph">The cost can add up, though, at $0.105 per minute for streams that combine audio and video (at $0.09 for audio and $0.015 for the additional video at 1 frame per second). That doesn&#8217;t include the model&#8217;s reasoning tokens, though, which are billed at $1.50 per million input tokens and $7.50 per million output tokens.</p>
+
+
+
+<p class="wp-block-paragraph">There is a <a href="https://aistudio.google.com/docs/rate-limits#gemini-live-duplex-1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">free tier</a>, but it&#8217;s limited to 5 requests per day and a single active session.</p>
+
+
+
+<p class="wp-block-paragraph">The Gemini Live 1 model is available in the Gemini API, also with a limited free tier but a <a href="https://aistudio.google.com/docs/pricing#gemini-live-1" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">different pricing structure</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Live 1&#8217;s free tier is a bit more generous, with 20 requests per day and up to five concurrent sessions.</p>
+
+
+
+<p class="wp-block-paragraph">Where Duplex 1 is billed for every minute a session is open, Google charges Live 1 users $0.005 per minute for the audio they send and $0.018 per minute for the audio the model generates, the same audio rates it charges for Gemini 4 Live. Even a minute billed in both directions comes to about $0.023, or roughly a quarter of what Duplex 1 costs for audio alone.</p>
+
+
+
+<p class="wp-block-paragraph">Video is where Live 1 gets more expensive than its predecessor. Google charges $0.015 per minute for video input at 1 frame per second, compared to $0.002 per minute for Gemini 4 Live.</p>
+
+
+
+<p class="wp-block-paragraph">Google&#8217;s documentation stresses that Duplex 1 isn&#8217;t intended for always-on applications, though Google will make some allowances for apps where the user may be quiet for a bit. The pricing page mentions a $0.02 per minute cost while the model is standing by, but for now, that&#8217;s still marked as &#8220;coming soon.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Until then, it seems, an idle session costs as much as an active one. </p>
+
+
+
+<p class="wp-block-paragraph">Developers who want to run Duplex 1 at scale will also run into its session caps. Even on Google&#8217;s highest-paid tier, the model is limited to 50 concurrent sessions, compared to 1,000 for Live 1.</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<div class="youtube-embed-wrapper"><iframe loading="lazy" title="Is a hot dog a sandwich?" width="500" height="281" src="https://www.youtube.com/embed/ze5cdMlyFbA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div></figure>
+
+
+
+<h2 id="h-catching-up-to-openai" class="wp-block-heading">Catching up to OpenAI</h2>
+
+
+
+<p class="wp-block-paragraph">With Duplex 1, Google now has an answer to OpenAI&#8217;s GPT-Live models, which were built around full-duplex conversations from the start. OpenAI added the latest of those, GPT-Live-1.1, to its API on Nov. 19.</p>
+
+
+
+<p class="wp-block-paragraph">The two companies take different approaches, though. OpenAI&#8217;s voice model handles the conversation itself and hands the reasoning and tool calls off to a separate backend model. Google keeps the thinking inside the Live model, which is why those thinking tokens show up on the Duplex 1 bill.</p>
+
+
+
+<p class="wp-block-paragraph">Google also has the lead on video here, since Duplex 1 can keep an eye on a camera feed or a screen while it&#8217;s talking. But at about four times the price of Live 1 and with English as its main focus, Duplex 1 is likely the model developers will experiment with for now, while Live 1 is the one that will end up in production.</p>
+<p>The post <a href="https://thenewstack.io/gemini-live-duplex-voice/">Google&#8217;s Gemini Live Duplex 1 can listen, watch, and talk at the same time</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

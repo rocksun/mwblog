@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head><title>Google’s Gemini Decision 2 model glides to joint first on AI leaderboard. Nvidia’s open rival lands mid-table.</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/45cef1fd-ayush-kumar-bb1c6n6eeck-unsplash-1024x640.png">
+<link rel="canonical" href="https://thenewstack.io/gemini-decision-2-model-leaderboard/"></head><body><article><img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/45cef1fd-ayush-kumar-bb1c6n6eeck-unsplash-1024x640.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of a robot playing chess." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/45cef1fd-ayush-kumar-bb1c6n6eeck-unsplash-scaled.png" />
+<p class="wp-block-paragraph">Decision models are <a href="https://thenewstack.io/subquadratic-snap-jev-decision-model/" class="local-link">all the rage</a>. While traditional large language models (LLMs) are designed to generate content and reason through complex problems, decision models are concerned with a more specific task: making quick, discrete decisions. They assign probabilities to a predefined set of answers, helping AI agents determine which model to use, which tool to call, or whether a proposed action poses a security risk.</p>
+
+
+
+<p class="wp-block-paragraph">And yesterday, two titans of the technology world unveiled shiny new decision models. As <em>The New Stack</em> <a href="https://thenewstack.io/nvidia-nemotron-decision-model/" class="local-link">reported</a>, Nvidia launched <a href="https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Nemotron 3.5 Decision</a>, an open 8-billion-parameter model that developers can run locally and fine-tune on their own data. But Google <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">also released one of its own</a>, a follow-up to the <a href="https://thenewstack.io/google-gemini-decisions-api/" class="local-link">decision model and API it introduced last month</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Gemini Decision 2, as it&#8217;s called, is a native multimodal model that promises greater accuracy and lower latency than its predecessor at the same price. Unlike Nvidia&#8217;s Nemotron 3.5 Decision, though, Google&#8217;s model is proprietary, meaning developers are reliant on Google&#8217;s hosted infrastructure and don&#8217;t have access to the underlying model weights. Google has also not disclosed its parameter count.</p>
+
+
+
+<p class="wp-block-paragraph">However, <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">early results</a> from independent AI benchmarking firm Artificial Analysis suggest Google has the upper hand in general-purpose decision-making. Gemini Decision 2 scored 79 on its Decision Index, up from its predecessor&#8217;s 66, tying AI model developer <a href="https://fastino.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Fastino</a>&#8216;s <a href="https://artificialanalysis.ai/decision-models/glide-v1-3" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">GLiDE v1.3</a> for first place. Nvidia&#8217;s new model, meanwhile, landed mid-table with a score of 66.</p>
+
+
+
+<p class="wp-block-paragraph">The index incorporates six evaluations, accounting for both the correctness of a model&#8217;s answers and the confidence it assigns to them, as well as the consistency of its decisions.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img decoding="async" width="1024" height="479" src="https://cdn.thenewstack.io/media/2026/12/9ff8235e-leaderboard-torn-compact-1024x479.png" alt="Gemini Decision 2 ties for first." class="wp-image-22846779"/><figcaption class="wp-element-caption"><em>Gemini Decision 2 ties for first. (Credit: Artificial Analysis)</em></figcaption></figure>
+</div>
+
+
+<h2 id="h-speed-comes-at-a-price" class="wp-block-heading">Speed comes at a price</h2>
+
+
+
+<p class="wp-block-paragraph">Digging a little deeper into Artificial Analysis&#8217;s findings reveals some interesting trade-offs for developers.</p>
+
+
+
+<p class="wp-block-paragraph">Gemini Decision 2 registered substantial improvements over its predecessor across several benchmarks, including those pertaining to document classification and extraction, function calling, and factual knowledge and hallucination avoidance. On the latter, <a href="https://artificialanalysis.ai/evaluations/aa-omniscience-decision" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AA-Omniscience-Decision</a>, Google&#8217;s new model sits 13 points ahead of its nearest competitors.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;It shows that fast decision models can do complex science and reasoning tasks.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In a LinkedIn post on Tuesday, <a href="https://www.linkedin.com/in/yuxinnan/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Felix Yu</a>, principal scientist at Google DeepMind, notes that such benchmark results point to a role for decision models beyond routing and classification.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;It shows that fast decision models can do complex science and reasoning tasks,&#8221; Yu <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538723340895653889/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">writes</a>.</p>
+
+
+
+<p class="wp-block-paragraph">There are also implications for developers upgrading from Gemini Decision 1. The new model&#8217;s Brier score (a measure of probabilistic prediction error) improved from 0.18 to 0.14 in Artificial Analysis&#8217;s testing, while its yes/no probabilities now span the full 0&ndash;1 range, rather than 0.01&ndash;0.99. Google <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">recommends</a> that developers recalibrate their decision thresholds against their own labeled data before deploying the new model in production.</p>
+
+
+
+<p class="wp-block-paragraph">Google has also reduced its time per task from 211 milliseconds to 123 milliseconds, according to Artificial Analysis figures. That&#8217;s considerably faster than Fastino&#8217;s GLiDE v1.3 (351 milliseconds), though Nvidia&#8217;s Nemotron 3.5 Decision is faster still at 98 milliseconds.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img decoding="async" width="1024" height="438" src="https://cdn.thenewstack.io/media/2026/12/a6c269b4-speed-torn-compact-1024x438.png" alt="Nvidia&rsquo;s Nemotron outpaces Gemini Decision 2." class="wp-image-22846780"/><figcaption class="wp-element-caption"><em>Nvidia&rsquo;s Nemotron outpaces Gemini Decision 2. (Credit: Artificial Analysis)</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">It is worth noting, however, that Gemini Decision 2 sits among the more expensive decision models on the market. While Google has retained its pricing of $0.10 per million input tokens, with no charge for output, Artificial Analysis puts the cost of running one million benchmark tasks at $341. That&#8217;s around 2.4 times the cost of GLiDE v1.3 ($142), with which it shares the top spot.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">For developers building applications in which AI agents make dozens or even hundreds of decisions per run, such cost differences could quickly add up.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The disparity stems largely from token pricing: GLiDE v1.3 and Subquadratic&#8217;s <a href="https://subq.ai/subq-snap-1-3" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SubQ Snap 1.3</a>, another high-scoring decision model, both charge $0.04 per million input tokens.</p>
+
+
+
+<p class="wp-block-paragraph">For developers building applications in which AI agents make dozens or even hundreds of decisions per run, such cost differences could quickly add up.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="584" src="https://cdn.thenewstack.io/media/2026/12/12bb820b-cost-performance-torn-compact-1024x584.png" alt="Fastino matches Google at lower cost." class="wp-image-22846778"/><figcaption class="wp-element-caption"><em>Fastino matches Google at lower cost. (Credit: Artificial Analysis)</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Nvidia&#8217;s model, meanwhile, <a href="https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">shares the top spot</a> among open-weight decision models with fewer than 10 billion parameters, according to Artificial Analysis. It also gives developers the option of optimizing performance through domain-specific fine-tuning and controlling their own inference infrastructure &#8212; considerations that extend beyond its position on a general-purpose leaderboard.</p>
+
+
+
+<h2 id="h-decisions-decisions-decisions" class="wp-block-heading">Decisions, decisions, decisions&#8230;</h2>
+
+
+
+<p class="wp-block-paragraph">The recent wave of decision model launches picked up in September, when AI startup <a href="https://thenewstack.io/typesafe-jev-system-one/" class="local-link">TypeSafe launched Jev</a>, the first of what it calls &#8220;System One&#8221; models. Within weeks, some of the biggest names in AI were following suit, with <a href="https://thenewstack.io/openai-decision-models-deployment/" class="local-link">OpenAI opening its Decisions API</a> to developers and Microsoft <a href="https://thenewstack.io/microsoft-decision-model-foundry/" class="local-link">launching its own decision model</a> in Foundry. Amazon Web Services (AWS), meanwhile, is <a href="https://thenewstack.io/aws-strands-decider-v2/" class="local-link">already on</a> the second generation of its open Strands Decider models.</p>
+
+
+
+<p class="wp-block-paragraph">Google&#8217;s rapid release of a second-generation decision model comes amid signs of growing demand. Indeed, just last week, the <a href="https://thenewstack.io/gemini-decisions-limit-triples/" class="local-link">company tripled rate limits</a> for its Gemini Decisions API following a developer complaint about throttling.</p>
+
+
+
+<p class="wp-block-paragraph">Google now says its own teams and external developers have collectively scored more than 30 billion decisions through the API since its launch last month, though it hasn&#8217;t disclosed how that figure breaks down between internal and external usage.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Calibrated probabilities give YouTube faster, more accurate quality signals than generative calls.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a> announcing the new model, Google highlighted two of its own products where the Decisions API is already in use: YouTube&#8217;s recommendation system and Google Shopping, where it helps identify more reliable and competitively priced offers.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Calibrated probabilities give YouTube faster, more accurate quality signals than generative calls,&#8221; the company writes.</p>
+
+
+
+<p class="wp-block-paragraph">And beyond such consumer-facing applications, Google is also incorporating decision models into its own AI agent architecture.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;It acts as a core building block in the Gemini family of agentic workflows to improve speed and cut costs,&#8221; Yu adds.</p>
+
+
+
+<p class="wp-block-paragraph">Gemini Decision 2 is available through the Gemini API and Google AI Studio, with a free tier for prototyping, and in public preview on Google Cloud through Gemini for business. It retains its predecessor&#8217;s 256K-token context window and support for text, images, audio, video and PDFs.</p>
+<p>The post <a href="https://thenewstack.io/gemini-decision-2-model-leaderboard/">Google&#8217;s Gemini Decision 2 model glides to joint first on AI leaderboard. Nvidia&#8217;s open rival lands mid-table.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

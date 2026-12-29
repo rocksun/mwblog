@@ -1,0 +1,1 @@
+{"url":"https://thenewstack.io/python-sensor-data-influxdb/","title":"Before you start","author":"Charles Mahler","summary":"","cover":"https://cdn.thenewstack.io/media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash-1024x576.jpg","zh_title":"在Python中存储与查询传感器数据（无需自建数据库）","zh_summary":"本文介绍了如何使用Python配合托管的时序数据库InfluxDB 3 Cloud，轻松实现传感器数据的写入、存储与SQL查询，无需繁琐的服务器配置。"}

@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head><title>Inference providers were caught exposing user prompts. So OpenRouter is now planting canary credentials to catch leaks.</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/94a4146f-naila-conita-_enl-oaqx7u-unsplash-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/openrouter-canary-tokens-zdr/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/94a4146f-naila-conita-_enl-oaqx7u-unsplash-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of a laptop with documents, a magnifying glass, a checkmark and a cross, representing digital security and verification." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/94a4146f-naila-conita-_enl-oaqx7u-unsplash-scaled.png" />
+<p class="wp-block-paragraph"><a href="https://openrouter.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenRouter</a> has revealed that it&rsquo;s now sending test prompts containing trackable credentials and links to all 1,436 inference endpoints on its platform, part of a broader security overhaul following <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">the disclosure of data exposure incidents</a> involving several AI inference providers last month.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a>, OpenRouter also announced Verified Zero Data Retention (<a href="https://openrouter.ai/docs/guides/features/zdr" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ZDR</a>), which introduces independent audits of providers&rsquo; data handling practices; a <a href="https://openrouter.ai/blog/announcements/provider-security-transparency/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">new four-tier provider classification system</a>; encrypted inference using trusted execution environments (<a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">TEEs</a>); and <a href="https://openrouter.ai/blog/announcements/provider-canary-testing/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">endpoint fingerprinting</a> to detect everything from undisclosed third-party routing to unauthorized model substitutions.</p>
+
+
+
+<h2 id="h-putting-privacy-promises-to-the-test" class="wp-block-heading">Putting privacy promises to the test</h2>
+
+
+
+<p class="wp-block-paragraph">OpenRouter&#8217;s new security measures have their roots in a months-long investigation into the AI inference supply chain by cybersecurity firm <a href="https://www.dragos.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dragos</a>. Between July and November, its researchers sent around 2 million prompts containing trackable credentials and URLs to AI services.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/hdmoore/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">HD Moore</a>, chief research officer at Dragos, detailed the findings in a <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">blog post</a> last month.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We wanted to understand what happens to inference data after it leaves the customer&rsquo;s environment,&rdquo; Moore wrote at the time.</p>
+
+
+
+<p class="wp-block-paragraph">The researchers uncovered security breaches at three unnamed inference providers, none of which were aware of the incidents before Dragos contacted them. They also found evidence of undisclosed intermediaries handling inference requests and providers failing to honor customers&rsquo; data retention settings.</p>
+
+
+
+<p class="wp-block-paragraph">As <em>The New Stack</em> <a href="https://thenewstack.io/vercel-audited-zdr-inference/" class="local-link">reported at the time</a>, Vercel subsequently <a href="https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced</a> an Audited ZDR tier for its AI Gateway, requiring providers to publish independent security audits substantiating their data retention claims.</p>
+
+
+
+<p class="wp-block-paragraph">OpenRouter, meanwhile, <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">said at the time</a> that it had removed three providers from its platform, revoked ZDR eligibility for 125 endpoints, and notified potentially affected customers. The company also committed to adapting Dragos&rsquo; testing methods to monitor its inference providers on an ongoing basis &#8212; something that has now come to fruition.</p>
+
+
+
+<h2 id="h-beyond-the-privacy-policy" class="wp-block-heading">Beyond the privacy policy</h2>
+
+
+
+<p class="wp-block-paragraph">OpenRouter&rsquo;s <a href="https://openrouter.ai/blog/announcements/provider-canary-testing/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">canary testing program</a> spans 88 inference providers, regardless of whether they offer ZDR. The company periodically sends its own test requests containing traceable links or credentials that carry no access privileges. Each contains a unique identifier, allowing OpenRouter to establish <em>which</em> endpoint received the data if someone subsequently attempts to use it.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/alexandrablumenfeld/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sasha Blumenfeld</a>, director of product marketing at OpenRouter, explains in the company&#8217;s blog post that the canaries remain active beyond the completion of an inference request, potentially exposing data retrieved from logs or backups days later.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Because each trap is minted for one probe, every hit maps straight back to the exact endpoint that received the prompt,&rdquo; Blumenfeld writes.</p>
+
+
+
+<p class="wp-block-paragraph">Fetching a link during inference can be legitimate, but accessing it <em>after </em>the request has been completed could indicate that a prompt was retained and subsequently exposed or misused.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Because each trap is minted for one probe, every hit maps straight back to the exact endpoint that received the prompt.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">OpenRouter is also testing endpoints for discrepancies in their behavior, examining factors such as network connections, response times and caching patterns. This could help identify providers that forward inference requests to undisclosed third parties, serve a different model than advertised, or inaccurately report token consumption.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;You do not have to take a provider&rsquo;s word for it,&rdquo; Blumenfeld adds. &ldquo;A provider that keeps and touches prompts gets caught by its own behavior and will be removed.&rdquo;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;A provider that keeps and touches prompts gets caught by its own behavior and will be removed.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Under ZDR, providers commit to discarding prompts and responses once a request has been processed. Canaries cannot, however, detect data that is stored but never accessed. This is where OpenRouter&rsquo;s new Verified ZDR tier comes in, with independent security firms conducting quarterly audits of providers&rsquo; source code and infrastructure to establish whether prompts and responses are being retained.</p>
+
+
+
+<p class="wp-block-paragraph">Cloud infrastructure company <a href="https://openrouter.ai/provider/modal" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Modal</a> is the first such provider to qualify through an independent audit. However, major cloud companies and model developers can qualify through a separate third-party risk assessment process, a route that Google Vertex AI, Amazon Bedrock, and OpenAI have already taken.</p>
+
+
+
+<p class="wp-block-paragraph">While Vercel requires providers to publish their full independent audit reports, OpenRouter receives those reports directly and publishes a summary of the methodology and findings, alongside a signed pass/fail attestation. Developers can also see when each audited provider last underwent an audit.</p>
+
+
+
+<p class="wp-block-paragraph">Verified ZDR is available at no additional cost, with customers able to restrict inference requests to eligible endpoints through their account settings.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img decoding="async" width="1024" height="328" src="https://cdn.thenewstack.io/media/2026/12/6ffb4984-securing-the-inference-supply-chain-zdr-settings-1024x328.png" alt="OpenRouter&rsquo;s privacy settings allow customers to restrict inference to Verified ZDR endpoints. " class="wp-image-22847325"/><figcaption class="wp-element-caption"><em>OpenRouter&rsquo;s privacy settings allow customers to restrict inference to Verified ZDR endpoints. (Image credit: OpenRouter.)</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Starting Thursday, OpenRouter will also introduce four provider classifications: Provisional, Safety Retention, Standard ZDR and Verified ZDR. New or unverified providers will be excluded from default routing, requiring customers to explicitly opt in, while those in the Safety Retention category can retain data for abuse prevention purposes but cannot use it for training.</p>
+
+
+
+<p class="wp-block-paragraph">OpenRouter&rsquo;s <a href="https://openrouter.ai/providers" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">provider directory</a> also gives developers additional information about the companies handling their requests, including where their data centers are located, when they last underwent penetration testing, and whether they hold relevant security certifications.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img decoding="async" width="1024" height="596" src="https://cdn.thenewstack.io/media/2026/12/0c44ec90-securing-the-inference-supply-chain-provider-shields-1024x596.png" alt="OpenRouter displays data retention policies alongside individual inference providers." class="wp-image-22847324"/><figcaption class="wp-element-caption"><em>OpenRouter displays data retention policies alongside individual inference providers. (Image credit: OpenRouter.)</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">For particularly sensitive applications, OpenRouter has also formally <a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced</a> support for TEE-based encrypted inference, now available across 16 models from four providers: NEAR AI, Cohere, Tinfoil, and Chutes.</p>
+
+
+
+<p class="wp-block-paragraph">The first TEE endpoint quietly went live on Dec. 2, with OpenRouter reporting more than 1.1 million requests and roughly 76 billion tokens processed ahead of Monday&rsquo;s announcement.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;You can confidently use AI on more of your work, while still routing across providers for price and speed.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Developers can append <code>:tee</code> to a model identifier to ensure their requests are routed to hardware-isolated environments designed to prevent inference providers from accessing prompts and responses. OpenRouter itself still handles the data in plaintext, however.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The result: you can confidently use AI on more of your work, while still routing across providers for price and speed,&rdquo; Blumenfeld adds.</p>
+
+
+
+<p class="wp-block-paragraph">The security overhaul comes some four months after payments infrastructure giant Stripe announced <a href="https://thenewstack.io/stripe-acquires-openrouter-tokens/" class="local-link">plans to acquire OpenRouter</a> for a reported $7 billion-plus, with Stripe <a href="https://x.com/stripe/status/2120240651778355306" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">confirming</a> the deal&rsquo;s completion on November 10. </p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/openrouter-canary-tokens-zdr/">Inference providers were caught exposing user prompts. So OpenRouter is now planting canary credentials to catch leaks.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

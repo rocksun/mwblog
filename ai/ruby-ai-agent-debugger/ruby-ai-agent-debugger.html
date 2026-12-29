@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><title>An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/ruby-ai-agent-debugger/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>AI coding agents can run into a peculiar problem when debugging Ruby applications. </strong>If the agent&rsquo;s shell tool waits for a command to finish before returning control, hitting a breakpoint can leave both the agent and the debugger waiting indefinitely.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;A program started by an agent or a script has no one to type at a stop.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;A program started by an agent or a script has no one to type at a stop,&rdquo; <a href="https://www.linkedin.com/in/koichi-sasada-96399a9/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Koichi Sasada</a>, the author of Ruby&rsquo;s debugger, <a href="https://github.com/ruby/debug/pull/1230" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">writes on GitHub</a>.</p>
+
+
+
+<h2 id="h-batch-mode-for-ai-agents" class="wp-block-heading">Batch mode for AI agents</h2>
+
+
+
+<p class="wp-block-paragraph">On Friday, the Ruby team <a href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">released Ruby 4.1</a>, which ships with a new batch mode for its command-line debugger, rdbg, designed specifically with <a href="https://thenewstack.io/beyond-the-stack-trace/" class="local-link">AI coding agents</a> in mind. Agents can now set breakpoints at startup and specify which commands to run at each stop in a single shell invocation.</p>
+
+
+
+<p class="wp-block-paragraph">An agent tracing a calculation through a loop, for instance, can <a href="https://github.com/ruby/debug#batch-mode-especially-for-ai-agents" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">set a logpoint</a> using<code> --break 'lib/cart.rb:32 log: total={total}'.</code> Each time Ruby executes line 32, rdbg prints the running total alongside the filename and line number, without the agent having to interrupt execution or make any changes to the source code.</p>
+
+
+
+<h2 id="h-debugging-rake-by-accident" class="wp-block-heading">Debugging Rake by accident</h2>
+
+
+
+<p class="wp-block-paragraph">Sasada writes on GitHub that in one of his tests, a coding agent accomplished finding a bug on its first run with only six tool calls. Interestingly, all Sasada had told the agent to do was use <code>rdbg</code> and <code>check rdbg</code> <code>--help</code>, which is where it had learned how to set a logpoint.</p>
+
+
+
+<p class="wp-block-paragraph">That said, things got even more complex when Sasada further requested a different agent to debug a failing rake test. Because Rake runs tests in a child process, the agent ended up actually debugging Rake itself and all of its breakpoints persisted in a pending state.<br><br>It took the agent three failed attempts and 14 tool calls in total to discover the the bug. It did so by running the test file directly under <code>rdbg</code>. Sasada has since included instructions for how to do this&nbsp;within the help text of the debugger.<br><br>And yet, there&rsquo;s also a potential issue with how coding agents <a href="https://thenewstack.io/runtime-verification-coding-agents/" class="local-link">verify their fixes</a>. Once<code> rdbg --</code>batch runs out of commands at a breakpoint, it stops the program, meaning a plain Ruby script can then return an exit code of zero, and can do that even if it never got around to executing the code in question.</p>
+
+
+
+<p class="wp-block-paragraph">Incidentally, you don&rsquo;t need to upgrade to Ruby 4.1 to use <a href="https://github.com/ruby/debug/tree/v1.12.0#batch-mode-especially-for-ai-agents" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">batch mode</a>. The feature shipped separately on December 16 with <a href="https://rubygems.org/gems/debug/versions/1.12.0" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">version 1.12.0 of the debug gem</a>. It supports Ruby 2.7 and up.</p>
+
+
+
+<h2 id="h-ractor-local-garbage-collection" class="wp-block-heading">Ractor-local garbage collection</h2>
+
+
+
+<p class="wp-block-paragraph">Ruby 4.1 also addresses a performance bottleneck with Ractors, which previously had to pause execution across an entire process each time Ruby&rsquo;s garbage collector ran.</p>
+
+
+
+<p class="wp-block-paragraph">By introducing the <a href="https://bugs.ruby-lang.org/issues/22227?" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Ractor-local garbage collection</a>, each Ractor can now recover memory from its own heap independently of the others.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">benchmark published alongside the release</a>, the team saw &nbsp;that parsing 320,000 JSON documents across 16 workers took just 0.96 seconds on Ruby 4.1. That number is down from 8.27 seconds on Ruby 4.0 &ndash; a calculation that is based on the median of five runs.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">While a single Ractor ran marginally slower on Ruby 4.1, Ractors outperformed forked processes at both eight and 16 workers. </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">While a single Ractor ran marginally slower on Ruby 4.1, Ractors outperformed forked processes at both eight and 16 workers. They remain experimental, although, the most recent &nbsp;release drops the warning which was previously displayed when calling Ractor.new</p>
+
+
+
+<p class="wp-block-paragraph">Memory usage on <a href="https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Railsbench</a> fell 16% from Ruby 4.0 to 96 MB, the lowest recorded since Ruby 3.2, largely due to a more compact representation of Ruby&rsquo;s instruction sequences.</p>
+
+
+
+<h2 id="h-zjit-reaches-production-parity" class="wp-block-heading">ZJIT reaches production parity</h2>
+
+
+
+<p class="wp-block-paragraph">ZJIT still trailed YJIT by about 3% on average across the 16 benchmarks that most closely resemble real-world applications. Shopify is where ZJIT already manages storefront traffic in all but one region, engineers discovered the performance gap between the two compilers was noticeably finer. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">To get a better understanding of how the two compared, the engineers at Shopify ran them together, side by side on the same machine</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">To get a better understanding of how the two compared, the engineers at Shopify ran them together, side by side on the same machine. Each one had its own pod and the engineers fed both about 1.71 million live storefront requests over <a href="https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">12 hours in staging</a>.</p>
+
+
+
+<p class="wp-block-paragraph">On average, ZJIT took 0.49% longer to process a single &nbsp;request. But even when engineers put both pods on the exact same build of ZJIT for three and a half hours, the same pod was still 0.36% slower.</p>
+
+
+
+<p class="wp-block-paragraph">Shopify&rsquo;s Takashi Kokubun says he&rsquo;d consider the two compilers &ldquo;roughly at parity&rdquo; once they&rsquo;d warmed up.</p>
+<p>The post <a href="https://thenewstack.io/ruby-ai-agent-debugger/">An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

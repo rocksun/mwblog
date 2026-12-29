@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head><title>Replit’s AI agents cut billing writes by 77% — but a 5-cent error could have slipped through</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-1024x788.jpg">
+<link rel="canonical" href="https://thenewstack.io/replit-billing-agent-swarms/"></head><body><article><img width="1024" height="788" src="https://cdn.thenewstack.io/media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-1024x788.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of looking through binoculars made of money" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>If you have enough credits in your Replit account to run an AI agent for five minutes, running 10 agents simultaneously at the same rate would deplete your balance in 30 seconds. </strong>Until recently, it could take Replit several minutes to realize you were out of credits.</p>
+
+
+
+<p class="wp-block-paragraph">Replit published <a href="https://frontier.replit.com/rebuilding-replit-billing/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">an engineering blog post</a> on Monday, detailing how it used <a href="https://thenewstack.io/replit-missions-agent-swarms/" class="local-link">two swarms of AI agents</a> to improve the performance of its new billing system and mathematically verify changes to the underlying code.</p>
+
+
+
+<h2 id="h-why-replit-built-bookie" class="wp-block-heading">Why Replit built Bookie</h2>
+
+
+
+<p class="wp-block-paragraph">The company had been considering a third-party billing platform that would have cost seven figures a year before deciding to build its own, called Bookie, which has since replaced its previous billing system for all Replit customers.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The agents managed to reduce the number of database statements used to debit customer accounts by 77%, though the changes introduced a potential billing error that Replit&#8217;s benchmark wouldn&#8217;t have detected.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Replit used <a href="https://replit.com/missions" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Replit Missions</a> to assign one swarm of AI agents the task of reducing latency in Bookie&rsquo;s ledger. The agents managed to reduce the number of database statements used to debit customer accounts by 77%, though the changes introduced a potential billing error that <a href="https://thenewstack.io/ai-agents-rust-migration/" class="local-link">Replit&rsquo;s benchmark wouldn&rsquo;t have detected</a>.</p>
+
+
+
+<h2 id="h-agents-speed-up-the-ledger" class="wp-block-heading">Agents speed up the ledger</h2>
+
+
+
+<p class="wp-block-paragraph">When you enable automatic top-ups on your Replit account, the company needs to initiate a payment when your balance falls below a certain threshold. Depending on how many agents you&rsquo;re running at the time, you could run out of credits before the payment goes through, interrupting whatever your agents were working on.</p>
+
+
+
+<p class="wp-block-paragraph">To test how well Bookie handled multiple agents drawing from the same balance, Replit&rsquo;s engineers built an internal benchmarking tool called Slatebench, which simulated thousands of customer accounts using spending patterns they&rsquo;d observed in production.</p>
+
+
+
+<p class="wp-block-paragraph">The engineers also established a few conditions under which the agents&rsquo; changes would be rejected. A single failed database write or a discrepancy between an account balance and one calculated independently was enough to disqualify a change. Replit also rejected changes that consistently increased latency at the 99th percentile (p99).</p>
+
+
+
+<p class="wp-block-paragraph">On their first attempt, the agents committed a separate database transaction for each customer, which increased database CPU usage from 15% to between 95% and 99% and created a three-minute backlog. Switching back to a single commit per batch brought performance back to where it was before the agents got involved.</p>
+
+
+
+<p class="wp-block-paragraph">The agents had more success changing how often the database updated a customer&rsquo;s balance. For instance, if 10 calls drew from the same pool of credits, the ledger could keep a record of what each call cost and in what order it occurred while updating the remaining balance just once.</p>
+
+
+
+<p class="wp-block-paragraph">In addition to reducing debit statements by 77%, the change reduced p99 latency for batch writes by 74%. However, Replit found that most of the delay occurred before the database write began, so the end-to-end p99 latency improved by closer to 5%, which covers only this particular optimization, and the wider rebuild moved other numbers far more, with Replit clocking 95th-percentile credit lookups on its usage page at more than 40 times faster than the old system.</p>
+
+
+
+<h2 id="h-why-replit-needed-a-second-swarm-of-ai-agents" class="wp-block-heading">Why Replit needed a second swarm of AI agents</h2>
+
+
+
+<p class="wp-block-paragraph">In an example Replit shared in its blog post, say you have 15 cents left in credits included with your subscription and another $5 in credits you purchased separately. You make two consecutive calls that cost 10 cents each.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Since Replit&rsquo;s benchmark compared account balances, both calculations would have passed.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Your subscription would cover the first call in full and half of the second, leaving you with $4.95 in purchased credits. But if Replit mistakenly deducted five cents from your purchased credits for the first call instead of the second, you&rsquo;d still have $4.95 left in your account. Since Replit&rsquo;s benchmark compared account balances, both calculations would have passed.</p>
+
+
+
+<p class="wp-block-paragraph">The engineers initially generated random batches of transactions and compared how the original and revised versions of the code allocated credits to each call. While this allowed them to test a variety of spending scenarios, they wanted to verify that the new calculation would follow the same rules for every possible batch that met their assumptions.</p>
+
+
+
+<h2 id="h-proving-the-billing-math" class="wp-block-heading">Proving the billing math</h2>
+
+
+
+<p class="wp-block-paragraph">Replit used Missions to build a tool called tolean, which translates the portion of its production Go code responsible for debiting credits into <a href="https://lean-lang.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Lean</a>.</p>
+
+
+
+<p class="wp-block-paragraph">The company&rsquo;s engineers wrote mathematical specifications describing how credits should be allocated. A second swarm of AI agents then <a href="https://thenewstack.io/deepmind-lean-quantum-verification/" class="local-link">generated mathematical proofs</a> that the translated code followed those specifications, which Lean checked at each step.</p>
+
+
+
+<p class="wp-block-paragraph">Replit has since added the process to its <a href="https://thenewstack.io/automate-ai-agent-verification/" class="local-link">continuous integration pipeline</a>, so whenever someone changes the underlying Go code, the translation is automatically regenerated, and the proofs are checked again.</p>
+
+
+
+<h2 id="h-what-the-proofs-cover" class="wp-block-heading">What the proofs cover</h2>
+
+
+
+<p class="wp-block-paragraph">The proofs are limited to how Bookie allocates credits within a batch of transactions. Replit&rsquo;s engineers manually modeled the surrounding logic and still run test cases against the database to make sure the implementation behaves as expected. They also test separately for concurrent transactions and crash recovery.</p>
+
+
+
+<p class="wp-block-paragraph">Before migrating customers to Bookie, Replit ran both billing systems simultaneously using the same live customer activity, which let it measure how quickly each system noticed when an account had run out of credits.</p>
+
+
+
+<p class="wp-block-paragraph">Between August and November, as Replit rolled out Bookie and switched to prepaid billing, the company saw a 45% decline in monthly billing support tickets. Reports from customers who had already paid but were unable to resume working fell 70%.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;If we&rsquo;d asked only for matching balances, a perfectly valid proof could have missed the error.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">As Replit&rsquo;s engineers explained, &ldquo;If we&rsquo;d asked only for matching balances, a perfectly valid proof could have missed the error.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/replit-billing-agent-swarms/">Replit&#8217;s AI agents cut billing writes by 77% — but a 5-cent error could have slipped through</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

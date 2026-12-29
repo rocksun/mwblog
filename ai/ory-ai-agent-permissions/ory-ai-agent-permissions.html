@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><title>Developers hand agents a human’s credentials. Then the logs say the human did it. </title>
+<meta name="author" content="Adrian Bridgwater"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/d4a543d8-pawel-czerwinski-_vktnbqirou-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/ory-ai-agent-permissions/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/d4a543d8-pawel-czerwinski-_vktnbqirou-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d4a543d8-pawel-czerwinski-_vktnbqirou-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph">Nearly half of the technology and security executives surveyed for a <a href="https://www.ory.com/learn/the-ai-agent-axis-of-excessive-permissions" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">new study commissioned by identity management company Ory</a> said their organizations give AI agents the same permissions as the employees they assist &#8212; or even broader ones. </p>
+
+
+
+<p class="wp-block-paragraph">But at the same time, more than half of those respondents said they lacked at least one of the basic security controls needed to track, audit, and stop those agents when necessary.</p>
+
+
+
+<p class="wp-block-paragraph">This new &#8220;AI agent axis of excessive permissions,&#8221; as Ory calls it, has come about as a result of what its research has identified as the intersection of broad agent authority and incomplete security controls.</p>
+
+
+
+<h2 id="h-five-core-identity-and-security-capabilities-nbsp" class="wp-block-heading">Five core identity and security capabilities&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">Drawing on best practice recommendations established by the National Institute of Standards and Technology (<a href="https://www.nist.gov/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NIST</a>) and the Open Worldwide Application Security Project (<a href="https://owasp.org/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OWASP</a>), Ory distilled five core identity and security capabilities essential to overseeing AI agents.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The company has specified that software engineering teams need to be able to identify which agent is acting; trace whose authority (which human user) it employs; understand why an agent action has been authorized; reconstruct what an agent does when needed; and have the ability to immediately stop an action or revoke an agent&rsquo;s access.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="439" src="https://cdn.thenewstack.io/media/2026/12/ca272d60-ory-graph-axis-of-agents-1024x439.avif" alt="" class="wp-image-22847241"/><figcaption class="wp-element-caption">Share of respondents answering yes when asked what they could do after an unexpected agent action. Credit: Ory.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">For balance, let&rsquo;s remember that Ory sells agent security products, which sit squarely in the gaps described here.</p>
+
+
+
+<p class="wp-block-paragraph">Chief customer and security officer at Ory, <a href="https://www.linkedin.com/in/justindolly/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Justin Dolly</a>, tells <em>The New Stack</em> that &ldquo;nobody wants to stand in the way of AI and slow the pace of progress&rdquo; right now.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;But, despite people&#8217;s reluctance to intervene, we have to realize that we&#8217;re now traveling at bullet-train speeds with security controls designed for commuter rail,&#8221; he says. &#8220;Engineering teams are giving agents far more latitude than they ordinarily would, often by handing over a human&#8217;s credentials. Then, whatever the agent does, the human did, according to the logs.&rdquo;</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Whatever the agent does, the human did, according to the logs.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Dolly has likened agent security to the doors on a house, each with a deadbolt, but with one left wide open. &ldquo;At machine speed, an agent can go through that open door a thousand times before you know it&#8217;s unlocked,&rdquo; he said.</p>
+
+
+
+<p class="wp-block-paragraph">In Ory&rsquo;s survey of 101 decision-makers, among respondents whose agents have human-level <a href="https://thenewstack.io/enterprise-rag-permission-assembly/" class="local-link">permissions</a> or greater, 51% self-reported lacking at least one of the above-noted five capabilities, compared with 24% among those granting agents narrower permissions. </p>
+
+
+
+<p class="wp-block-paragraph">The company noted that while the research does not show that broader permissions cause these gaps, it does (in Ory&rsquo;s view) &ldquo;reveal a strong association&rdquo; between the two.</p>
+
+
+
+<h2 id="h-stop-right-there" class="wp-block-heading">Stop right there!</h2>
+
+
+
+<p class="wp-block-paragraph">Chief product officer at Ory, <a href="https://www.linkedin.com/in/gregvesper/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Greg Vesper</a>, tells <em>The New Stack </em>that more than half of organizations giving agents human-level access are &ldquo;missing at least one core security control&rdquo;, and the control he gravitates towards is being able to stop an agent immediately.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;If you block an agent at a gateway, the LLM never gets the message, so it keeps going until it figures out another way,&rdquo; Vesper says. &ldquo;But if you deny the action inside the agent runtime, we can close the loop with the LLM by telling it the action has been denied by policy. Then it literally stops trying. Instead of agent permissioning, think of it as regulating agent behavior.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Ory&rsquo;s numbers also suggest that feeling in control and being able to prove it are two very different things. Of the respondents who said they were confident their agents were under control, 52% couldn&rsquo;t confirm that their organization actually had all five foundational capabilities in place</p>
+
+
+
+<p class="wp-block-paragraph">Other measures in this study tell us that over the past 12 months, 81% of respondents reported delaying or withholding at least one AI agent from production due to security or compliance concerns. Nearly one-third held back six or more, underscoring the extent to which security concerns are shaping the pace of agentic AI adoption.</p>
+
+
+
+<p class="wp-block-paragraph">While 72% of respondents report actively implementing a well-defined agent security strategy, 84% indicate that agent security is either a funded priority today or will become one within the next 12 months.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.gatherhq.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Gather</a> conducted the research for Ory from November 2&ndash;11, 2026, surveying 101 technology and security decision-makers at organizations with at least 201 employees. A total of 95% represented organizations headquartered in the U.S. or Canada.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Organizations that can confidently grant agents meaningful authority while maintaining demonstrable control over how that authority is exercised will be better positioned to innovate faster.&rdquo;</p>
+</blockquote>
+
+
+
+<h2 id="h-automation-loss-has-an-opportunity-cost-nbsp" class="wp-block-heading">Automation loss has an opportunity cost&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">&ldquo;The cost of insufficient agent security isn&#8217;t determined solely by the damage an agent might inflict. It&#8217;s also measured by the business value and opportunity cost of the agents that never make it into production,&rdquo; said <a href="https://www.linkedin.com/in/jeff-kukowski-00025/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jeff Kukowski</a>, chief executive officer at Ory. &ldquo;The organizations that can confidently grant agents meaningful authority while maintaining demonstrable control over how that authority is exercised will be better positioned to innovate faster, compete more effectively, and realize the full potential of agentic AI.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">The takeaway for software developers here must surely be to treat agent identity, delegated authority, and runtime-level intervention as core architectural requirements, not security features to retrofit after autonomous code execution reaches production. Or, in simpler terms, treat agents like you would treat some people, with distinct identities and narrowed, scoped authority until trusted.</p>
+<p>The post <a href="https://thenewstack.io/ory-ai-agent-permissions/">Developers hand agents a human&#8217;s credentials. Then the logs say the human did it. </a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

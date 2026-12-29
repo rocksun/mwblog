@@ -1,0 +1,453 @@
+<!DOCTYPE html><html><head><title>Store and query sensor data in Python without running a database</title>
+<meta name="author" content="Charles Mahler"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/python-sensor-data-influxdb/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue abstract data streams on a dark background, illustrating managed time series data" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>Reading a sensor from Python takes a few lines of code</strong>, but figuring out where to keep the readings is the harder part. A CSV file works until you want the average for each room over the last hour, or until a second device starts writing to it. A database solves that, but now you have a server to run, storage to plan, and upgrades to schedule.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Reading a sensor from Python takes a few lines of code, but figuring out where to keep the readings is the harder part.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A <a href="https://thenewstack.io/influxdb-3-cloud-azure/" data-type="link" data-id="https://thenewstack.io/influxdb-3-cloud-azure/" class="local-link">managed time series database</a> takes that work off your hands. In this tutorial, you&#8217;ll write an hour of simulated sensor readings from Python and query them with SQL. The examples use <a href="https://www.influxdata.com/products/influxdb3-cloud/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB 3 Cloud</a>, which has a free trial. You will:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Sign up for an InfluxDB 3 Cloud trial and find your instance.</li>
+
+
+
+<li>Install the <code>influxdb3</code> CLI and log in.</li>
+
+
+
+<li>Create a database and a token for your application.</li>
+
+
+
+<li>Write and query sensor data with the InfluxDB 3 Python client library.</li>
+</ol>
+
+
+
+<h2 id="h-before-you-start" class="wp-block-heading">Before you start</h2>
+
+
+
+<p class="wp-block-paragraph">You need three things for this tutorial:</p>
+
+
+
+<ul class="wp-block-list">
+<li>An email address for your InfluxData account. You&rsquo;ll use the account to sign in to the Admin UI and the CLI.</li>
+
+
+
+<li>A terminal on macOS or Linux for the CLI steps. Most setup steps also have an Admin UI path.</li>
+
+
+
+<li>Python 3.10 or later for the client library. Python 3.11 or later gives the best performance.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Create your InfluxDB 3 Cloud trial</h2>
+
+
+
+<p class="wp-block-paragraph">Go to the <a href="https://www.influxdata.com/influxdb3-cloud-signup/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB 3 Cloud signup page</a> and fill in the form. InfluxData sends a confirmation email. Click the link in it to confirm your account. The trial runs for up to 30 days from your first login or until you use its 2,500 credits, whichever comes first.</p>
+
+
+
+<h3 class="wp-block-heading">Sign in and find your instance URL</h3>
+
+
+
+<p class="wp-block-paragraph">The Admin UI, at <a href="http://console.influxdata.com" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">console.influxdata.com</a>, is where you manage your instance. To connect the CLI and your applications to your InfluxDB 3 Cloud Instance, you need its instance URL. Here&rsquo;s how to find it:&nbsp;</p>
+
+
+
+<ol class="wp-block-list">
+<li>Go to <a href="https://console.influxdata.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">console.influxdata.com</a> and sign in with your InfluxData account.</li>
+
+
+
+<li>Select your instance, then select <strong>Overview</strong> in the navigation.</li>
+
+
+
+<li>In the <strong>Instance Details</strong> card, copy the <strong>Instance URL</strong>. It looks like <code>https://&lt;instance-id>.<a href="http://enterprise.influxdb.io" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">enterprise.influxdb.io</a>.</code></li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">If your instance doesn&#8217;t appear yet, it&#8217;s still provisioning. Check the signup email for next steps.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="489" src="https://cdn.thenewstack.io/media/2026/12/b539e0ec-image1-1024x489.png" alt="InfluxDB Cloud overview page displaying trial instance status, region, and deployment details." class="wp-image-22847264"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h3 class="wp-block-heading">Install the influxdb3 CLI</h3>
+
+
+
+<p class="wp-block-paragraph">The CLI ships inside the InfluxDB 3 Enterprise download. You use it only as a client, since InfluxData runs the server. On macOS or Linux, run:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+curl -O https://www.influxdata.com/d/install_influxdb3.sh \
+  &amp;&amp; sh install_influxdb3.sh enterprise --version 3.12.3
+</pre></div>
+
+
+<p class="wp-block-paragraph">When the installer asks for an installation type, choose Simple Download. Skip the prompts that offer to start a server.</p>
+
+
+
+<h3 class="wp-block-heading">Connect and log in</h3>
+
+
+
+<p class="wp-block-paragraph">Point the CLI at the instance URL&nbsp; you copied earlier:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+export INFLUXDB3_HOST_URL=https://&lt;instance-id&gt;.enterprise.influxdb.io
+</pre></div>
+
+
+<p class="wp-block-paragraph">Then log in with your InfluxData account:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+influxdb3 auth login --oauth
+</pre></div>
+
+
+<p class="wp-block-paragraph">The CLI prints a URL and a one-time code. Open the URL, enter the code, and approve the request. The CLI saves your session for later commands.</p>
+
+
+
+<p class="wp-block-paragraph">Check that it worked:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+influxdb3 show databases
+</pre></div>
+
+
+<p class="wp-block-paragraph">You should see a table of databases that includes <code>_internal</code>. If login fails with a JSON parsing error, you&#8217;ve probably set the console address instead of the instance URL.</p>
+
+
+
+<h3 class="wp-block-heading">Create a database</h3>
+
+
+
+<p class="wp-block-paragraph">A database holds tables of <a href="https://www.influxdata.com/learn/what-is-time-series-data-and-analysis/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">time series data</a>. Each database has a retention period that controls how long data is kept before being deleted; if no retention policy is set, the data is stored indefinitely. For the trial account, data will be stored for 15 days after the trial ends.</p>
+
+
+
+<p class="wp-block-paragraph">Create a database that keeps data for 30 days:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+influxdb3 create database --retention-period 30d get-started
+</pre></div>
+
+
+<p class="wp-block-paragraph">In the Admin UI, the same thing is under <strong>Databases.</strong></p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/447f5aa3-image4-1024x559.png" alt="InfluxDB Create Database modal setting a 30-day automatic data retention period." class="wp-image-22847266"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h3 class="wp-block-heading">Create a database token</h3>
+
+
+
+<p class="wp-block-paragraph">Your login is for you. Applications should use a database token, which can read or write only the databases you choose and can&#8217;t change the instance. The Admin UI calls these <em>&ldquo;Resource Tokens.&rdquo;</em></p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+influxdb3 create token \
+  --permission &quot;db:get-started:read,write&quot; \
+  --name &quot;get-started-python&quot;
+</pre></div>
+
+
+<p class="wp-block-paragraph">The command prints a token that starts with <code>apiv3_</code>. <strong>It&#8217;s shown only once.</strong> If you lose it, delete it and create a new one.</p>
+
+
+
+<p class="wp-block-paragraph">In the Admin UI, go to <strong>Tokens</strong> and click the &ldquo;Create New&rdquo; button and select &ldquo;Resource Token&rdquo; Pick your database and select <strong>Read</strong> and <strong>Write</strong>.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="526" src="https://cdn.thenewstack.io/media/2026/12/9ead569c-image3-1024x526.png" alt="InfluxDB Create Resource Token dialog configuring read-write permissions and expiration date." class="wp-image-22847267"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading">Write and query data with Python</h2>
+
+
+
+<p class="wp-block-paragraph">With a database and your token ready, you can connect from code. The <a href="https://github.com/InfluxCommunity/influxdb3-python" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB 3 Python client library</a> handles both directions with writes over HTTP or gRPC and queries over Apache Arrow Flight, which returns results as Arrow tables that convert straight to pandas or Polars dataframes.</p>
+
+
+
+<h3 class="wp-block-heading">Set up the Python project</h3>
+
+
+
+<p class="wp-block-paragraph">Create a virtual environment and install the client library and pandas:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+python3 -m venv .venv
+source .venv/bin/activate
+pip install influxdb3-python pandas
+</pre></div>
+
+
+<p class="wp-block-paragraph">Store the connection details in environment variables, so the token stays out of your code:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+export INFLUX_HOST=https://&lt;instance-id&gt;.enterprise.influxdb.io
+export INFLUX_DATABASE=get-started
+read -s INFLUX_TOKEN &amp;&amp; export INFLUX_TOKEN   # paste the token from Create a database token, then press Enter
+</pre></div>
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;These names are deliberately different from the CLI&#8217;s. If you set INFLUXDB3_AUTH_TOKEN, the CLI uses that token instead of your login, and admin commands start failing with 403 errors.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">These names are deliberately different from the CLI&#8217;s. If you set <code>INFLUXDB3_AUTH_TOKEN</code>, the CLI uses that token instead of your login, and admin commands start failing with 403 errors.</p>
+
+
+
+<h3 class="wp-block-heading">Write data</h3>
+
+
+
+<p class="wp-block-paragraph">This script simulates an hour of readings from three rooms, one per room per minute. Each reading is a <code>Point</code>: a table name (<code>home</code>), a tag that identifies the source (<code>room</code>), fields that hold the values (<code>temp</code> and <code>hum</code>), and a timestamp.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+# write_data.py
+import os
+import random
+from datetime import datetime, timedelta, timezone
+
+from influxdb_client_3 import InfluxDBClient3, Point
+
+client = InfluxDBClient3(
+    host=os.environ&#x5B;&quot;INFLUX_HOST&quot;],
+    token=os.environ&#x5B;&quot;INFLUX_TOKEN&quot;],
+    database=os.environ&#x5B;&quot;INFLUX_DATABASE&quot;],
+)
+
+rooms = &#x5B;&quot;Kitchen&quot;, &quot;Living Room&quot;, &quot;Office&quot;]
+now = datetime.now(timezone.utc)
+points = &#x5B;]
+
+# One reading per room per minute for the last hour
+for minutes_ago in range(60):
+    ts = now - timedelta(minutes=minutes_ago)
+    for room in rooms:
+        points.append(
+            Point(&quot;home&quot;)
+            .tag(&quot;room&quot;, room)
+            .field(&quot;temp&quot;, round(random.uniform(19.5, 23.5), 1))
+            .field(&quot;hum&quot;, round(random.uniform(30.0, 45.0), 1))
+            .time(ts)
+        )
+
+client.write(points)
+print(f&quot;Wrote {len(points)} points&quot;)
+client.close()
+</pre></div>
+
+
+<p class="wp-block-paragraph">Run it:</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+python write_data.py
+</pre></div>
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+Wrote 180 points
+</pre></div>
+
+
+<p class="wp-block-paragraph">The client converts each <code>Point</code> to line protocol, the text format InfluxDB ingests, and sends all 180 in one request. You don&#8217;t create the <code>home</code> table first. InfluxDB creates it, with its tag and field columns, on the first write.</p>
+
+
+
+<h3 class="wp-block-heading">Query data</h3>
+
+
+
+<p class="wp-block-paragraph">InfluxDB 3 speaks SQL. <code>query_dataframe()</code> runs a query and returns a pandas DataFrame. Pass <code>frame_type="polars"</code> if you prefer Polars.</p>
+
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+# query_data.py
+import os
+
+from influxdb_client_3 import InfluxDBClient3
+
+client = InfluxDBClient3(
+    host=os.environ&#x5B;&quot;INFLUX_HOST&quot;],
+    token=os.environ&#x5B;&quot;INFLUX_TOKEN&quot;],
+    database=os.environ&#x5B;&quot;INFLUX_DATABASE&quot;],
+)
+
+# Average temperature and humidity per room over the last hour
+summary = client.query_dataframe(&quot;&quot;&quot;
+    SELECT room,
+           ROUND(AVG(temp), 2) AS avg_temp,
+           ROUND(AVG(hum), 2)  AS avg_hum,
+           COUNT(*)            AS readings
+    FROM home
+    WHERE time &gt;= now() - INTERVAL &#039;1 hour&#039;
+    GROUP BY room
+    ORDER BY room
+&quot;&quot;&quot;)
+print(summary)
+
+# 15-minute averages for one room, ready to chart
+trend = client.query_dataframe(&quot;&quot;&quot;
+    SELECT date_bin(INTERVAL &#039;15 minutes&#039;, time) AS window,
+           ROUND(AVG(temp), 2) AS avg_temp
+    FROM home
+    WHERE room = &#039;Kitchen&#039; AND time &gt;= now() - INTERVAL &#039;1 hour&#039;
+    GROUP BY window
+    ORDER BY window
+&quot;&quot;&quot;)
+print(trend)
+client.close()
+</pre></div>
+
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+python query_data.py
+</pre></div>
+
+
+<p class="wp-block-paragraph">The first query summarizes each room. The second uses <code>date_bin()</code> to group readings into 15-minute windows, the standard way to downsample a time series in SQL. Windows line up with the clock (:00, :15, :30, :45), so a one-hour range usually spans five windows, with a partial one at each end. Both filter on <code>time</code>, which InfluxDB uses to skip data it doesn&#8217;t need to read. Keep a time filter in your queries as your data grows.</p>
+
+
+
+<p class="wp-block-paragraph">If a query comes back empty right after a write, wait a few seconds and run it again. New writes can take a moment to become queryable.</p>
+
+
+
+<p class="wp-block-paragraph">You can also see the data in the Admin UI&#8217;s query view, or run the same SQL from the CLI with <code>influxdb3 query --database get-started "SELECT * FROM home LIMIT 5"</code>.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="521" src="https://cdn.thenewstack.io/media/2026/12/e93a04d9-image2-1024x521.png" alt="InfluxDB SQL query editor showing five rows of temperature and humidity results." class="wp-image-22847269"/></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading">What to try next</h2>
+
+
+
+<p class="wp-block-paragraph">You now have a working instance and a pattern for getting data in and out. Here are six projects that build on it.</p>
+
+
+
+<h3 class="wp-block-heading">Collect real metrics with Telegraf</h3>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.influxdata.com/time-series-platform/telegraf/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Telegraf</a> is InfluxData&#8217;s <a href="https://thenewstack.io/the-power-of-tig-stack-mastering-time-series-data-management/" data-type="link" data-id="https://thenewstack.io/the-power-of-tig-stack-mastering-time-series-data-management/" class="local-link">open source collection agent</a>, with input plugins for system metrics, MQTT, Kafka, databases, and hundreds of other sources. Point its InfluxDB output at your instance URL with your database token, and you have live data flowing in minutes.</p>
+
+
+
+<h3 class="wp-block-heading">Load historical data from files</h3>
+
+
+
+<p class="wp-block-paragraph">The Python client&#8217;s <code>write_file()</code> imports CSV, JSON, Parquet, Feather, and ORC files, and <code>write_dataframe()</code> creates a pandas or Polars DataFrame directly. For large imports, turn on batching with <code>WriteOptions</code>. It groups writes, retries failures with exponential backoff, and calls your success and error callbacks so you can track progress.</p>
+
+
+
+<h3 class="wp-block-heading">Analyze and write the results back</h3>
+
+
+
+<p class="wp-block-paragraph">Query a window of data into Polars or pandas, run a rolling average or <a href="https://thenewstack.io/how-to-tame-alert-fatigue-with-time-series-databases/" data-type="link" data-id="https://thenewstack.io/how-to-tame-alert-fatigue-with-time-series-databases/" class="local-link">an anomaly check</a>, and write the flagged points to a new table such as <code>anomalies</code>. The same pattern handles downsampling, a scheduled script that rolls raw data up into hourly averages and writes them to another database with a longer retention policy.</p>
+
+
+
+<h3 class="wp-block-heading">Send data from the edge to the cloud&nbsp;</h3>
+
+
+
+<p class="wp-block-paragraph">Run <a href="https://www.influxdata.com/products/influxdb/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB 3 Core</a> next to your devices. Keep a short retention period locally and forward data to Cloud with the official <a href="https://docs.influxdata.com/influxdb3/enterprise/plugins/library/official/simple-data-replicator/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Simple data replicator plugin</a> from Core&#8217;s Processing Engine. The plugin queues data on disk while the network is down and sends the backlog when it returns.&nbsp;</p>
+
+
+
+<h3 class="wp-block-heading">Connect existing InfluxDB applications</h3>
+
+
+
+<p class="wp-block-paragraph">InfluxDB 3 Cloud accepts writes on the v1 <code>/write</code> and v2 <code>/api/v2/write</code> endpoints, and queries in InfluxQL as well as SQL. Many existing Telegraf configs, scripts, and client apps can move over by changing the URL and token.</p>
+
+
+
+<h3 class="wp-block-heading">Lock down access&nbsp;</h3>
+
+
+
+<p class="wp-block-paragraph">Create a separate token for each application, scoped to the databases it needs, with an expiry date. Run <code>influxdb3 show tokens</code> to audit what exists, and delete tokens you no longer use.</p>
+
+
+
+<h2 class="wp-block-heading">Get started with InfluxDB 3 Cloud</h2>
+
+
+
+<p class="wp-block-paragraph">In a short amount of time, you created an InfluxDB 3 Cloud instance, logged in from the CLI, set up a database with a retention period and a scoped token, and wrote and queried <a href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/" data-type="link" data-id="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/" class="local-link">time series data</a> from Python. That covers the loop most applications need, which is collecting data, storing it, and asking questions of it over time. Dashboards, edge deployments, and everything else you build from here sit on top of it.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Because InfluxData manages the database, your time goes into your data instead of capacity planning, storage, and upgrades.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Because InfluxData manages the database, your time goes into your data instead of capacity planning, storage, and upgrades. <a href="https://www.influxdata.com/influxdb3-cloud-signup/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Start your InfluxDB 3 Cloud trial</a> and start writing data in minutes. When you&#8217;re ready to go further, the <a href="https://docs.influxdata.com/influxdb3/cloud/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">InfluxDB 3 Cloud documentation</a> covers writing, querying, and administration in depth.</p>
+<p>The post <a href="https://thenewstack.io/python-sensor-data-influxdb/">Store and query sensor data in Python without running a database</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

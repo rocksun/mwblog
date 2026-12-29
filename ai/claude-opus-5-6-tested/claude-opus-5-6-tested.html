@@ -1,0 +1,180 @@
+<!DOCTYPE html><html><head><title>Claude Opus 5.6 vs. Opus 5.5: Anthropic said it’s substantially better, so we tested it</title>
+<meta name="author" content="Jessica Wachtel"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-1024x779.jpg">
+<link rel="canonical" href="https://thenewstack.io/claude-opus-5-6-tested/"></head><body><article><img width="1024" height="779" src="https://cdn.thenewstack.io/media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-1024x779.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-scaled.jpg" /><p class="wp-block-paragraph"><strong>Anthropic <a href="https://thenewstack.io/anthropic-opus-sonnet-5-6/" class="local-link">launched Claude Opus 5.6</a> on Monday, December 21st</strong>, calling it a substantial improvement over <a href="https://thenewstack.io/claude-opus-5-5-release/" class="local-link">Claude Opus 5.5</a>. With what seems like months of AI advancement taking place in just a few weeks, I was excited to see what 90 days of development looks like.</p>
+
+
+
+<p class="wp-block-paragraph">Anthropic’s marketing specifically mentions the following areas when it refers to Opus 5.6’s “substantial improvement” over Opus 5.5.</p>
+
+
+
+<ul class="wp-block-list">
+<li>5.6 is more careful and checks its work more often.</li>
+
+
+
+<li>5.6 finds more problems but raises more false alarms.</li>
+
+
+
+<li>5.6 is better at reading images and judging the position and size of what’s in them.</li>
+
+
+
+<li>5.6 costs about the same as 5.5 per task, or less.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">What better way to see how much better 5.6 is than 5.5 than to run <a href="https://thenewstack.io/claude-opus-5-5-vs-opus-5/" class="local-link">hands-on tests</a> on both models?<br></p>
+
+
+
+<h2 id="h-the-tests" class="wp-block-heading">The tests</h2>
+
+
+
+<p class="wp-block-paragraph">I ran each model once on each test at its default settings through Anthropic’s API. To make sure each test was hard enough, I first ran Claude Haiku 4.5 on it. Here’s the final, hardest version of each test.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Fix real bugs v2 (71 points)</strong> – I undid 21 real bug fixes in <a href="https://networkx.org/en/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">NetworkX</a>, an open-source Python library for working with graphs, and asked each model to fix them again, giving it only one example per bug. <em>Haiku 4.5 scored 33</em></li>
+
+
+
+<li><strong>Code review (37.5 points)</strong> – I re-created 25 known problems in <a href="https://github.com/textualize/rich" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Rich</a>, an open-source Python library that formats text in the terminal. I asked each model to review the code and identify/ report the problems without fixing anything. Points were won by reporting real issues and lost by reporting fake ones. <em>Haiku 4.5 scored 0</em></li>
+
+
+
+<li><strong>Design match (200 points)</strong> – Each model got an unstyled web page and six screenshots of how it should look. Models had to write the CSS to match, without being able to open the page and see the result. <em>Haiku 4.5 scored 47.6</em></li>
+</ul>
+
+
+
+<h3 id="h-fix-real-bugs-v2" class="wp-block-heading">Fix real bugs v2</h3>
+
+
+
+<p class="wp-block-paragraph">Opus 5.6 scored 54 and 5.5 scored 49. Opus 5.6 fully fixed 13 of the 21 bugs and 5.5 fully fixed 11. Though neither model fixed all the bugs, they didn’t break anything that was previously working either.</p>
+
+
+
+<p class="wp-block-paragraph">After running my original <a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/" class="local-link">Fix Real Bugs</a> test on the last few comparisons, I went back to the drawing board and made a new and improved version for this comparison. Fix real bugs v2 tests the claim that 5.6 is more careful and checks its work more often than 5.5. That isn’t quite what I saw.</p>
+
+
+
+<p class="wp-block-paragraph">There are two ways a model can check its work. It can rerun the tests the project already has, or it can come up with new examples of its own to try. 5.5 mostly did the first, rerunning the existing tests 27 times. 5.6 reran them 17 times, but made up new examples to try its fixes on, which 5.5 did only once. The three bugs where 5.6 did that are the three where it outscored 5.5. </p>
+
+
+
+<p class="wp-block-paragraph">Unfortunately, though, all of 5.6’s extra checking didn’t catch everything. As with almost all other models I ran on Fix Real Bugs v1, the examples I gave seemed to cause the models to skip a full root-cause analysis and just fix what I said was broken. 5.6 was no different when it said it fixed all 21 bugs but only truly fixed 13.</p>
+
+
+
+<p class="wp-block-paragraph">As for cost, 5.6 achieved the higher score for less money in fewer turns and using fewer tokens.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The numbers:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>5.6</strong>: 28 turns, 2,855,352 in, 65,774 out (35,096 reasoning), $4.75, 890 seconds.</li>
+
+
+
+<li><strong>5.5</strong>: 119 turns, 9,676,857 in, 47,839 out (21,301 reasoning), $5.50, 782 seconds.</li>
+</ul>
+
+
+
+<h3 id="h-code-review" class="wp-block-heading">Code review</h3>
+
+
+
+<p class="wp-block-paragraph">5.6’s score of 19.5 is 2x more than 5.5’s 9. 5.6 found 13 of the 25 problems I re-created, and 5.5 found six.</p>
+
+
+
+<p class="wp-block-paragraph">Code review tests the claim that 5.6 finds more problems but raises more false alarms. The results I got proved yes for finding more problems and no for raising more false alarms, but not at first glance. </p>
+
+
+
+<p class="wp-block-paragraph">5.5 reported eight problems and 5.6 reported 42. </p>
+
+
+
+<p class="wp-block-paragraph">Since I only re-created 25 problems, I assumed 5.6 reported false issues. To find out, I took the 27 reports that didn’t match anything I changed and tested each one against a version of Rich without my modifications. In 26 of them, the original code had the same problem 5.6 described. In one, for example, 5.6 said that asking Rich to trim some text down to two lines would give back three, and that’s what happened. For reference, 5.5 found one non-planted problem.</p>
+
+
+
+<p class="wp-block-paragraph">This means 5.6 found the 13 of the 25 issues I planted plus 26 more. In all my testing, that’s never happened before. Sadly, since it never happened before, I didn’t build “finding extra problems” into the scoring rubric (but I will moving forward). For a lower cost, 5.6 won this test by a landslide.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The numbers:</strong></p>
+
+
+
+<p class="wp-block-paragraph"><strong>5.6</strong>: 22 turns, 2,258,010 in, 89,018 out (58,958 reasoning), $5.60, 840 seconds.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>5.5</strong>: 161 turns, 15,495,534 in, 60,201 out (36,036 reasoning), $9.48, 659 seconds.<br></p>
+
+
+
+<h3 id="h-design-match" class="wp-block-heading">Design match</h3>
+
+
+
+<p class="wp-block-paragraph">Another win for 5.6, 198.2 vs 187.2. </p>
+
+
+
+<p class="wp-block-paragraph">This round I tested the claim that 5.6 is better at reading images and judging the position and size of what’s in them. Another marketing claim proven true by my results.</p>
+
+
+
+<p class="wp-block-paragraph">Since neither model could open the page to see what it built, they used the screenshots I provided to work out every size, gap, and color specification. I measured the finished pages against the design in 3,942 places. 5.6 was off in 35 of them, and 5.5 was off in 252.</p>
+
+
+
+<p class="wp-block-paragraph">One thing I didn’t expect was in 5.6’s final report. It pointed out that Chrome was installed on my machine, but said it didn’t open it because I’d told it to work from the screenshots. As for cost, once again 5.6 got the higher score for about a third of the price.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The numbers:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>5.6</strong>: 10 turns, 514,093 in, 40,526 out (25,725 reasoning), $1.42, 438 seconds.</li>
+
+
+
+<li><strong>5.5</strong>: 70 turns, 5,089,553 in, 87,034 out (60,945 reasoning), $4.44, 984 seconds.</li>
+</ul>
+
+
+
+<h2 id="h-results" class="wp-block-heading">Results</h2>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td></td><td><strong>Claude Opus 5.6</strong></td><td><strong>Claude Opus 5.5</strong></td><td><strong>Claude Haiku 4.5</strong></td></tr><tr><td><strong>Fix real bugs (71 points)</strong></td><td>54</td><td>49</td><td>33</td></tr><tr><td><strong>Code review (37.5 points)</strong></td><td>19.5</td><td>9</td><td>0</td></tr><tr><td><strong>Design match (200 points)</strong></td><td>198.2</td><td>187.2</td><td>47.6</td></tr><tr><td><strong>Total score (308.5 points)</strong></td><td>271.7</td><td>245.2</td><td></td></tr><tr><td><strong>Turns</strong></td><td>60</td><td>350</td><td></td></tr><tr><td><strong>Tokens in</strong></td><td>5,627,455</td><td>30,261,944</td><td></td></tr><tr><td><strong>Tokens out</strong></td><td>195,318</td><td>195,074</td><td></td></tr><tr><td><strong>Cost</strong></td><td>$11.77</td><td>$19.42</td><td></td></tr><tr><td><strong>Time</strong></td><td>2,168 s</td><td>2,425 s</td><td></td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">5.6 won all three tests and cost about 40% less than 5.5 at the same list price. The savings came from taking about a sixth of the turns. Because 5.6 does more work in each turn, it took longer to complete two of the three tests, but that extra time went into more thorough work.</p>
+
+
+
+<h3 id="h-what-do-i-think" class="wp-block-heading">What do I think?</h3>
+
+
+
+<p class="wp-block-paragraph">5.6 is better and the marketing claims all held true in my tests. Anthropic took huge strides forward in 90 days. 5.6 beat 5.5 on every test I ran, and it did it for less money. Neither model got a perfect score on any test, so there’s still room to grow, but if you’re using 5.5, there’s definitely a benefit to migrating to 5.6.</p>
+<p>The post <a href="https://thenewstack.io/claude-opus-5-6-tested/">Claude Opus 5.6 vs. Opus 5.5: Anthropic said it&#8217;s substantially better, so we tested it</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

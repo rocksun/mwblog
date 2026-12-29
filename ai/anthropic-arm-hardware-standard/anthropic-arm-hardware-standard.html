@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><title>Anthropic wants AI agents to control physical hardware — interest was 46 times higher than expected</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/77b9c5cd-getty-images-myh7w9jksyi-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/anthropic-arm-hardware-standard/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/77b9c5cd-getty-images-myh7w9jksyi-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two robotic arms and subtle digital networking overlay" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/77b9c5cd-getty-images-myh7w9jksyi-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Anthropic <a href="https://www.anthropic.com/news/model-hardware-standard-arm" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced Wednesday</a> that Arm is a leading co-developer of the <a href="https://modelhardwarestandard.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Model Hardware Standard</a></strong> (MHS), extending the specification to let authorized AI agents discover and coordinate fleets of physical devices across a network without overriding device-level safety controls.</p>
+
+
+
+<h2 id="h-networked-fleets-and-tiny-chips" class="wp-block-heading">Networked fleets and tiny chips</h2>
+
+
+
+<p class="wp-block-paragraph">Initially designed for scientific research by Anthropic and HHMI Janelia Research Campus, MHS now supports entire fleets of networked devices and low-power hardware, including temperature sensors that can communicate directly with AI agents.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Anthropic says it received 46 times as many requests from organizations to participate in the research preview as it originally anticipated&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Anthropic says it received 46 times as many requests from organizations to participate in the research preview as it originally anticipated, although the company did not disclose the baseline.</p>
+
+
+
+<h2 id="h-ai-agents-operate-hardware" class="wp-block-heading">AI agents operate hardware</h2>
+
+
+
+<p class="wp-block-paragraph">As Anthropic explains in its <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Aug. 27 research preview announcement</a>, MHS drivers expose <code>read</code> and <code>write</code> primitives and generate reference files from natural language metadata describing device capabilities, physical characteristics, and operating limits.</p>
+
+
+
+<p class="wp-block-paragraph">The model-agnostic specification supports <a href="https://thenewstack.io/model-context-protocol-roadmap-2026/" class="local-link">MCP</a>, command-line interfaces, and APIs, allowing agents to generate deterministic scripts for operations that would otherwise require repeated model inference. In an early experiment, Claude automated laser alignment by writing a script based on observations of its initial adjustments.</p>
+
+
+
+<h2 id="h-arm-s-open-source-device-connect" class="wp-block-heading">Arm&#8217;s open-source Device Connect</h2>
+
+
+
+<p class="wp-block-paragraph">Arm contributed its Apache 2.0-licensed <a href="https://github.com/arm/device-connect" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Device Connect</a> protocol, which supports direct device-to-device communication and can scale to thousands of networked devices through publish-subscribe messaging. Its <a href="https://deviceconnect.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">discovery tools</a> let agents locate equipment by capability or physical location, reducing the need to modify orchestration code as fleets expand.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><br>AWS is adding native MHS support to Strands Robots, an extension of its open source Strands Agents SDK for connecting AI agents to physical devices.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">AWS is adding native MHS support to Strands Robots, an extension of its open source Strands Agents SDK for connecting AI agents to physical devices. Universal Robots plans to incorporate agentic control into its PolyScope X software, while semiconductor manufacturers Infineon and NXP are <a href="https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">exploring hardware and software integrations</a>.</p>
+
+
+
+<h2 id="h-the-device-level-safety-gap" class="wp-block-heading">The device-level safety gap</h2>
+
+
+
+<p class="wp-block-paragraph">Under MHS, equipment owners determine <a href="https://thenewstack.io/ai-agent-security-lifecycle/" class="local-link">which operations an agent can request</a>, while individual devices enforce their own safety restrictions, leaving the orchestration layer to coordinate operations across machines that share a physical workspace.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Running custom robot-side software, both arms operated simultaneously unless the planning agent was explicitly instructed to alternate their movements.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">AWS illustrated this engineering challenge in a <a href="https://aws.amazon.com/blogs/physical-ai/physical-ai-for-autonomous-fleet-operations-multi-robot-task-planning-on-aws/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">fleet orchestration demonstration</a> that tasked two physical robotic arms with placing objects into a shared container. Running custom robot-side software, both arms operated simultaneously unless the planning agent was explicitly instructed to alternate their movements.</p>
+
+
+
+<p class="wp-block-paragraph">In a separate test using MHS, AWS connected a simulated robot to AWS IoT Core and verified that it rejected an unauthorized command to resume operations, and that restarting the robot required a cryptographically signed command from a human operator.</p>
+
+
+
+<p class="wp-block-paragraph">MHS remains in research preview ahead of a planned open source release. Neither Anthropic nor Arm disclosed the largest fleet tested under the specification or published performance benchmarks for concurrent hardware operations.</p>
+<p>The post <a href="https://thenewstack.io/anthropic-arm-hardware-standard/">Anthropic wants AI agents to control physical hardware — interest was 46 times higher than expected</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

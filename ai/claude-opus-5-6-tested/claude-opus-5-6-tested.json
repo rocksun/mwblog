@@ -1,0 +1,1 @@
+{"url":"https://thenewstack.io/claude-opus-5-6-tested/","title":"The tests","author":"Jessica Wachtel","summary":"","cover":"https://cdn.thenewstack.io/media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-1024x779.jpg","zh_title":"测试表现","zh_summary":"本文通过修复真实Bug、代码审查和设计匹配三项实测，对比了Claude Opus 5.6与5.5版本的性能。结果显示5.6在各项测试中全面胜出，不仅准确度更高，而且成本和Token消耗显著降低。"}

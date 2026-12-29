@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head><title>Ordinary Rust beat hand-tuned CUDA by up to 18% on Nvidia GPUs — but there’s a catch</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/bfb7fb7c-dao-hi-u-mawuy34pakc-unsplash-1-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/rust-beats-cuda-gpus/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bfb7fb7c-dao-hi-u-mawuy34pakc-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Nvidia hardware" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bfb7fb7c-dao-hi-u-mawuy34pakc-unsplash-1-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>On Wednesday, VectorWare published its first performance benchmarks for running ordinary Rust code on Nvidia GPUs.</strong> </p>
+
+
+
+<p class="wp-block-paragraph">The startup says that after making two changes to <a href="https://github.com/Psy-Fer/hyalite?" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">hyalite</a>, an open source Rust library originally written for CPUs, it outperformed a highly optimized CUDA library by up to 18%.</p>
+
+
+
+<p class="wp-block-paragraph">VectorWare benchmarked hyalite against <a href="https://github.com/asbschmidt/CUDASW4" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CUDASW++ 4.0</a>, a library developed by researchers at Germany&rsquo;s Johannes Gutenberg University Mainz in cooperation with Nvidia engineers. While CUDASW++ has separate implementations customized to different generations of Nvidia GPUs, <a href="https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">VectorWare ran the same Rust code across all of the five GPU models it tested</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The unmodified version of hyalite had actually run slower on an Nvidia GPU than it did on a CPU&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The unmodified version of hyalite had actually run slower on an Nvidia GPU than it did on a CPU, according to the company.</p>
+
+
+
+<h2 id="h-one-rust-build-wins" class="wp-block-heading">One Rust build wins</h2>
+
+
+
+<p class="wp-block-paragraph">Both hyalite and CUDASW++ implement the Smith-Waterman algorithm, which researchers use to search large protein databases for similar sequences. With its Hopper architecture, Nvidia established a set of hardware instructions called DPX to accelerate algorithms like Smith-Waterman.</p>
+
+
+
+<p class="wp-block-paragraph">In a <a href="https://link.springer.com/article/10.1186/s12859-024-05965-6" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">2024 paper published in BMC Bioinformatics</a>, the CUDASW++ researchers noted the way they incorporated the instructions into the library. The same datasets and search queries from the paper were used by &nbsp;VectorWare, expanding testing from a single GPU of each model to dozens of each to account for variations in hardware performance.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8230;the team saw improvements to power efficiency as well with hyalite reportedly drawing between 6% and 14% less power than CUDASW++ on the H100, B200 and A100 at identical clock speeds.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The company&rsquo;s benchmarks put hyalite 16% ahead of CUDASW++ on both Nvidia&rsquo;s H100 and B200, with smaller gains of 6% on the L40S and 4% on the A100. The most notable improvement came on the GB10 powering Nvidia&rsquo;s DGX Spark, indicating hyalite was 18% faster. In addition, the team saw improvements to power efficiency as well with hyalite reportedly drawing between 6% and 14% less power than CUDASW++ on the H100, B200 and A100 at identical clock speeds.</p>
+
+
+
+<h2 id="h-benchmark-caveats" class="wp-block-heading">Benchmark caveats</h2>
+
+
+
+<p class="wp-block-paragraph">These figures come from VectorWare&rsquo;s own testing and cover only the core database search, however, the original CUDASW++ researchers also published separate results that accounted for the overhead of transferring data between the CPU and GPU, among other operations.</p>
+
+
+
+<p class="wp-block-paragraph">VectorWare hasn&#8217;t published equivalent end-to-end benchmarks, which does make it difficult to fully conclude how much of the reported 18% performance gain would carry over to a full application.</p>
+
+
+
+<h2 id="h-portable-simd-unlocks-the-gpu" class="wp-block-heading">Portable SIMD unlocks the GPU</h2>
+
+
+
+<p class="wp-block-paragraph">Part of the reason hyalite initially ran slower on the GPU had to do with how the library handles single instruction, multiple data (SIMD) operations, which allow processors to perform the same calculation on multiple values simultaneously.</p>
+
+
+
+<p class="wp-block-paragraph">According to <a href="https://github.com/Psy-Fer/hyalite" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">hyalite&rsquo;s GitHub repository</a>, the library supports SIMD instructions for x86-64 and Arm processors, falling back to processing one value at a time on unsupported architectures; that included Nvidia GPUs.</p>
+
+
+
+<p class="wp-block-paragraph">VectorWare has spent the past year bringing features of Rust&rsquo;s standard library, including threading and asynchronous programming, to GPUs. Its implementation assigns each Rust thread to a group of 32 Nvidia GPU threads, called a warp. Without SIMD, most of those 32 lanes go unused.</p>
+
+
+
+<p class="wp-block-paragraph">To address this, VectorWare switched hyalite to Rust&rsquo;s <a href="https://doc.rust-lang.org/std/simd/index.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">portable SIMD API</a>, which is a trial feature that&rsquo;s currently limited to nightly builds of Rust. The startup also adopted CUDASW++&rsquo;s method of comparing multiple protein sequences concurrently to keep more GPU threads occupied.</p>
+
+
+
+<p class="wp-block-paragraph">Both changes relied on Rust&rsquo;s <code>std::thread</code> and <code>std::simd </code>modules, with no GPU-specific instructions or, <code>unsafe</code> blocks, the company says. Combined, they also made hyalite more than three times faster on the CPU.</p>
+
+
+
+<h2 id="h-blake3-hashing-triples-on-gpu" class="wp-block-heading">BLAKE3 hashing triples on GPU</h2>
+
+
+
+<p class="wp-block-paragraph">VectorWare reported similar results with <a href="https://github.com/BLAKE3-team/BLAKE3" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">BLAKE3</a>, a cryptographic hash function whose Rust implementation also relies on CPU-specific SIMD instructions.</p>
+
+
+
+<p class="wp-block-paragraph">Switching to portable SIMD alone brought hashing throughput on the DGX Spark&rsquo;s GPU to 76.8 GB per second, compared with 31.3 GB per second on its CPU. Further improvements to how threads distributed work and accessed memory raised GPU throughput to 103.3 GB per second.</p>
+
+
+
+<p class="wp-block-paragraph">The company says it&rsquo;s working on automatically translating CPU-specific SIMD instructions into portable SIMD, reducing the need to manually rewrite that portion of accessible Rust libraries.</p>
+
+
+
+<h2 id="h-what-it-means-for-agents" class="wp-block-heading">What it means for agents</h2>
+
+
+
+<p class="wp-block-paragraph">VectorWare believes its approach could make GPU programming more accessible to AI coding agents that are already competent at enhancing CPU code.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;AI coding agents are especially well suited to this kind of work because they are very good at writing CPU code.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;AI coding agents are especially well suited to this kind of work because they are very good at writing CPU code,&rdquo; the company wrote Wednesday.</p>
+
+
+
+<p class="wp-block-paragraph">Both <a href="https://thenewstack.io/github-copilot-anthropic-rust-migration/" class="local-link">GitHub and Anthropic have used their own coding agents</a> for large-scale Rust rewrites. VectorWare, however, didn&rsquo;t disclose whether it used coding agents to optimize either hyalite or BLAKE3.</p>
+
+
+
+<p class="wp-block-paragraph">There&rsquo;s also little indication yet of how these performance gains would translate to AI workloads. Despite reporting a 16% improvement on both Nvidia&rsquo;s H100 and B200, VectorWare has yet to publish benchmarks for training or running AI models. The startup says it plans to share those results in future posts.</p>
+<p>The post <a href="https://thenewstack.io/rust-beats-cuda-gpus/">Ordinary Rust beat hand-tuned CUDA by up to 18% on Nvidia GPUs — but there’s a catch</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

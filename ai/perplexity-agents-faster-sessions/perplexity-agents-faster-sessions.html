@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><title>Perplexity’s AI agents audit its code every morning — session switching is now 37% faster</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg">
+<link rel="canonical" href="https://thenewstack.io/perplexity-agents-faster-sessions/"></head><body><article><img width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Artistic drawing of cheetah" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>While investigating the reason why Perplexity&#8217;s web app was running slower in Safari</strong>, one of the company&#8217;s coding agents exposed an open source scrolling component was causing the browser to recalculate styles across the entire page. </p>
+
+
+
+<p class="wp-block-paragraph">This happened every time a new chunk of an answer came in. The component, passing a new JavaScript object to React&#8217;s <code>dangerouslySetInnerHTML</code> on every render, caused React to rewrite an inline stylesheet even when the underlying CSS had not changed.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&hellip;a fix that condensed the median time between frames in WebKit by 89%, from 119 milliseconds to 13 milliseconds, in a test involving a 30-turn conversation.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Perplexity patched the component to reuse the same object, which, along with several other changes to its React code, was a fix that condensed the median time between frames in WebKit by 89%, from 119 milliseconds to 13 milliseconds, in a test involving a 30-turn conversation.</p>
+
+
+
+<p class="wp-block-paragraph">The investigation was part of a quarter-long attempt by the company to improve the performance of its web and mobile apps with the help of <a href="https://thenewstack.io/perplexity-teammates-agent-orchestration/" class="local-link">Teammates, its persistent coding agents</a>. The company disclosed the information on Wednesday in <a href="https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">a blog post</a>.</p>
+
+
+
+<h2 id="h-shipping-more-reverting-less" class="wp-block-heading">Shipping more, reverting less</h2>
+
+
+
+<p class="wp-block-paragraph">The company has been shipping substantially more code since adopting coding agents internally. Last week, co-founder and chief strategy officer <a href="https://www.linkedin.com/in/hjohnny/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Johnny Ho</a> said the number of pull requests merged at Perplexity had grown 3.7-fold over the past six months, as <a href="https://thenewstack.io/perplexity-engineering-coding-agent/" class="local-link"><em>The New Stack</em> reports</a>. Meanwhile, the company&rsquo;s code revert rate fell by more than 55% over the past three months.</p>
+
+
+
+<h2 id="h-agents-that-keep-their-notes" class="wp-block-heading">Agents that keep their notes</h2>
+
+
+
+<p class="wp-block-paragraph">Among the <a href="https://www.perplexity.ai/hub/blog/engineering-teammates-take-on-everyday-work" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">agents Perplexity detailed in a post on Teammates taking on everyday work</a>, Perplexity uncovered an agent committed to investigating latency and memory consumption, with access to an organization&#8217;s existing observability tools and source code repositories.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Within the company, each coding agent has its own workspace where it retains the code and testing environment it used to investigate previous performance issues.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Within the company, each coding agent has its own workspace where it retains the code and testing environment it used to investigate previous performance issues.</p>
+
+
+
+<p class="wp-block-paragraph">Once an engineer selects a performance metric, the agent builds a test harness to reproduce the slowdown and individually test fixes. It retains the harness and baseline measurements for weeks, allowing it to revisit earlier experiments as new code ships.</p>
+
+
+
+<h2 id="h-a-daily-pull-request-audit" class="wp-block-heading">A daily pull-request audit</h2>
+
+
+
+<p class="wp-block-paragraph">Every weekday morning, Perplexity has one of its coding agents audit the previous day&#8217;s pull requests against production metrics to determine whether any recent merges have slowed down its web app.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Every weekday morning, Perplexity has one of its coding agents audit the previous day&#8217;s pull requests against production metrics&hellip;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The agent compares session load times and browser responsiveness with figures from the same day a week earlier, using timestamps in Datadog to isolate delays on the client side.</p>
+
+
+
+<p class="wp-block-paragraph">Once it identifies a suspect pull request, the agent attempts to reproduce the regression in its test harness before submitting a patch along with benchmarks showing how much time the proposed fix saves. An engineer still reviews and merges each patch.</p>
+
+
+
+<h2 id="h-the-numbers-so-far" class="wp-block-heading">The numbers, so far</h2>
+
+
+
+<p class="wp-block-paragraph">Since early September, Perplexity says the median time it takes signed-in users to switch between sessions in its web app has fallen 37%, from 860 milliseconds to 545 milliseconds. Across all web sessions for signed-in users, median load times fell 15%, from 1.34 seconds to 1.14 seconds.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/perplexity-agents-faster-sessions/">Perplexity’s AI agents audit its code every morning — session switching is now 37% faster</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

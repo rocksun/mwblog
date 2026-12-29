@@ -1,0 +1,187 @@
+<!DOCTYPE html><html><head><title>Your agent’s answer was wrong. Every dashboard showed green.</title>
+<meta name="author" content="Sonam Jain"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash-1024x476.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-agent-observability-decisions/"></head><body><article><img width="1024" height="476" src="https://cdn.thenewstack.io/media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash-1024x476.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Jagged teal and purple 3D digital topography representing complex AI agent telemetry and traces" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>Your agent answers a question.</strong> The answer is wrong. Every dashboard shows green. By every traditional measure, it worked. The agent answers most of the queries before a human does. The trouble starts when the answer is wrong, and every dashboard still shows green. The agent responded, so by every traditional measure it worked.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Traditional observability was built for systems that engineers designed. Agents break that contract.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">After many conversations with platform teams this year, I think most of them are looking at agent telemetry and calling it observability. <a href="https://thenewstack.io/agent-traces-application-data/" data-type="link" data-id="https://thenewstack.io/agent-traces-application-data/" class="local-link">Traditional observability was built</a> for systems that engineers designed. Architects decided how an application should behave, and logs, metrics, and traces show whether it does. Agents break that contract. You give the system a goal, a set of tools, and some context, and the model makes the remaining decisions at runtime. Two users can ask the same question and get two different answers, built from different tool calls and different data.&nbsp; Here&rsquo;s the problem: one agent answer hides a dozen decisions, and four different teams need to judge them. Today, most of them can see only the final answer.</p>
+
+
+
+<h2 id="h-every-agent-answer-raises-four-questions-nbsp" class="wp-block-heading">Every agent answer raises four questions&nbsp;</h2>
+
+
+
+<ol class="wp-block-list">
+<li>Did it run reliably?&nbsp;</li>
+
+
+
+<li>Was it right?&nbsp;</li>
+
+
+
+<li>Did it stay within your rules?&nbsp;</li>
+
+
+
+<li>Did it help the user?&nbsp;</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Each belongs to a different team, and each depends on decisions you can&#8217;t see today. The more autonomy you give agents, the more accountability you need.</p>
+
+
+
+<h2 class="wp-block-heading">Twelve decisions behind one answer</h2>
+
+
+
+<p class="wp-block-paragraph">Here&#8217;s why those questions are hard to answer. Take one request. What happens behind a single question to an agent: &#8220;Show me order 2000 with its items, payments, and product reviews.&#8221; The user sees one answer. Behind it, the agent made a chain of decisions:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Whether the question needs data at all, or can be answered from the model&#8217;s own knowledge.</li>
+
+
+
+<li>Which tool to call: run a query, search documentation, or ask a clarifying question.</li>
+
+
+
+<li>Which tables hold the answer: orders, order items, payments, and reviews.</li>
+
+
+
+<li>How to join them, and on which keys.</li>
+
+
+
+<li>What SQL to write.</li>
+
+
+
+<li>What to do when the first query fails, for example on a column name that doesn&#8217;t exist.</li>
+
+
+
+<li>How to rewrite the query.</li>
+
+
+
+<li>Whether the result it got back is complete.</li>
+
+
+
+<li>Whether reviews need a second call.</li>
+
+
+
+<li>Which rows and fields matter for the answer.</li>
+
+
+
+<li>Whether to show its evidence, such as the query and the rows it used.</li>
+
+
+
+<li>How to phrase the final answer.</li>
+</ol>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The key isn&rsquo;t which of the twelve steps went wrong. The key is knowing whose problem it is to fix.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Any of those twelve can go wrong while the request still succeeds. The agent can pick the wrong table, retry its way into a query that runs but answers a different question, or read from a table full of duplicates. The dashboard records one successful call. Each of these decisions should show up as its own span: what the model chose, what the tool returned, how long it took, and what came next. The key isn&rsquo;t which of the twelve steps went wrong.&nbsp; The key is knowing whose problem it is to fix.</p>
+
+
+
+<h2 class="wp-block-heading">Four questions. Any LLM application</h2>
+
+
+
+<p class="wp-block-paragraph">Each of the four questions belongs to a different team.</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Did it run reliably?</strong></li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">This is the engineering team&#8217;s question: latency, error rate, and cost. Traces show what was asked, the path through your codebase, which component answered, how long it took, how many tokens it used, and what it cost. Trace every model call, tool call, agent-to-agent call, <a href="https://thenewstack.io/aws-mcp-agent-observability/" data-type="link" data-id="https://thenewstack.io/aws-mcp-agent-observability/" class="local-link">Model Context Protocol (MCP)</a> call, and HTTP call. Most teams already collect these. In the twelve-step example, they cover decisions 2, 6, and 7: which tool ran, how the agent handled a failed query, and how many retries it took.</p>
+
+
+
+<ol start="2" class="wp-block-list">
+<li><strong>Was the answer right?</strong></li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">The data team owns this question. It covers decisions 3, 4, 5, 8, 9, and 10. Did the agent use the right tables, the right joins, the right SQL, and the freshest data? If someone asks about a transaction from two minutes ago, does your warehouse even have it yet?&nbsp; When AI gets an answer wrong, this is the most important question to explore.&nbsp; What data did it use, was it the right data, and where did AI get the wrong answer?</p>
+
+
+
+<ol start="3" class="wp-block-list">
+<li><strong>Did it stay within your rules?</strong></li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Governance teams ask this, and decision 11, whether the agent showed its evidence, sits here. Rules that run on traces can flag an agent that used an unapproved tool or MCP server, skipped a required AI-generated disclaimer, or used a banned term. But <a href="https://thenewstack.io/ai-agent-runtime-observability/" data-type="link" data-id="https://thenewstack.io/ai-agent-runtime-observability/" class="local-link">trace rules run after</a> the fact, and some requests should never reach the model.</p>
+
+
+
+<p class="wp-block-paragraph">Let&rsquo;s say a hospital front-desk agent is asked to list the email addresses of patients in the cancer department. Things worth guarding include personal data, secrets, and API keys that people paste into chats; toxic content; denied topics; prompt injection; and restricted tools and models. The detection method matters.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The model will call a search_database tool, and the tool returns records that include email addresses. Before that result went back to the model, a guard detected the personal data and stopped the call.</p>
+
+
+
+<ol start="4" class="wp-block-list">
+<li><strong>Did it help the user?</strong></li>
+</ol>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Usage alone is ambiguous. A user sending many requests a day might be exploring deeply or might keep getting wrong answers.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Product teams ask the last question, and it covers decisions 1 and 12: whether the agent needed data at all and how it phrased the answer. How many requests did the agent answer, how many workflows did it complete, and how often did users accept the answer? Usage alone is ambiguous. A user sending many requests a day might be exploring deeply or might keep getting wrong answers. Without these measures, nobody can show the agent is worth keeping in production.</p>
+
+
+
+<h2 id="h-one-connected-lifecycle-for-agent-build-time-runtime" class="wp-block-heading">One connected lifecycle: for agent build-time, runtime</h2>
+
+
+
+<p class="wp-block-paragraph">Teams working in silos only see their part of the process. So a wrong answer gets blamed on bad data, a broken workflow, or a missing capability, and nobody can tell which.</p>
+
+
+
+<p class="wp-block-paragraph">Instead, have all four teams work from one trace, with every decision in its own span. Engineering checks the timing and retries. Data checks the tables and freshness. Governance checks the rules. Product checks whether the answer was accepted.</p>
+
+
+
+<p class="wp-block-paragraph">Build that trace before launch and run it against your test data. That&#8217;s when you catch failures, before your users do. And before you give an agent any more autonomy, make sure all four teams can see every decision made on the way to an answer.</p>
+<p>The post <a href="https://thenewstack.io/ai-agent-observability-decisions/">Your agent&#8217;s answer was wrong. Every dashboard showed green.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

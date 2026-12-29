@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><title>Why Elastic gives its AI a self-learning map before it investigates an alert</title>
+<meta name="author" content="Alex Wilhelm"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/7f38d1e5-screenshot-2026-12-16-at-17.09.50-1024x571.png">
+<link rel="canonical" href="https://thenewstack.io/elastic-ai-sre-alerts/"></head><body><article><img width="1024" height="571" src="https://cdn.thenewstack.io/media/2026/12/7f38d1e5-screenshot-2026-12-16-at-17.09.50-1024x571.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Halftone collage of hands typing on a white keyboard against a yellow backdrop, evoking an SRE working through a flood of alerts" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7f38d1e5-screenshot-2026-12-16-at-17.09.50.png" />
+<p class="wp-block-paragraph"><strong>Companies want so-called <em>10x employees</em></strong>;&nbsp;that is to say, workers who are empowered by AI to handle multiple times the work they managed before LLMs became critical enterprise workhorses. </p>
+
+
+
+<p class="wp-block-paragraph">Mostly. </p>
+
+
+
+<p class="wp-block-paragraph">For SREs, employers would be content if their reliability team focused on making systems more durable instead of spending time (and corporate budget!) chasing alerts.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Many enterprises struggle with the challenges that AI-augmented software development causes.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Many enterprises struggle with the challenges that AI-augmented software development causes,&rdquo; Elastic vice president of product management <a href="https://www.linkedin.com/in/guidodeinhammer/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Guido Deinhammer</a> tells <em>The New Stack</em>, arguing that faster code generation is leading to operating teams &ldquo;struggling to keep systems running instead of working on continuous improvement.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Call it the downside of the AI coding boom.</p>
+
+
+
+<p class="wp-block-paragraph">As <a href="https://www.levels.fyi/t/software-engineer/title/site-reliability-engineer?country=254" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SRE time isn&rsquo;t exactly cheap</a>, simply adding headcount likely isn&rsquo;t in the cards for many companies. What companies need is a way to put AI up against the wave of alerts it&#8217;s driving, so their human staff can focus on strategy instead of getting caught up in the minutiae.</p>
+
+
+
+<p class="wp-block-paragraph">Elastic built something to solve that precise problem: an agent called Elastic nightshift AI SRE that helps SREs handle the noise so they can boost the signal. Deinhammer&rsquo;s pitch is simple: let the Elastic nightshift agent remove the &ldquo;toil of setting up alerting rules, investigating dozens of false positive alerts, and spending hours reacting in war rooms to track down complex problems&rdquo; so that human SREs can &ldquo;continuously uplevel the value they create for their business.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Building an AI SRE is no small task. (Elastic didn&rsquo;t start from scratch: the Elastic nightshift agent runs on the reinforcement learning engine of Deductive AI, a startup Elastic acquired in 2026.) You need to provide a knowledge graph that the agent can leverage, a map of your systems, so it doesn&rsquo;t &ldquo;spend time and tokens working out how things fit together before it ever gets to the actual problem,&rdquo; Deinhammer argues. The Elastic nightshift agent also learns by rewarding successful paths in its decision tree so that it can zero in on the root cause of an issue more quickly in the future.</p>
+
+
+
+<p class="wp-block-paragraph">Elastic as a home for an AI SRE product therefore makes sense; its search capabilities and depth in handling observability data are well-known, precisely what you&rsquo;d need to provide an agent with its needed context. (Elastic calls this its Context Engine, one of four engines in the product alongside Detection, Investigation, and Remediation.)</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Agents &ldquo;tend to hallucinate and arrive at wrong conclusions for large and complex environments.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Providing cogent context is not merely a cost question. Without a firm grounding in pertinent data, LLMs and agents &ldquo;tend to hallucinate and arrive at wrong conclusions for large and complex environments,&rdquo; Deinhammer says. That&#8217;s no good for the average consumer, and it&rsquo;s doubly miserable for the SRE working late to fix an issue; you don&rsquo;t want to get sent down a rabbit hole only to lose time with no progress.</p>
+
+
+
+<p class="wp-block-paragraph">It&rsquo;s still early days for the Elastic nightshift product, which Elastic released in private preview on Oct. 8, though Deinhammer said that it&rsquo;s seeing strong internal adoption. But most importantly, the Elastic nightshift agent fits into the trend we&rsquo;re watching: using AI agents to combat the issues AI itself creates. This is perhaps most obvious in cybersecurity, where agent swarms fend off agent swarms. But even for the venerable, overworked SRE, applying AI to opportunities created by AI (too much code no one understands, agents breaking systems, etc.) is a viable path forward.</p>
+
+
+
+<p class="wp-block-paragraph">Good news for the token sellers! And I reckon that the Elastic nightshift agent and competing products are good news for the uptime industry. Humans can&rsquo;t keep up with machine-speed communication, and we shouldn&rsquo;t expect them to. As systems become more probabilistic, it&rsquo;s time for a new toolset.</p>
+<p>The post <a href="https://thenewstack.io/elastic-ai-sre-alerts/">Why Elastic gives its AI a self-learning map before it investigates an alert</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

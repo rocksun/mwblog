@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head><title>OpenAI’s GPT-6.2 Cyber can now patch software without access to source code</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/53845191-albert-stoynov-dyup7wpu5q4-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/gpt62-cyber-binary-scanning/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/53845191-albert-stoynov-dyup7wpu5q4-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An exposed Wi-Fi router" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/53845191-albert-stoynov-dyup7wpu5q4-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>&ldquo;Scan what you ship&rdquo; is OpenAI&rsquo;s advice to software companies following the release of GPT-6.2 Cyber on Monday.</strong></p>
+
+
+
+<p class="wp-block-paragraph">The company&rsquo;s latest cybersecurity model can find vulnerabilities in compiled software and firmware, write patches directly to binaries, and test its fixes on physical devices. In one instance, OpenAI had the model patch a router&rsquo;s firmware without access to its original source code.</p>
+
+
+
+<p class="wp-block-paragraph">GPT-6.2 Cyber is initially available to a select group of customers through Daybreak Red, OpenAI&rsquo;s trusted access program for authorized security research. The company is also making the model available through Amazon Bedrock.</p>
+
+
+
+<h2 id="h-finding-flaws-in-firmware" class="wp-block-heading">Finding flaws in firmware</h2>
+
+
+
+<p class="wp-block-paragraph">While scanning source code has already helped OpenAI uncover vulnerabilities in widely used software, including the Linux kernel, the company explained that attackers often work from the compiled software itself, part of the broader shift in which <a href="https://thenewstack.io/ai-agents-appsec-strategy/" class="local-link">AI agents are now accelerating vulnerability discovery faster than most AppSec teams can keep pace with</a>.</p>
+
+
+
+<p class="wp-block-paragraph">The problem with shipping a security update is that attackers can examine the changes between software releases while customers are still updating their systems. OpenAI recommends that engineering teams analyze those changes before releasing a patch to determine what an attacker might learn from it.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="704" src="https://cdn.thenewstack.io/media/2026/12/d6e395a2-screenshot-2026-12-21-at-11.22.16-am-1024x704.png" alt="" class="wp-image-22847333"/><figcaption class="wp-element-caption">GPT-6.2 Cyber benchmarks. Credit: OpenAI.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">The company&rsquo;s Binary ExploitBench results give some indication of how much these capabilities have improved. GPT-6.2 Cyber succeeded in 93.3% of attempts compared with 26.7% for its predecessor, and even GPT-6.3 Astra wasn&rsquo;t far behind at 91.1%.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">OpenAI is looking to work with software companies, device manufacturers, and critical infrastructure operators as design partners for its new binary scanning service. </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">OpenAI is looking to work with software companies, device manufacturers, and critical infrastructure operators as design partners for its new binary scanning service. The service, launching in private preview, will allow participating companies to work directly with OpenAI&rsquo;s security researchers, who have access to its most capable internal models.</p>
+
+
+
+<p class="wp-block-paragraph">Netgear says it plans to use its partnership with OpenAI to improve firmware security across its consumer and enterprise products. Intel also expressed interest in applying OpenAI&rsquo;s models to firmware security research.</p>
+
+
+
+<h2 id="h-less-hand-holding-for-researchers" class="wp-block-heading">Less hand-holding for researchers</h2>
+
+
+
+<p class="wp-block-paragraph">During several weeks of internal testing, OpenAI found that its researchers could give GPT-6.2 Cyber a security research objective and leave much of the investigation to the model. In some instances where the researchers couldn&rsquo;t provide a working development environment, the model built its own emulators.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI also wanted to see how the model would fare against additional security protections commonly found in production software. While these protections brought GPT-6 Cyber&rsquo;s success rate on ExploitGym down by 13.7 percentage points, GPT-6.2 Cyber&rsquo;s dropped only from 78.3% to 75.4%.</p>
+
+
+
+<p class="wp-block-paragraph">In one of the company&rsquo;s real-world investigations, the model uncovered six vulnerabilities in a proprietary network security appliance that could be combined to compromise the device remotely. OpenAI has since notified the manufacturer.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="704" src="https://cdn.thenewstack.io/media/2026/12/86120a2f-screenshot-2026-12-21-at-11.23.07-am-1024x704.png" alt="" class="wp-image-22847335"/><figcaption class="wp-element-caption">GPT-6.2 Cyber. Credit: OpenAI.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/danguido/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Dan Guido</a>, CEO of security research firm Trail of Bits, says that the company&rsquo;s engineers have been using the model to follow up on research they previously didn&rsquo;t have the time to pursue.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;We can give them a research question and watch them develop hypotheses, run experiments, and come back with working demonstrations of security failures.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We can give them a research question and watch them develop hypotheses, run experiments, and come back with working demonstrations of security failures,&rdquo; Guido says in documentation shared with <em>The New Stack.</em></p>
+
+
+
+<h2 id="h-who-gets-access-now" class="wp-block-heading">Who gets access now</h2>
+
+
+
+<p class="wp-block-paragraph">While access to GPT-6.2 Cyber remains limited, existing Daybreak Red customers will be able to use GPT-6.3 Astra with fewer cybersecurity-related refusals, though OpenAI notes that Astra will still refuse certain offensive security requests.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The company is also expanding access to GPT-6 Astra and GPT-6.1 Sol through Daybreak Blue&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The company is also expanding access to GPT-6 Astra and GPT-6.1 Sol through Daybreak Blue, its program for defensive security work such as secure code review, vulnerability triage, and patch validation.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI says it took additional time to improve its safeguards before bringing these models to more customers, including additional account security measures intended to prevent unauthorized access and controls that can restrict certain activities even for approved researchers.</p>
+
+
+
+<p class="wp-block-paragraph">A separate pilot program covering cryptography research is also in the works.</p>
+
+
+
+<h2 id="h-patching-what-can-t-be-replaced" class="wp-block-heading">Patching what can&#8217;t be replaced</h2>
+
+
+
+<p class="wp-block-paragraph">Companies running equipment that is no longer supported by its manufacturer could benefit from GPT-6.2 Cyber&rsquo;s ability to modify compiled firmware, particularly when replacing that equipment isn&rsquo;t financially or operationally feasible.</p>
+
+
+
+<p class="wp-block-paragraph">However, in its router demonstration, OpenAI described testing whether the original exploit still worked after the patch was installed, but the company didn&rsquo;t elaborate on what regression testing was conducted to establish whether the modified firmware was suitable for production use.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI has yet to announce pricing for its binary scanning service, nor has the company disclosed how much compute was required to complete the security investigations detailed in Monday&rsquo;s announcement.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/gpt62-cyber-binary-scanning/">OpenAI’s GPT-6.2 Cyber can now patch software without access to source code</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

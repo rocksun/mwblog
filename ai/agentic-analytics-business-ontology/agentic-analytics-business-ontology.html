@@ -1,0 +1,167 @@
+<!DOCTYPE html><html><head><title>AI agents can write the query. They still don’t know what “revenue” means.</title>
+<meta name="author" content="Carl Perry"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/5c6fba26-kovina-duric-otag6mk1ngi-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/agentic-analytics-business-ontology/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/5c6fba26-kovina-duric-otag6mk1ngi-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract liquid wave distortion symbolizing missing business context and conflicting data definitions in AI analytics." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5c6fba26-kovina-duric-otag6mk1ngi-unsplash.jpg" />
+<p class="wp-block-paragraph"><strong>Ask an analytics agent for last quarter&#8217;s net revenue in EMEA</strong>, and watch what happens before it answers. It finds three candidates: a revenue column in the orders table, a net_rev_usd column in a finance mart, and a recognized_revenue field synced from billing years ago. One region column counts the UK as EMEA; another doesn&#8217;t. The agent picks one, writes valid SQL, and returns a number. Ask a second agent the same question, and it may pick a different column and return a different number.</p>
+
+
+
+<p class="wp-block-paragraph">Neither agent had a way to know which definition the business uses, because nothing in the schema says so. For a decade, the analytics industry worked to shorten the path from question to query. Agents have largely finished that job and made it faster than ever to ask questions about their data, but in doing so they exposed the critical element that was never in the database.</p>
+
+
+
+<p class="wp-block-paragraph">Agentic analytics is the practice of letting AI agents do analytics work on enterprise data, wherever those agents are built. Instead of a person reading a dashboard, an agent finds trusted context, retrieves metrics, runs iterative analysis, and takes action on the result in an auditable workflow.</p>
+
+
+
+<p class="wp-block-paragraph">That definition gap gets bigger with agentic analytics. You don&#8217;t just ask an agent a question. You hand it the investigation. It finds the data, tests explanations, and picks each next step based on what it learns, until it can give an answer or take an approved action.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Context is where agents most often fall short, and a bigger model can&#8217;t fix it.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Ask an agent why EMEA net revenue fell last quarter, and it might compare segments, check pricing changes and dig into refunds, pulling from sales, finance and billing data along the way. If it picks the wrong revenue column at the start, the whole investigation builds on that mistake, and the agent responds confidently with the wrong answer.</p>
+
+
+
+<p class="wp-block-paragraph">That changes what the data underneath has to provide. Agents need trusted context, execution that can follow an investigation nobody planned, and limits on access, spend, and actions that hold through the end. Most companies are using multiple agent platforms, so context needs to live with the data, not inside each agent. Context is where agents most often fall short, and a bigger model can&#8217;t fix it.</p>
+
+
+
+<h2 id="h-analytics-was-built-for-people" class="wp-block-heading">Analytics was built for people</h2>
+
+
+
+<p class="wp-block-paragraph">To do traditional analytics work, you need a person with organizational context who asks one question at a time and interprets the result. Agents work differently. They discover data, retrieve metrics, run iterative query loops, call tools, and try to complete a task from start to finish. When you ask an agent one question, it can turn into dozens of queries in seconds.</p>
+
+
+
+<p class="wp-block-paragraph">Without machine-readable context, this increased query volume turns small inconsistencies into big ones. Definitions drift between teams. Costs spike with unpredictable query loops. Agents run under a borrowed user&#8217;s identity, so nobody can say afterward which agent touched what.</p>
+
+
+
+<h2 class="wp-block-heading">Where agents actually get stuck</h2>
+
+
+
+<p class="wp-block-paragraph">A recent <a href="https://www.snowflake.com/en/lp/raising-the-quality-of-insights-in-agentic-analytics/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><strong>MIT Technology Review Insights</strong></a> report surveyed 400 senior data and technology executives on why analytics agents produce low-quality insights. The top answer was a lack of business context and definitions (55%). Only 48% of agent-generated insights lead to actions that improve the business, up from 37% a year ago. That still means most agent output doesn&#8217;t help at all.</p>
+
+
+
+<p class="wp-block-paragraph">The results suggest that teams are looking in the wrong place for a solution. When agent output is poor, the instinct is often to try a larger model, a longer prompt, or another retrieval step to increase its reasoning power. However, none of those tactics help when the problem is missing context or a definition that was never written down. A model can guess that net_rev_usd means net revenue, but it cannot understand more nuanced organizational policies like knowing that finance excludes refunds issued within 30 days.</p>
+
+
+
+<h2 class="wp-block-heading">Why semantic layers only get you partway</h2>
+
+
+
+<p class="wp-block-paragraph">To address missing context, most teams start with a semantic layer, which is a real step forward. In the MIT survey, 45% of organizations named <a href="https://thenewstack.io/semantic-layers-enterprise-ai/" data-type="link" data-id="https://thenewstack.io/semantic-layers-enterprise-ai/" class="local-link">adding a semantic layer</a> as a top priority for improving agent insights.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;A semantic layer tells agents how to compute key company metrics. However, it often lacks more nuanced concepts such as which definition is official when two teams each maintain their own.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">A semantic layer tells agents how to <a href="https://thenewstack.io/anjan-kundavaram-fivetran-interview/" data-type="link" data-id="https://thenewstack.io/anjan-kundavaram-fivetran-interview/" class="local-link">compute key company metrics</a> like net revenue. However, it often lacks more nuanced concepts such as:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Which definition is official when two teams each maintain their own</li>
+
+
+
+<li>Who owns each definition and who approves changes to them</li>
+
+
+
+<li>How business concepts relate, such as customers having many accounts and accounts having subscriptions that can churn</li>
+
+
+
+<li>Historical logs of what a term meant last quarter, before someone changed it</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Those gaps were tolerable when a person reviewed the agent&#8217;s output and used their business knowledge to catch discrepancies. Each tool an agent uses also tends to keep its own copy of the business logic. When one team builds net revenue in one tool and another team builds it again in a second tool, the two versions drift apart over time. A faster model can&#8217;t fix that, because the agents are still working from two different definitions of &#8220;revenue.&#8221;</p>
+
+
+
+<h2 class="wp-block-heading">What a business ontology adds</h2>
+
+
+
+<p class="wp-block-paragraph">A business ontology is a governed model of what a business&#8217;s terms mean, and it can help companies close gaps their semantic layer alone can&rsquo;t solve. In the EMEA example from earlier, the ontology is what tells the agent which of the three revenue columns finance considers official and whether the UK counts as EMEA. Each definition has a named owner, a change history, and links to the tables, views, and metrics that implement it.</p>
+
+
+
+<p class="wp-block-paragraph">Knowledge graphs and master data management have been around for decades, and many companies still rely on them. But they usually sit alongside or outside the systems now answering questions, so those systems rarely consult them.</p>
+
+
+
+<p class="wp-block-paragraph">Agents are different. Before answering a question, they look up what each term means&mdash;for example, which column holds net revenue or whether the UK counts as EMEA&mdash;and their answers get worse when that definition is missing.</p>
+
+
+
+<p class="wp-block-paragraph">With a business ontology, a net revenue entry states the official definition in plain language, names finance as the owner, marks the definition as approved, and points to the metric and column that implement it. Every agent asking about net revenue then works from <a href="https://thenewstack.io/what-it-takes-to-scale-ai-agents-in-production/" data-type="link" data-id="https://thenewstack.io/what-it-takes-to-scale-ai-agents-in-production/" class="local-link">the same source of</a> truth, ensuring it gets the same answer consistently instead of choosing among three similar columns.</p>
+
+
+
+<p class="wp-block-paragraph">For teams deploying agents across the business, they should be thinking about their context solution in three parts. The ontology records what a term officially means, the semantic layer records how to calculate it, and everything else is unwritten operational knowledge that can be inferred from query logs, usage patterns, and dashboard definitions. When they conflict, the approved definition should win.</p>
+
+
+
+<p class="wp-block-paragraph">In agentic analytics workflows, context is paramount. An agent first gathers trusted context, analyzes it, and then acts by writing a result back to the system that owns the process. If agents aren&rsquo;t working from the same trusted information, their answers will be inconsistent and can lead to ill-informed business decisions. Governance wraps all three steps, and if the first one goes wrong, every later step inherits the error.</p>
+
+
+
+<h2 class="wp-block-heading">Where to start</h2>
+
+
+
+<p class="wp-block-paragraph">Though it might seem overwhelming at first, you don&#8217;t need a multi-year modeling project to start getting your context in order. A few steps go a long way:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Start with the terms people argue about the most.</strong> Your query logs already show where the same word maps to different columns or filters. Revenue, active customer, churn, and region are usually near the top.</li>
+
+
+
+<li><strong>Give every definition an owner and a status.</strong> Agents should consume only approved definitions.</li>
+
+
+
+<li><strong>Keep context with the data, not inside each tool.</strong> If each agent carries its own copy of your definitions, you&#8217;ll spend your time reconciling them. Open standards like Apache Ossie (incubating) make it easier to share one version across systems.</li>
+
+
+
+<li><strong>Treat definition changes like schema changes.</strong> When an auditor asks what net revenue meant in Q2 and who approved it, the answer should be easy to find.</li>
+
+
+
+<li><strong>Test against known answers.</strong> Run agents against questions with exactly one right answer whenever a definition changes.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">The next question in AI governance will be simple: Who owns the meaning?</h2>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The companies that cannot answer it will not have autonomous analytics. They will have automated ambiguity, producing faster answers to questions the business never agreed on.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The companies that get real value from analytics agents will be the ones that govern meaning before they automate action. Within two years, &ldquo;who owns this definition?&rdquo; will be a standard question in AI procurement reviews and audits, alongside &ldquo;who owns this data?&rdquo; The companies that cannot answer it will not have autonomous analytics. They will have automated ambiguity, producing faster answers to questions the business never agreed on.</p>
+<p>The post <a href="https://thenewstack.io/agentic-analytics-business-ontology/">AI agents can write the query. They still don&#8217;t know what &#8220;revenue&#8221; means.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

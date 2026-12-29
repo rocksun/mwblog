@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><title>Google gave researchers 48 hours with Gemini Titanium — they found more than 100 zero-days</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/872c74d5-ghariza-mahavira-1rix0p5j17g-unsplash-1024x614.jpg">
+<link rel="canonical" href="https://thenewstack.io/gemini-titanium-cybersecurity-model/"></head><body><article><img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/872c74d5-ghariza-mahavira-1rix0p5j17g-unsplash-1024x614.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract illustration of a glowing digital globe surrounded by interconnected circuits and neon data streams, representing AI-powered cybersecurity." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/872c74d5-ghariza-mahavira-1rix0p5j17g-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph"><strong>Five security researchers and research groups discovered and reported more than 100 zero-day </strong>vulnerabilities during 48 hours of early access to Gemini Titanium, Google&#8217;s new frontier cybersecurity model, which the company introduced Wednesday. Google says the researchers are working through the responsible disclosure process.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;cybersecurity model built for the hardest security tasks.&#8221; </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Google CEO <a href="https://www.linkedin.com/in/sundarpichai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Sundar Pichai</a> describes <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Titanium</a> in a LinkedIn post as a &#8220;cybersecurity model built for the hardest security tasks,&#8221; and the model extends Google&#8217;s earlier cybersecurity work with specialized training in malware reverse engineering, enterprise security operations and AI red teaming, with access locked behind Fairwind Beacon, a new tier of the company&#8217;s existing cybersecurity program.</p>
+
+
+
+<h2 id="h-finding-bugs-in-chrome" class="wp-block-heading">Finding bugs in Chrome</h2>
+
+
+
+<p class="wp-block-paragraph">Google&#8217;s Chrome security team ran Titanium through <a href="https://cloud.google.com/security/codemender" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CodeMender</a>, the company&#8217;s autonomous security agent, on Chromium&#8217;s multi-process C++ codebase. The model uncovered five times as many verified vulnerabilities as comparable models, including 140 previously unknown flaws, some involving interactions between components that earlier models had missed.</p>
+
+
+
+<h2 id="h-titanium-s-benchmark-scores" class="wp-block-heading">Titanium&#8217;s benchmark scores</h2>
+
+
+
+<p class="wp-block-paragraph">Titanium achieves a 92.2% pass@1 score for vulnerability discovery on <a href="https://sec-bench.github.io/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SEC-bench Pro</a> and 63.5% on <a href="https://exploitbench.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">ExploitBench PLUS</a>. Google also reports leading performance on <a href="https://cwe-bench.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CWE-bench v2</a>, which measures vulnerability patching.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Titanium averaged a 76.19% pass@1 score across three runs, compared with 46.03% for Gemini 4 Neon and 11.90% for Gemini 4 Carbon.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Working with <a href="https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Wiz</a>, Google DeepMind developed an autonomous penetration testing benchmark comprising 42 simulated environments based on real-world security scenarios. Titanium averaged a 76.19% pass@1 score across three runs, compared with 46.03% for Gemini 4 Neon and 11.90% for Gemini 4 Carbon.</p>
+
+
+
+<p class="wp-block-paragraph">Wiz is integrating Titanium into Red Agent&#8217;s multi-agent capabilities, initially limiting access to launch partners testing verified domains.</p>
+
+
+
+<p class="wp-block-paragraph">Titanium also reduces the attack success rate on <a href="https://grayswan.ai/hazards/prompt-injection" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Gray Swan&#8217;s Indirect Prompt Injection Benchmark 2.0</a> from 2.3% for Gemini 4 Neon to 0.3% at 15 attempts.</p>
+
+
+
+<h2 id="h-patching-inside-the-pipeline" class="wp-block-heading">Patching inside the pipeline</h2>
+
+
+
+<p class="wp-block-paragraph">Fairwind Beacon partners will get access to Titanium through CodeMender in the coming weeks. CodeMender runs inference and orchestration in Google&#8217;s cloud but executes builds and tests in customer-managed environments. Teams can run the agent headlessly in CI/CD pipelines and feed it vulnerability reports from third-party security tools.</p>
+
+
+
+<p class="wp-block-paragraph">In Google&#8217;s <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">documented integration with Wiz</a>, CodeMender discards patches that fail the repository&#8217;s configured build and test requirements before submitting changes for developer review.</p>
+
+
+
+<p class="wp-block-paragraph">A security patch can pass validation and still break functionality that the repository&#8217;s regression tests don&#8217;t cover. If the flaw originates in an open source dependency, engineers also need to work with upstream maintainers to get the fix released.</p>
+
+
+
+<p class="wp-block-paragraph">Chainguard, one of Google&#8217;s early Titanium partners, has <a href="https://thenewstack.io/chainguard-mythos-security-harness/" class="local-link">previously raised concerns about the industry&#8217;s capacity to remediate AI-discovered vulnerabilities</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The bad news is that we all now have a lot more bugs to fix in everything we&#8217;ve scanned.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;The bad news is that we all now have a lot more bugs to fix in everything we&#8217;ve scanned,&#8221; the company says in a testimonial accompanying Google&#8217;s announcement.</p>
+
+
+
+<h2 id="h-who-gets-access" class="wp-block-heading">Who gets access</h2>
+
+
+
+<p class="wp-block-paragraph">Titanium costs $6 per million input tokens and $30 per million output tokens, with direct API access restricted to approved critical infrastructure operators, allied governments and authorized security researchers through <a href="https://deepmind.google/fairwind-program/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Fairwind Beacon</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Fairwind requires phishing-resistant multifactor authentication and employee access tracking, and limits model use to authorized security personnel. Beacon applicants face additional background checks and reviews of their security controls. Organizations outside the program can still use CodeMender with publicly available Gemini models.</p>
+
+
+
+<p class="wp-block-paragraph">Google hasn&#8217;t disclosed the cost of the 48-hour research exercise in inference or how many of the reported zero-days have since been patched. The company also hasn&#8217;t published regression rates for Titanium-generated fixes, leaving the cost per successful remediation unknown.</p>
+<p>The post <a href="https://thenewstack.io/gemini-titanium-cybersecurity-model/">Google gave researchers 48 hours with Gemini Titanium — they found more than 100 zero-days</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

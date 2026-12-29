@@ -1,0 +1,302 @@
+<!DOCTYPE html><html><head><title>One engineer just rebuilt code review around his AI outages. Here’s why it matters for reviewers.</title>
+<meta name="author" content="Zziwa Raymond Ian"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash-1024x658.jpg">
+<link rel="canonical" href="https://thenewstack.io/ai-code-review-rubric-2/"></head><body><article><img width="1024" height="658" src="https://cdn.thenewstack.io/media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash-1024x658.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue, red, and gold digital mesh waves against a dark background, illustrating systemic risk in AI code review." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash.jpg" /><p class="wp-block-paragraph">When AI writes most of the syntax, the scarce skill on an engineering team changes. Producing a working endpoint is no longer the hard part. Judging whether that endpoint should exist in that shape, whether it fits the rest of the system, whether it is safe, and how it behaves under untested conditions—that is the hard part, and <a href="https://thenewstack.io/ai-code-review-cognitive-debt/" data-type="link" data-id="https://thenewstack.io/ai-code-review-cognitive-debt/" class="local-link">our review process</a> was never designed to teach or measure it.</p>
+
+
+
+<p class="wp-block-paragraph">This article walks through how we built an audit rubric for AI-generated code, starting from production incidents rather than generic best practices. It covers:</p>
+
+
+
+<ul class="wp-block-list">
+<li>The five failure dimensions the rubric targets and why.</li>
+
+
+
+<li>How we write questions so two reviewers score the same code identically.</li>
+
+
+
+<li>How we calibrate the rubric against code we already trust.</li>
+
+
+
+<li>How we turn real diffs into review exercises.</li>
+
+
+
+<li>Where the rubric lives so it changes daily behavior instead of gathering dust in a wiki.</li>
+</ul>
+
+
+
+<h2 id="h-why-we-needed-one" class="wp-block-heading">Why we needed one</h2>
+
+
+
+<p class="wp-block-paragraph">AI assistants now generate most of the code across our products: <strong>Landlordi</strong>, a rent-collection app; <strong>Ocare</strong>, an online store, mobile app, and staff portal for a pharmacy; <strong>PBMS</strong>, an enterprise resource planning (ERP) system for a group of businesses; and an HR management system for an engineering consultancy.</p>
+
+
+
+<p class="wp-block-paragraph">The generated code is usually clean, consistent, and correct line by line. Our worst outages this year didn’t stem from syntax errors or isolated bugs; they stemmed from architectural decisions the code made that nobody intended.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Our worst outages this year didn’t stem from syntax errors or isolated bugs; they stemmed from architectural decisions the code made that nobody intended.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The clearest example hit on November 14, 2026, when both of our NestJS backends failed from the exact same flaw. In PBMS, 14 of 21 feature modules created their own database client and connection pool because each listed the shared database service in its own providers. In Ocare, 16 modules did the same—two of which an AI assistant added simply by copying the surrounding pattern. Worse, Prisma’s default connection pool kept idle connections open indefinitely (and defaulted to num_physical_cpus * 2 + 1 connections per client instance), so Ocare held roughly 160 connections against MySQL’s default limit of 151—preventing PBMS, running on the same host, from even starting.</p>
+
+
+
+<p class="wp-block-paragraph">Every one of those modules would pass a careful line-by-line review. Each was a clean, conventional NestJS module. <a href="https://thenewstack.io/review-decisions-not-code/" data-type="link" data-id="https://thenewstack.io/review-decisions-not-code/" class="local-link">Reading a diff closely</a> reveals very little when the code looks fine locally and the failure lives in the relationship between files.</p>
+
+
+
+<p class="wp-block-paragraph">That incident exposed our blind spot. Reviewers needed to ask different questions, and we needed a way to verify they were asking them.</p>
+
+
+
+<h2 class="wp-block-heading">Step 1: Start from incidents, not best practices</h2>
+
+
+
+<p class="wp-block-paragraph">The standard way to build a review checklist is to compile generic best practices: validate input, handle errors, write tests. Those lists produce generic reviews. AI-generated code almost always validates input and handles errors—it fails elsewhere.</p>
+
+
+
+<p class="wp-block-paragraph">Instead, we started with real failures from AI-written code and asked a single question for each: <em>What question, asked during review, would have caught this?</em></p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>Incident</strong></td><td><strong>What happened</strong></td><td><strong>The question that would have caught it</strong></td></tr><tr><td><strong>PBMS and Ocare connection exhaustion</strong></td><td>30 modules across two apps each created their own Prisma client and pool.</td><td>“What does this module create at startup, and how many instances exist across the app?”</td></tr><tr><td><strong>Ocare idle connections</strong></td><td>A driver default kept every pooled connection open permanently.</td><td>“What are the defaults of the driver or library this depends on, and are they documented?”</td></tr><tr><td><strong>One app took down another</strong></td><td>Ocare consumed all 151 MySQL connections on a shared server.</td><td>“What prevents this app from exhausting a resource it shares with other apps?”</td></tr><tr><td><strong>Landlordi mobile layout</strong></td><td>Generated screens matched the desktop design, but the primary action vanished at 360 pixels wide.</td><td>“Was this tested at the viewport sizes our users actually use?”</td></tr><tr><td><strong>Landlordi auto-verification</strong></td><td>The UI included a setting for automatic receipt checks that nothing in the backend supported.</td><td>“Does every option, label, and claim here correspond to working code?”</td></tr></tbody></table></div></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“Telling an engineer to ‘check resource lifecycles’ is abstract; telling them ‘this exact pattern took down our ERP on a Saturday morning, and here are the 30 files that caused it’ sticks.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">This approach beats a generic checklist in two ways. First, every question targets how AI-generated code actually breaks in our stack. Second, every question comes attached to a real postmortem, making it concrete to teach. Telling an engineer to “check resource lifecycles” is abstract; telling them “this exact pattern took down our ERP on a Saturday morning, and here are the 30 files that caused it” sticks.</p>
+
+
+
+<h2 class="wp-block-heading">Step 2: Group questions into the dimensions AI gets wrong</h2>
+
+
+
+<p class="wp-block-paragraph">When we sorted our incident questions, they fell into five distinct categories that became the rubric’s core dimensions:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Resource lifecycle:</strong> Clients, pools, connections, timers, subscriptions, and scheduled jobs—who creates them, how many exist, who closes them, and what happens on restart. AI assistants frequently introduce resource leaks because they generate one unit of code at a time. An isolated module has no idea fourteen other modules already instantiated the same client. This dimension forces reviewers to look up from the file and count.</li>
+
+
+
+<li><strong>Authorization scope:</strong> Not “is the user logged in?” but “can this user act on <em>this specific record</em>?” This covers ownership filters, branch or department scoping, preventing self-approval, and ensuring the server enforces the rule rather than just hiding a UI button. AI reliably adds authentication because nearly every training example includes it, yet it routinely misses authorization scope, which depends on domain-specific business rules. A route verifying that a caller is a department head—without checking whether they head <em>this</em> employee’s department—looks complete and passes basic tests.</li>
+
+
+
+<li><strong>Concurrency and idempotency:</strong> What happens when two users or two retries execute the same action simultaneously? Does a state transition check the expected state first, or does it blindly overwrite whatever is there? Generated code defaults to the simplest update path: fetch the record, mutate it, and save. That passes every single-user test and corrupts data when two reviewers approve the same payment at once.</li>
+
+
+
+<li><strong>Consistency with existing architecture:</strong> Does the new code follow established codebase patterns, or does it invent a second way to query the database, format errors, parse dates, or read configuration? AI assistants <a href="https://thenewstack.io/context-is-ai-codings-real-bottleneck-in-2026/" data-type="link" data-id="https://thenewstack.io/context-is-ai-codings-real-bottleneck-in-2026/" class="local-link">mirror whatever context</a> they see. If they see an established pattern, they copy it—bugs and all, as Ocare’s two duplicated modules demonstrated. If they miss it, they invent a plausible alternative. Reviewers must evaluate code against the broader architecture, not just in isolation.</li>
+
+
+
+<li><strong>Claims that aren’t real:</strong> Functions, options, or fields that don’t exist in the library version we actually run; configuration keys nothing reads; or UI toggles and comments promising behavior the code never executes. When a human developer is unsure if an API option exists, they check the documentation. A language model fills the gap with something plausible, and plausible details slip past skimming reviewers. Similarly, when generating UI from mockups, AI builds every visible control whether or not backend logic backs it up.</li>
+</ol>
+
+
+
+<h2 class="wp-block-heading">Step 3: Write each line as a question with a pass condition</h2>
+
+
+
+<p class="wp-block-paragraph">A dimension alone is still too subjective to score—”check authorization” means different things to different engineers. To ensure two reviewers score the same diff identically, we broke each dimension into specific questions paired with concrete pass conditions.</p>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><tbody><tr><td><strong>Dimension</strong></td><td><strong>Question</strong></td><td><strong>Pass condition</strong></td></tr><tr><td><strong>Resource lifecycle</strong></td><td>How many instances of this client exist while the app runs?</td><td>Exactly one per process, or a documented reason for more.</td></tr><tr><td><strong>Resource lifecycle</strong></td><td>What closes it on shutdown or restart?</td><td>A shutdown hook is explicitly registered.</td></tr><tr><td><strong>Resource lifecycle</strong></td><td>What are the pool’s size and idle settings?</td><td>Set explicitly, never left to library defaults.</td></tr><tr><td><strong>Authorization</strong></td><td>Which query filter limits this to the caller’s own data?</td><td>The reviewer can point to the exact line.</td></tr><tr><td><strong>Authorization</strong></td><td>Is this permission checked on the server?</td><td>Yes; hiding a UI element does not count.</td></tr><tr><td><strong>Authorization</strong></td><td>Can the person making the request also approve it?</td><td>No, or a documented rule defines who can.</td></tr><tr><td><strong>Concurrency</strong></td><td>What happens if this runs twice simultaneously?</td><td>The state change is conditional or locked.</td></tr><tr><td><strong>Concurrency</strong></td><td>What happens if the client retries after a timeout?</td><td>The duplicate request produces no further effect.</td></tr><tr><td><strong>Architecture</strong></td><td>Is there already an established way to do this in the codebase?</td><td>The existing pattern is used, or the deviation is justified.</td></tr><tr><td><strong>Claims</strong></td><td>Does every external API, option, and field exist in our version?</td><td>Verified against official docs or types, not memory.</td></tr><tr><td><strong>Claims</strong></td><td>Does every visible setting and label map to working code?</td><td>Yes, verified for every control on the screen.</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">“The reviewer can point to the line” proved to be our single most effective pass condition. It shifts reviews from “this looks fine” to “show me where.” A reviewer who cannot point to the filter restricting a query to the caller’s records hasn’t verified authorization—they have merely assumed it.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“‘The reviewer can point to the line’ proved to be our single most effective pass condition. It shifts reviews from ‘this looks fine’ to ‘show me where.'”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">We score each dimension on a three-level scale:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>0 (Not checked):</strong> The review ignores the dimension entirely.</li>
+
+
+
+<li><strong>1 (Asserted):</strong> The review claims the dimension is fine without providing evidence.</li>
+
+
+
+<li><strong>2 (Verified):</strong> The review points to specific lines of code or identifies a concrete gap.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Closing the gap between 1 and 2 is the entire goal. Weak reviews of AI-generated code are full of 1s (“auth looks good,” “handles errors”). The rubric forces reviewers to deliver 2s.</p>
+
+
+
+<h2 class="wp-block-heading">Step 4: Calibrate on code you already trust</h2>
+
+
+
+<p class="wp-block-paragraph">Before rolling out the rubric on new pull requests, we verified that it recognizes sound engineering—not just defects. A rubric that flags everything trains reviewers to ignore it, so calibration matters as much as the questions themselves. We anchored our rubric with passing examples from our own production systems:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Concurrency (Landlordi payment approval):</strong> Approving a payment records a ledger entry for each month paid and advances the unit’s paid-up date. The database update succeeds only if the submission status is still pending. If two people working the same queue approve a payment simultaneously, one succeeds and the other receives a notice that the item was already reviewed—preventing duplicate ledger entries.</li>
+
+
+
+<li><strong>Authorization (Ocare pharmacy portal):</strong> Seven sensitive operations sit behind explicit <a href="https://thenewstack.io/ai-agent-security-lifecycle/" data-type="link" data-id="https://thenewstack.io/ai-agent-security-lifecycle/" class="local-link">server-side permission checks</a>: issuing refunds, adjusting stock quantities, editing recorded sales, deleting sales, approving or rejecting prescriptions, executing the daily cash close-out, and viewing the audit log. While the UI hides unauthorized actions, the backend validates permissions on every request and writes every protected action—including before-and-after states—to an immutable audit log.</li>
+
+
+
+<li><strong>Claims (Ocare payment callbacks):</strong> When the Marz payment provider sends a webhook confirming payment, Ocare accepts the request only if it carries a valid HMAC-SHA256 signature over the timestamp and raw body, and only if the timestamp is under five minutes old. Anything else returns a 401 Unauthorized without mutating state. A naive AI-generated webhook handler looks nearly identical in a diff yet lets anyone forge a paid order.</li>
+
+
+
+<li><strong>Resource lifecycle (Ocare database layer, post-fix):</strong> Ocare now uses a single shared PrismaClient configured via a driver adapter with a maximum pool of 10 connections, idle connections closing after 60 seconds (keeping one warm), explicit query and pool timeouts, and a startup check that logs an error if a second client is ever instantiated.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">We embedded these examples directly into the rubric alongside the questions they answer, showing reviewers what a score of 2 looks like in our own codebase rather than in a textbook.</p>
+
+
+
+<h2 class="wp-block-heading">Step 5: Turn real diffs into review exercises</h2>
+
+
+
+<p class="wp-block-paragraph">A rubric teaches nothing without practice. To build training exercises, we pulled small pull requests from our actual repositories—restoring real historical bugs or planting realistic defects written in the exact style of the surrounding AI code:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Resource lifecycle:</strong> A new NestJS module that adds the database service to its own providers array.</li>
+
+
+
+<li><strong>Authorization:</strong> A leave-approval endpoint verifying that the caller is a department head, without checking whether they manage the target employee’s department.</li>
+
+
+
+<li><strong>Concurrency:</strong> A payment-approval endpoint that fetches a submission, sets its status to approved, and saves it without verifying it is still pending.</li>
+
+
+
+<li><strong>Architecture:</strong> A reporting service that opens a standalone database connection instead of injecting the shared client.</li>
+
+
+
+<li><strong>Claims:</strong> A settings screen featuring a toggle that no backend endpoint reads.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Every exercise set also includes clean diffs with zero defects, pulled from code that passed calibration. Reviewers must learn that “no issues found” is a valid conclusion; without clean baselines, training exercises condition engineers to nitpick and invent phantom bugs during real reviews.</p>
+
+
+
+<p class="wp-block-paragraph">In each timed session, reviewers comment on a batch of diffs just as they would in a real pull request. We grade them across three metrics:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Catch rate:</strong> Percentage of planted defects identified.</li>
+
+
+
+<li><strong>Signal:</strong> Ratio of comments identifying real issues to total comments left (thirty style nitpicks and one real bug is low-signal).</li>
+
+
+
+<li><strong>False alarms:</strong> Defects falsely reported on clean baseline diffs.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">We also grade the comments themselves on the 0–1–2 scale. Writing <em>“This might have auth issues”</em> scores a 1. Writing <em>“Line 42 checks for the department head role but never filters by the employee’s department, allowing any department head to approve any employee’s leave”</em> scores a 2.</p>
+
+
+
+<p class="wp-block-paragraph">We are still early in this rollout. Because the rubric, calibration anchors, and exercise library all stem from real incidents, we plan to share scored performance data from our initial review cohorts next.</p>
+
+
+
+<h2 class="wp-block-heading">Step 6: Put the rubric where the work happens</h2>
+
+
+
+<p class="wp-block-paragraph">A rubric buried in a wiki never changes engineering habits. Ours lives in three places where code is written and reviewed:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>In the codebase:</strong> Our fixes leave clear signposts for future contributors. PrismaModule in both backends now includes an explicit comment warning engineers never to list the database service in another module’s providers array, and Ocare goes further by tracking PrismaService instantiation with a module-scoped counter that logs an error on startup if more than one instance is ever created. Because AI assistants scan surrounding files for conventions, self-documenting shared modules teach models the right pattern automatically.</li>
+
+
+
+<li><strong>In pull requests:</strong> The five dimensions and their core questions live directly inside our pull-request template. Reviewers must answer them explicitly rather than merely skimming the diff, providing level-2 evidence (line numbers or documented gaps) for each.</li>
+
+
+
+<li><strong>In AI prompts:</strong> Our system prompts feed the rubric’s constraints to AI assistants up front. For our NestJS backends, prompts explicitly instruct models to use the shared Prisma module, scope every query by owner, enforce permissions on the server, guard state transitions conditionally, configure explicit pool limits, and omit dead UI controls. Catching defects in the prompt prevents them from ever reaching code review.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Pitfalls we are watching for</h2>
+
+
+
+<p class="wp-block-paragraph">As we scale this process, we are actively guarding against four failure modes:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Box-ticking:</strong> A five-point PR template easily degrades into five “looks good” rubber stamps. Requiring line-level citations and auditing review scores on the 0–1–2 scale prevents hollow sign-offs.</li>
+
+
+
+<li><strong>Over-flagging:</strong> Pressuring reviewers to always find defects generates noise. Including clean diffs in training exercises and tracking false alarms keeps reviews calibrated.</li>
+
+
+
+<li><strong>Ignoring human-written code:</strong> Although AI failures inspired this rubric, nothing in it applies exclusively to generated code. Human engineers make the exact same architectural mistakes.</li>
+
+
+
+<li><strong>Mistaking the rubric for the goal:</strong> The goal isn’t compliance with a checklist; it is cultivating reviewers who look up from the file and ask how a change behaves across the entire system. The rubric is simply scaffolding for that habit.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/ai-code-review-rubric-2/">One engineer just rebuilt code review around his AI outages. Here&#8217;s why it matters for reviewers.</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

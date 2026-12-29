@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head><title>Perplexity’s new coding agent outscores Claude Code and Antigravity on a leading coding benchmark</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/33ff8535-guilherme-zamarioli-youssef-mpgbv7mn4fu-unsplash-1024x879.png">
+<link rel="canonical" href="https://thenewstack.io/perplexity-engineering-coding-agent/"></head><body><article><img width="1024" height="879" src="https://cdn.thenewstack.io/media/2026/12/33ff8535-guilherme-zamarioli-youssef-mpgbv7mn4fu-unsplash-1024x879.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration containing two computer terminals." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/33ff8535-guilherme-zamarioli-youssef-mpgbv7mn4fu-unsplash-scaled.png" />
+<p class="wp-block-paragraph"><a href="https://www.perplexity.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Perplexity</a> is the latest company to throw its hat in the AI coding agent ring with <a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Thursday&#8217;s launch</a> of <a href="https://www.perplexity.ai/hub/solutions/engineering" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Perplexity for Engineering</a>, a coding agent that allows developers to switch between AI models mid-task and run agents across multiple machines.</p>
+
+
+
+<p class="wp-block-paragraph">Founded in 2022, the San Francisco-based company is better known for its AI-powered search engine. But Perplexity has increasingly turned its attention to agentic AI, bringing its general-purpose Computer agent <a href="https://thenewstack.io/perplexity-portable-computer-nvidia/" class="local-link">to local Nvidia-powered machines</a> and <a href="https://thenewstack.io/perplexity-portable-computer-windows/" class="local-link">Windows PCs</a>, with an <a href="https://thenewstack.io/perplexity-agent-harness-security/" class="local-link">underlying agent harness</a> designed to separate reasoning from execution authority.</p>
+
+
+
+<p class="wp-block-paragraph">In September, Perplexity revealed how two engineers and hundreds of AI agents <a href="https://thenewstack.io/perplexity-cobbledb-ai-database/" class="local-link">had built</a> its own database, CobbleDB, before <a href="https://thenewstack.io/perplexity-teammates-agent-orchestration/" class="local-link">launching Teammates in November</a>, allowing users to assign ongoing responsibilities to persistent AI agents.</p>
+
+
+
+<p class="wp-block-paragraph">Now, with Perplexity for Engineering, the company is bringing many of these capabilities together to compete directly with Anthropic&rsquo;s Claude Code, OpenAI&rsquo;s Codex, and Google&rsquo;s Antigravity &#8212; using models from those very same companies.</p>
+
+
+
+<p class="wp-block-paragraph">And early benchmark results suggest it can hold its own against them.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full is-resized"><img loading="lazy" decoding="async" width="800" height="514" src="https://cdn.thenewstack.io/media/2026/12/7309c09f-maingif.gif" alt="Perplexity for Engineering connects coding sessions across desktop, mobile and the web. " class="wp-image-22847006" style="width:800px;height:auto"/><figcaption class="wp-element-caption"><em>Perplexity for Engineering connects coding sessions across desktop, mobile and the web. </em></figcaption></figure>
+</div>
+
+
+<h2 id="h-one-harness-multiple-models-and-machines" class="wp-block-heading">One harness, multiple models and machines</h2>
+
+
+
+<p class="wp-block-paragraph">Perplexity&#8217;s core proposition is that developers should be able to capitalize on advances in AI models without having to change their coding environment or abandon a session already in progress.</p>
+
+
+
+<p class="wp-block-paragraph">The new coding agent is built on Perplexity&#8217;s redesigned agent harness, incorporating a technique called Code Mode that the company introduced in its Agent API <a href="https://www.perplexity.ai/en-GB/hub/blog/introducing-code-mode-in-the-agent-api" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">earlier this month</a>. This allows AI models to execute batches of tool calls programmatically, reducing inference overhead.</p>
+
+
+
+<p class="wp-block-paragraph">By storing session history and project context independently of the underlying model, Perplexity enables developers to alternate between models from different providers or assign distinct responsibilities to each, such as generating and reviewing code.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Any coder who isn&#8217;t switching models is getting left behind.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/tinyideas/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Jesse Dwyer</a>, Perplexity&rsquo;s chief communications officer, points to the frequency with which new models are entering the market, noting that Google, Anthropic and OpenAI alone have released well over 100 models this year. Switching models mid-task within Perplexity does incur an additional inference cost, however, which increases with the amount of context accumulated during the session. It&rsquo;s a small price worth paying, Dwyer argues.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Any coder who isn&#8217;t switching models is getting left behind,&rdquo; Dwyer tells <em>The New Stack</em>. &ldquo;The trade-off is one turn [the first request to the new model]. The new model reads your history once at the uncached price, and the conversation and your code come with it.&rdquo;</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="800" height="450" src="https://cdn.thenewstack.io/media/2026/12/42d3d879-gif-switch-frontier-models-mid-session-or-pair-two-models-where-one-writes-code-and-another-reviews-it.gif" alt="Switching between AI models within a single coding session." class="wp-image-22847005"/><figcaption class="wp-element-caption"><em>Switching between AI models within a single coding session.</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Perplexity is also addressing the hardware constraints developers encounter when running several coding agents concurrently. Through a feature called Connected Devices, developers can distribute assignments across their own computers and remote servers, importing existing SSH configurations to connect their machines.</p>
+
+
+
+<p class="wp-block-paragraph">This means developers could have one agent running unit tests on a laptop, while another performs more computationally intensive tasks on a remote GPU server. Developers can also monitor progress and review code changes remotely via the web, Slack or Perplexity&#8217;s mobile apps.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="800" height="450" src="https://cdn.thenewstack.io/media/2026/12/76aae20e-gif-connected-devices-link-your-laptop-workstation-and-remote-linux-or-gpu-servers-to-the-mac-app-and-perplexity-cli.gif" alt="Connecting coding agents to local and remote development machines." class="wp-image-22847004"/><figcaption class="wp-element-caption"><em>Connecting coding agents to local and remote development machines. </em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Meanwhile, Perplexity&#8217;s existing <a href="https://www.perplexity.ai/hub/products/teammates" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Teammates</a> agents can assume responsibilities that extend beyond individual coding sessions, such as monitoring a newly deployed feature and investigating issues as they arise, subject to human approval for consequential actions.</p>
+
+
+
+<p class="wp-block-paragraph">Perplexity also has some independent benchmark results to make the case for its multi-model approach. On the <a href="https://artificialanalysis.ai/agents/coding-agents?routers=true" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Artificial Analysis Coding Agent Index</a>, which aggregates results from three benchmarks, Perplexity&#8217;s command-line interface (CLI) scored 60 using Google&#8217;s Gemini 4 Carbon to write code and Anthropic&#8217;s Claude Opus 5.5 to review it. That puts it ahead of both companies&#8217; own coding tools, Antigravity and Claude Code, and joint first with GitHub Copilot Fusion.</p>
+
+
+
+<p class="wp-block-paragraph">However, as Artificial Analysis <a href="https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">notes</a>, Perplexity incurred an average API cost of $10.92 per task, roughly 2.6 times that of Copilot Fusion ($4.13).</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="791" height="544" src="https://cdn.thenewstack.io/media/2026/12/20d33da2-ai-coding-agent-benchmarks-leaderboard-artificial-analysisad.png" alt="Perplexity and GitHub Copilot Fusion lead the Artificial Analysis Coding Agent Index." class="wp-image-22847007"/><figcaption class="wp-element-caption"><em>Perplexity and GitHub Copilot Fusion lead the Artificial Analysis Coding Agent Index. (Credit: Artificial Analysis)</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Perplexity for Engineering is available to Pro and Max subscribers through its Mac app and CLI for macOS and Linux. Developers can also import existing conversations, skills and remote MCP servers from Claude Code and Codex.</p>
+
+
+
+<h2 id="h-the-case-for-model-neutrality" class="wp-block-heading">The case for model neutrality</h2>
+
+
+
+<p class="wp-block-paragraph">Perplexity is entering an increasingly crowded market. Last week, Swiss privacy software company <a href="https://thenewstack.io/proton-lumo-code-privacy/" class="local-link">Proton launched its own coding agent</a>, Lumo Code, with an emphasis on protecting sensitive data. Microsoft Research, meanwhile, <a href="https://thenewstack.io/microsoft-freehand-agent-harness/" class="local-link">recently introduced Freehand</a>, an experimental open source agent harness that gives AI models greater control over how they execute tasks and manage their own context.</p>
+
+
+
+<p class="wp-block-paragraph">There are signs of consolidation, too. On Wednesday, Replit <a href="https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">announced it had acquired Cline</a>, the company behind the eponymous open source coding agent, bolstering its ability to serve enterprise customers that want to run agents on their own infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph">Perplexity, for its part, has considerable financial backing. On Monday, co-founder and CEO <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538273805308391425/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Aravind Srinivas revealed on LinkedIn</a> that the company&#8217;s latest funding round valued it at $35 billion, with Nvidia among its big-name investors. While Srinivas doesn&#8217;t disclose how much the company has raised, he says enterprise customers now account for 48% of its revenue.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Perplexity&#8217;s advantage is neutrality.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Part of Perplexity&#8217;s competitive proposition, Dwyer argues, stems from the commercial incentives of the major AI labs. For these companies, coding agents represent another avenue through which to monetize their own models, potentially limiting their incentive to integrate cheaper or more capable alternatives from rival providers.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Perplexity&#8217;s advantage is neutrality,&rdquo; Dwyer says. &ldquo;We&#8217;ve been model agnostic since day one. Getting models from two labs to work on the same task takes more than a menu of models. Something has to decide which model is in charge and what it hands to the other one.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">In <a href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">research published</a> earlier this week, Perplexity found that pairing <a href="https://thenewstack.io/gemini-neon-antigravity-harness/" class="local-link">Google&#8217;s Gemini 4 Neon</a> with <a href="https://thenewstack.io/deepseek-flash-parallel-calls/" class="local-link">DeepSeek-V4.1-Flash</a> produced comparable results to running Google&#8217;s model alone at roughly half the cost across three benchmarks, although most of those savings came from research tasks.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;A lab that earns on its own tokens has no reason to build that,&rdquo; Dwyer adds.</p>
+
+
+
+<p class="wp-block-paragraph">Perplexity also has to contend with companies that have embraced a similar multi-model philosophy. Back in October, <a href="https://thenewstack.io/github-copilot-fusion/" class="local-link">GitHub launched Copilot Fusion</a>, which automates model selection and coordinates how different models contribute to coding tasks. As the Artificial Analysis results illustrate, GitHub has managed to achieve the same benchmark score at a substantially lower API cost, suggesting that model neutrality alone may offer Perplexity limited competitive differentiation.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;A lab that earns on its own tokens has no reason to build that.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Perplexity&#8217;s case also rests on its experience deploying coding agents across its own business. In a post on X, co-founder and chief strategy officer <a href="https://www.linkedin.com/in/hjohnny/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Johnny Ho</a> says the number of pull requests merged at Perplexity has increased 3.7-fold over the past six months, with the number originating from employees outside engineering rising 2.6-fold. Over the past three months, he adds, incidents have fallen by 11%, while the code revert rate has dropped by more than 55%.</p>
+
+
+
+<p class="wp-block-paragraph">For Ho, the ability to build more software raises another challenge for engineers: identifying which problems are worth solving in the first place.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Now that knowledge and execution are both abundant, what&rsquo;s still scarce is our attention, our judgment, and our understanding of the world,&rdquo; Ho <a href="https://x.com/randomjohnnyh/status/2133623956234265048" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">writes</a>.</p>
+<p>The post <a href="https://thenewstack.io/perplexity-engineering-coding-agent/">Perplexity&#8217;s new coding agent outscores Claude Code and Antigravity on a leading coding benchmark</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

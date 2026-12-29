@@ -1,0 +1,129 @@
+<!DOCTYPE html><html><head><title>Meta’s Muse Glimmer 1.5 lets you run a Haiku-level coding model locally on your Mac</title>
+<meta name="author" content="Frederic Lardinois"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/e01107de-muse_glimmer_1.5_blogheader-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/meta-muse-glimmer-1-5-local/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e01107de-muse_glimmer_1.5_blogheader-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e01107de-muse_glimmer_1.5_blogheader.png" />
+<p class="wp-block-paragraph">On Friday, Meta launched <a href="https://research.meta.ai/blog/muse-glimmer-1-5" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Muse Glimmer 1.5</a>, a new dense 30B open-weight model that easily outperforms recent Chinese models in its class, while also still being small enough to run on a single high-end consumer GPU like an RTX 4090 or on 32GB M4 and M5 Macs.</p>
+
+
+
+<p class="wp-block-paragraph">What maybe stands out more, though, is that its coding performance &#8212; at least on the standard benchmarks &#8212; is up there with models like Claude Haiku 5.5 and OpenAI&#8217;s GPT-6 Luna.</p>
+
+
+
+<p class="wp-block-paragraph">Like its predecessor, Glimmer 1.5 is available under the permissive Apache 2.0 license. Developers can download the model from <a href="https://huggingface.co/meta-models?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Hugging Face</a> and <a href="https://dev.meta.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Meta&#8217;s developer portal</a>, both in full precision and in two 4-bit quantized versions. The model is natively multimodal and can handle both image and video inputs.</p>
+
+
+
+<p class="wp-block-paragraph">Meta says the new model &#8220;achieves best-in-class agentic and coding performance on a Mac or PC with a single consumer GPU.&#8221; On the benchmarks Meta provided, Glimmer 1.5 at its xhigh reasoning setting easily beats Qwen4-35B-A3B and Inkling 2 Mini, the open 26.4B model from Thinking Machines, on virtually every benchmark.</p>
+
+
+
+<h2 id="h-a-leap-in-coding-performance" class="wp-block-heading">A leap in coding performance</h2>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s also a huge step up from Muse Glimmer 1.0, which launched four months ago. </p>
+
+
+
+<p class="wp-block-paragraph">While Glimmer 1.0 scored a rather sad 4.4 on the DeepSWE 1.1 benchmark, for example, the new model now scores 74.1. Qwen4-35B-A3B scores 63.0 here, while Inkling 2 Mini scores 48.2. On FrontierCode-AA 2.0, Glimmer 1.5 now scores 26.2, while Glimmer 1.0 was at 1.3. </p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting that Meta tested Glimmer 1.0 at its high reasoning setting and Glimmer 1.5 at xhigh.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="608" src="https://cdn.thenewstack.io/media/2026/12/82e5d365-artificial-analysis-intelligence-index-vs.-output-tokens-1024x608.png" alt="" class="wp-image-22847094"/><figcaption class="wp-element-caption">AA Index vs. Output Tokens. Credit: Meta.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">On <a href="https://artificialanalysis.ai/models?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Artificial Analysis&#8217; Intelligence Index</a>, Glimmer 1.5 (at xhigh) scores a 34, up from 6 for Glimmer 1.0. That puts it not too far behind models like Amazon&#8217;s much larger Ergo model (at 38) and Mistral 5 Flash (40 points at max reasoning), and right in line with Mistral 5 Nano (36) and Claude Haiku 5.5 (37), both at max reasoning.</p>
+
+
+
+<p class="wp-block-paragraph">What&#8217;s maybe even more interesting here is that Glimmer 1.5 used about 89 million output tokens to complete the Artificial Analysis benchmark suite, compared with about 175 million for Qwen4-35B-A3B and 172 million for Amazon&#8217;s Ergo.</p>
+
+
+
+<h2 id="h-glimmer-vs-claude-haiku" class="wp-block-heading">Glimmer vs. Claude Haiku</h2>
+
+
+
+<p class="wp-block-paragraph">On Terminal-Bench 4.1, Glimmer 1.5 actually beats both Claude Haiku 5.5 (34.9 vs. 33.3) and OpenAI&#8217;s GPT-6 Luna (12.6), even with both of these models at their highest reasoning settings. </p>
+
+
+
+<p class="wp-block-paragraph">On FrontierCode-AA 2.0, it also narrowly beats Luna (26.2 vs. 25.2), though Haiku 5.5 still has a comfortable lead here at 34.9. For comparison, OpenAI&#8217;s latest flagship model, GPT-6.3 Astra, scores 66.2 on Terminal-Bench and 48.4 on FrontierCode at max reasoning. </p>
+
+
+
+<p class="wp-block-paragraph">And while Meta doesn&#8217;t include the individual benchmarks for its Muse Spark Open model &#8212; with 816 billion parameters (and 42 billion active ones) &#8212; that model only scored 25 on the AA Intelligence Index. On Terminal-Bench 4.1, it scored only 8.1, and on FrontierCode-AA 2.0, it scored 7.6 (both at xhigh reasoning).</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="913" height="1024" src="https://cdn.thenewstack.io/media/2026/12/3de2bc4b-eval-table-913x1024.png" alt="" class="wp-image-22847088"/><figcaption class="wp-element-caption">Meta Muse Glimmer 1.5 benchmarks. Credit: Meta.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">For an open model you can run locally, to compete with the likes of Claude Haiku 5.5 and GPT-6 Luna is quite the achievement.</p>
+
+
+
+<h2 id="h-running-muse-glimmer-1-5-locally" class="wp-block-heading">Running Muse Glimmer 1.5 locally</h2>
+
+
+
+<p class="wp-block-paragraph">The model is launching with two quantized checkpoints for running locally (INT4 and NVFP4).  To run the model efficiently on this local hardware, Meta is also launching a new inference engine (dubbed muse-inference) for Apple Silicon, Nvidia, and AMD GPUs. </p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="641" src="https://cdn.thenewstack.io/media/2026/12/337a3862-support-for-4-bit-quantized-deployment-1024x641.png" alt="" class="wp-image-22847096"/><figcaption class="wp-element-caption">Where Muse Glimmer 1.5 runs. Credit: Meta.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">For an Apple M5 Max machine, Meta expects the model to run inference at roughly 50 tokens per second. On an Nvidia RTX 5090, that number goes up to about 250 tokens per second. Even with 128,000 tokens of input, Meta says the model can still generate between 160 and 180 tokens per second on the 5090.</p>
+
+
+
+<p class="wp-block-paragraph">To achieve these speeds, Meta is also releasing a set of small DFlash-2 draft models for speculative decoding. These smaller models essentially predict the next few tokens, which the larger model can then verify in parallel.</p>
+
+
+
+<p class="wp-block-paragraph">What&#8217;s maybe most impressive here is that thanks to some additional optimizations, including a 4-bit quantized KV cache, Glimmer 1.5 can handle a context window of a million tokens on a machine with only 32GB of memory.</p>
+
+
+
+<p class="wp-block-paragraph">Even on an RTX 4090 with its 24GB of memory, the model can still handle 512,000 tokens of context, or the full million if you offload the vision encoder to the CPU.</p>
+
+
+
+<p class="wp-block-paragraph">Getting started with the new model and inference engine is a matter of running three commands, Meta says. </p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="214" src="https://cdn.thenewstack.io/media/2026/12/db79c535-screenshot-2026-12-18-at-11.56.35-am-1024x214.png" alt="" class="wp-image-22847095"/><figcaption class="wp-element-caption">Muse Glimmer 1.5 terminal commands. Credit: Meta.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Once installed, muse-inference starts a local HTTP server that developers can point their existing AI applications at. It supports tool calling and multiple sessions.</p>
+
+
+
+<p class="wp-block-paragraph">Developers can also use Glimmer 1.5 with llama.cpp and ExecuTorch, serve it with vLLM and SGLang, and fine-tune it with TorchTitan.</p>
+
+
+
+<h2 id="h-meta-s-open-weight-safety-argument" class="wp-block-heading">Meta&rsquo;s open-weight safety argument</h2>
+
+
+
+<p class="wp-block-paragraph">Maybe given the recent discussions around AI safety and open-weight models, Meta also notes that &#8220;American open source AI can help entrepreneurs build the next generation of businesses by lowering barriers to entry, giving developers more control over deployment, and enabling wider scrutiny of the models they build on.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">The company says the new model was post-trained to &#8220;meet a strong safety bar&#8221; and evaluated based on its&nbsp;<a href="https://research.meta.ai/blog/developing-capable-models-responsibly" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Meta Superintelligence Scaling Framework</a>.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/meta-muse-glimmer-1-5-local/">Meta’s Muse Glimmer 1.5 lets you run a Haiku-level coding model locally on your Mac</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

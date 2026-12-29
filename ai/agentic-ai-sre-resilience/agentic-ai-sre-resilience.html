@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head><title>Agentic AI resilience requires more than automating SRE firefighting</title>
+<meta name="author" content="Jason Bloomberg"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/cf922faf-kovina-duric-lomwjaowndq-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/agentic-ai-sre-resilience/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/cf922faf-kovina-duric-lomwjaowndq-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark radiating waves illustrating AI-driven site reliability engineering and incident response" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cf922faf-kovina-duric-lomwjaowndq-unsplash.jpg" />
+<p class="wp-block-paragraph">Using artificial intelligence for site reliability engineering &mdash; <a href="https://thenewstack.io/the-future-of-ai-in-sre-preventing-failures-not-fixing-them/" data-type="link" data-id="https://thenewstack.io/the-future-of-ai-in-sre-preventing-failures-not-fixing-them/" class="local-link">AI SRE</a> &mdash; is an obvious and increasingly popular use of the technology.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Machine learning can uncover anomalies in large data sets while generative AI can <a href="https://thenewstack.io/agentic-ai-powerful-but-fragile-what-you-need-to-know/" data-type="link" data-id="https://thenewstack.io/agentic-ai-powerful-but-fragile-what-you-need-to-know/" class="local-link">drive autonomous agentic behavior</a>. Combine the two, and voila! Site reliability engineers (SREs) can use AI agents to handle parts of their jobs.</p>
+
+
+
+<p class="wp-block-paragraph">Superficially, this argument makes sense &mdash; but there is more going on. Those same organizations looking to implement AI SRE tools are also using AI to generate the application code they&rsquo;re rapidly deploying into production.</p>
+
+
+
+<p class="wp-block-paragraph">As a result, SREs (both human and AI) face greater challenges than ever before, as AI-generated software threatens the reliability they&#8217;re supposed to ensure.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">And the problems are getting worse. The more AI-based and AI-generated applications are running in production, the more reliability issues crop up. In <a href="https://newrelic.com/resources/report/2026-state-of-ai-coding" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">New Relic&rsquo;s 2026 State of AI Coding report</a>, 78% of organizations reported more incidents and 86% reported more firefighting among senior engineers.</p>
+
+
+
+<p class="wp-block-paragraph">And the more issues there are, the more the human SRE team must rely on their AI tools to respond.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;In New Relic&rsquo;s 2026 State of AI Coding report, 78% of organizations reported more incidents and 86% reported more firefighting among senior engineers.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">And the more tasks the AI SRE tools handle, the more work there is for human SREs, because they must validate and approve the recommendations and actions the automated tools introduce into the production environment.</p>
+
+
+
+<p class="wp-block-paragraph">Over time, this situation only gets worse &mdash; even though the SRE team has deployed AI SRE tools. Errors continue to mount, and customers continue to feel the impact, breaking the error budget &mdash; or, at the least, forcing an increase in the error budget to allow more uncaught issues in production.</p>
+
+
+
+<p class="wp-block-paragraph">Meanwhile, the AI SRE tools work around the clock with no fatigue, but the same can&rsquo;t be said for the humans. Even as tooling vendors continue to improve their offerings, human SREs still become overwhelmed by the reviews and approvals those tools dump on their plates, leading to automation bias, fatigue, and increased human error.</p>
+
+
+
+<p class="wp-block-paragraph">In other words, putting human SREs into the AI SRE approval loop doesn&rsquo;t solve the problem on its own. Without a way to verify what they&rsquo;re approving, reliability can worsen over time.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Putting human SREs into the AI SRE approval loop doesn&rsquo;t solve the problem on its own. Without a way to verify what they&rsquo;re approving, reliability can worsen over time.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">To address these challenges of &lsquo;human in the loop&rsquo; (HitL), organizations must rethink their approach to software reliability. Here are some pointers.</p>
+
+
+
+<h2 id="h-recognizing-toil-in-hitl-tasks" class="wp-block-heading">Recognizing toil in HitL tasks</h2>
+
+
+
+<p class="wp-block-paragraph">One of the most important decisions AI leaders must make is what processes to automate, when to augment human activities instead, and how to empower people to bring human strengths like insight and creativity to the tasks before them.</p>
+
+
+
+<p class="wp-block-paragraph">Organizations will fail with their AI efforts if they simply introduce autonomous behavior to automate existing processes. Instead, they must rethink those processes to better empower their human workers.</p>
+
+
+
+<p class="wp-block-paragraph">This fundamental human empowerment principle is especially important in IT operations, where human SREs are responsible for ensuring the reliability of AI-driven software.</p>
+
+
+
+<p class="wp-block-paragraph">Instead of plugging humans into otherwise automated processes &mdash; the HITL that leads to so much frustration and fatigue &mdash; empower your human SREs to do better work that requires human expertise, while automating the toil.</p>
+
+
+
+<p class="wp-block-paragraph">The Lean concept of toil entered management philosophy with <em>Muda</em>, or waste, in the Toyota Production System in Japan.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The term toil entered the management lexicon in the 2000s and, by 2016, appeared in Google&rsquo;s <a href="https://books.google.com/books/about/Site_Reliability_Engineering.html?id=Ts8NEgAAQBAJ&amp;redir_esc=y" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>Site Reliability Engineering</em></a> book, which applied it to IT operations.</p>
+
+
+
+<p class="wp-block-paragraph">Toil refers to work that is <a href="https://www.google.com/search?q=https://thenewstack.io/5-non-ai-reasons-why-you-still-have-to-il/" data-type="link" data-id="https://www.google.com/search?q=https://thenewstack.io/5-non-ai-reasons-why-you-still-have-to-il/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">manual, repetitive, automatable, reactive</a>, and devoid of enduring value for end-users. It refers to all sorts of busywork &mdash; work that may be necessary, but whose value isn&rsquo;t meaningful to end-users or the human SREs themselves.</p>
+
+
+
+<p class="wp-block-paragraph">The HitL tasks that today&rsquo;s AI SRE tools require of humans generally qualify as toil &mdash; and as such, the automation AI brings won&rsquo;t provide strategic value to the organization.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The misapplication of AI to value-added activities while relegating the toil of HitL to humans is the root of the SRE toil problem.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">In fact, the misapplication of AI to value-added activities while relegating the toil of HitL to humans is the root of the SRE toil problem.</p>
+
+
+
+<h2 class="wp-block-heading">Use AI to transform SRE processes, not just automate them</h2>
+
+
+
+<p class="wp-block-paragraph">Foresight AI from Gremlin tackles SRE toil head-on by shifting automation away from resolving issues after they occur and toward identifying and resolving software failure conditions before they lead to production issues.</p>
+
+
+
+<p class="wp-block-paragraph">Foresight AI proactively and systematically finds the failure conditions that lead to outages &mdash; including dependency failures, zone outages, broken failovers, and resource exhaustion &mdash; and helps the human SRE team fix brewing problems before they become incidents.</p>
+
+
+
+<p class="wp-block-paragraph">Humans thus play important roles when working with Foresight AI to proactively resolve failure conditions before they lead to incidents &mdash; because Foresight AI <em>empowers humans to provide meaningful value</em> to the end-users they serve.</p>
+
+
+
+<p class="wp-block-paragraph">Even with Foresight AI, SRE teams are unlikely to prevent all production issues. There will still be a role for the firefighting SRE, reviewing and approving whatever the AI comes up with.</p>
+
+
+
+<p class="wp-block-paragraph">But Foresight AI can dramatically reduce the toil human SREs face in their day-to-day work.</p>
+
+
+
+<p class="wp-block-paragraph">AI SRE tools <a href="https://thenewstack.io/the-agentic-revolution-a-new-vision-for-sres/" data-type="link" data-id="https://thenewstack.io/the-agentic-revolution-a-new-vision-for-sres/" class="local-link">automate the reactive part</a> of problem resolution, while Foresight AI targets the proactive part, separating toil from the tasks humans are best suited to handle.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">It empowers humans to resolve reliability issues before they lead to failures, providing meaningful value to users instead of spending time on the grunt work that bogs human SREs down.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The more important distinction is how organizations can use autonomous agentic AI to either burden humans with more toil or remove toil from their plates.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Working with Foresight AI to identify and proactively resolve failure conditions is very different from leveraging AI SRE tools to identify and reactively resolve issues in production.</p>
+
+
+
+<p class="wp-block-paragraph">The difference, however, goes beyond prevention vs. cure. The more important distinction is how organizations can use autonomous agentic AI to either burden humans with more toil or remove toil from their plates, empowering them to deliver more meaningful value to their organizations and customers.</p>
+
+
+
+<p class="wp-block-paragraph">We expect to see more tools like Foresight AI hit the market, representing a new generation of AI-based tools that augment and empower human activities rather than replacing them with automation while loading more toil on humans&rsquo; plates.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.gremlin.com/whitepapers/faster-development-more-outages-the-hidden-cost-of-ai-driven-speed" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Click here to download the Analyst Guide</a> that includes parts one and two of this series.</p>
+<p>The post <a href="https://thenewstack.io/agentic-ai-sre-resilience/">Agentic AI resilience requires more than automating SRE firefighting</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

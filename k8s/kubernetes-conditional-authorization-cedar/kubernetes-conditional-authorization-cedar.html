@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><title>Kubernetes 1.38 conditional authorization, explained with Cedar</title>
+<meta name="author" content="Chris J. Preimesberger"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/8ef8b732-thumbnail-30-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/kubernetes-conditional-authorization-cedar/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/8ef8b732-thumbnail-30-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Nick Lucchesi speaks with Lucas Käldström, a senior applied scientist on AWS’ open source Cedar team, about conditional authorization and its implications for securing Kubernetes workloads and AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8ef8b732-thumbnail-30.png" />
+<p class="wp-block-paragraph"><strong>A Kubernetes role can let a deployment bot update an application.</strong> That&rsquo;s useful right up until someone asks a more specific question. Can the bot update the deployment only if the change leaves privileged containers out of it? The verb is still <em>update</em>. The security implications depend on what&rsquo;s in the request.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://kubernetes.io/releases/1.38/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Kubernetes 1.38</a>, released on Wednesday, introduces <a href="https://www.kubernetes.dev/resources/keps/5681/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">conditional authorization</a> as an alpha feature. It lets an authorizer attach conditions to a request that Kubernetes can check later, once it can see the proposed change. For the deployment bot, that could mean permission to update the application only if the update leaves out privileged containers.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The New Stack&rsquo;s</em> Nick Lucchesi put that question to <a href="https://www.linkedin.com/in/luxas/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Lucas K&auml;ldstr&ouml;m</a>, a senior applied scientist on <a href="https://aws.amazon.com/about-aws/whats-new/2023/05/cedar-open-source-language-access-control/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AWS&rsquo; open source Cedar</a> team, at <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">KubeCon + CloudNativeCon</a> last month in Salt Lake City. K&auml;ldstr&ouml;m started working on Kubernetes authorization before AI agents made it urgent to know just how much a piece of software can do on someone&rsquo;s behalf. A longstanding request for finer-grained permissions caught his attention.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;It totally nerd sniped me,&rdquo; K&auml;ldstr&ouml;m told TNS.</p>
+
+
+
+<h2 id="h-check-what-you-know-then-check-the-object" class="wp-block-heading">Check what you know, then check the object</h2>
+
+
+<p><iframe height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/d5bb2069-3c7f-4b48-afdb-65aac4c3d0ff?dark=true"></iframe></p>
+
+
+<p class="wp-block-paragraph">Kubernetes role-based access control (RBAC) can grant permission to update deployments. Teams can pair it with validating admission policies or webhooks to inspect the proposed object. That works, but engineers have to piece together what&rsquo;s allowed from rules expressed in different places.</p>
+
+
+
+<p class="wp-block-paragraph">K&auml;ldstr&ouml;m used Cedar, a policy language, to build a <a href="https://github.com/upbound/kubernetes-cedar-authorizer" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">proof-of-concept authorizer</a>. It can start with details Kubernetes already knows, such as who made the request, what they want to do, and which namespace they&rsquo;re targeting. Partial evaluation lets the authorizer resolve what it can with that information and defer any checks that depend on the object. The remaining conditions are checked during validation, after admission plugins have had a chance to modify the object.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We keep going and try to do as much as we can,&rdquo; K&auml;ldstr&ouml;m says.</p>
+
+
+
+<p class="wp-block-paragraph">For the deployment bot, that means the authorization decision can account for the workload Kubernetes would actually admit. The developer can express the permission in terms of the change they&rsquo;re willing to allow.</p>
+
+
+
+<h2 id="h-find-the-permission-nobody-meant-to-grant" class="wp-block-heading">Find the permission nobody meant to grant</h2>
+
+
+
+<p class="wp-block-paragraph">Cedar&rsquo;s automated reasoning tools let engineers ask questions about how policies behave together. K&auml;ldstr&ouml;m gives the example of an agent that can read internal data and write to an external destination. Reviewing either permission in isolation can miss what becomes possible when the same agent has both. A mathematical solver can search for cases where those permissions line up and give the team a concrete example to examine.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I won&rsquo;t think of every possible case when it gets complicated, right?&rdquo; K&auml;ldstr&ouml;m told <em>TNS</em>.</p>
+
+
+
+<p class="wp-block-paragraph">The review gets trickier when the agent invokes a tool on a <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Model Context Protocol (MCP)</a> server that uses its own credentials to talk to GitHub. The team has to account for what the caller can do directly and what the server can do on the caller&rsquo;s behalf. A permissions review that stops at the first hop can miss the access the second hop adds.</p>
+
+
+
+<p class="wp-block-paragraph">In a separate experiment, K&auml;ldstr&ouml;m&rsquo;s <a href="https://github.com/luxas/cedar-woodpecker" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Cedar Woodpecker proof of concept</a> explores how to model those paths and check whether the combined permissions cross a boundary the team intended to enforce. The name comes from his observation that a woodpecker looks for the soft spot in a tree. There&rsquo;s little reward in pecking at the strongest part when an easier route is available.</p>
+
+
+
+<p class="wp-block-paragraph">Watch the <strong>full interview</strong> on <a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;"><em>The New Stack&rsquo;s</em> YouTube channel</a> for K&auml;ldstr&ouml;m&rsquo;s walkthrough of conditional authorization and his explanation of what teams could check before giving an agent another tool. The question he wants developers to ask is what adding that tool does to the permissions of the system as a whole.</p>
+<p>The post <a href="https://thenewstack.io/kubernetes-conditional-authorization-cedar/">Kubernetes 1.38 conditional authorization, explained with Cedar</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html><html><head><title>Your AI agents don’t know about the hidden data debt of an acquisition</title>
+<meta name="author" content="Dave Shuman"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/acc5bc0c-a-c-kv7ogjl_tei-unsplash-1024x575.jpg">
+<link rel="canonical" href="https://thenewstack.io/acquisition-data-debt-ai/"></head><body><article><img width="1024" height="575" src="https://cdn.thenewstack.io/media/2026/12/acc5bc0c-a-c-kv7ogjl_tei-unsplash-1024x575.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Spiraling abstract copper and white wires representing tangled enterprise data debt and AI integration." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/acc5bc0c-a-c-kv7ogjl_tei-unsplash.jpg" />
+<p class="wp-block-paragraph">Buy a company, and you buy its data. All of it. The customers it serves, the prospects it never contacted, the records nobody has updated in years, and the business rules that made sense to someone who left the company three years ago.</p>
+
+
+
+<p class="wp-block-paragraph">Having worked through multiple acquisitions, I&#8217;ve learned that migrating data is rarely the hardest part. Understanding what you&#8217;ve inherited, how it relates to what you already have, and whether the business can trust it takes much longer. Most organizations have a playbook for connecting technology after an acquisition. Far fewer have one for assessing the data they&#8217;ve acquired and what it&#8217;s worth. That&#8217;s an expensive oversight, particularly when information you&#8217;re paying to acquire elsewhere may already be sitting in your own systems.</p>
+
+
+
+<h2 id="h-the-acquisition-closes-the-data-debt-stays" class="wp-block-heading">The acquisition closes. The data debt stays.</h2>
+
+
+
+<p class="wp-block-paragraph">During an acquisition, everyone is working against a deadline. Integrate the systems, consolidate applications, keep the business running, and make sure customers don&#8217;t notice the disruption. Those are reasonable priorities.</p>
+
+
+
+<p class="wp-block-paragraph">But somewhere in that process, someone decides to migrate a dataset and deal with its quality later. Then another dataset. Then another acquisition.</p>
+
+
+
+<p class="wp-block-paragraph">Nobody made a particularly bad decision along the way. Everyone was optimizing for what the business needed at that moment. But those decisions accumulate, and eventually you have an enterprise carrying <a href="https://thenewstack.io/hidden-agentic-technical-debt/" data-type="link" data-id="https://thenewstack.io/hidden-agentic-technical-debt/" class="local-link">years of data debt</a> that nobody has explicitly accounted for.</p>
+
+
+
+<p class="wp-block-paragraph">Think about what happens when two companies combine their customer relationship management (CRM) systems. Both have a field called &#8220;active customer,&#8221; but one defines it by contract status and the other by recent purchasing activity. Both have account records for the same global business, but one organizes them by parent company and the other by regional subsidiaries.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;You can migrate every record successfully and still have two fundamentally different versions of your business sitting in the same database.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The acquired data isn&#8217;t necessarily wrong. It was accurate in the context of the business it came from. Problems arise when two companies use different definitions, customer hierarchies, pricing models, or contract structures and expect the combined systems to tell one consistent story. Those differences can affect sales coverage, revenue reporting, and customer decisions.</p>
+
+
+
+<p class="wp-block-paragraph">You can migrate every record successfully and still have two fundamentally different versions of your business sitting in the same database.</p>
+
+
+
+<h2 class="wp-block-heading">What are you actually paying for?</h2>
+
+
+
+<p class="wp-block-paragraph">Ask a technology leader what unused data costs, and they&#8217;ll probably start calculating storage. That&#8217;s the easy number to find. The more interesting costs are scattered throughout the organization.</p>
+
+
+
+<p class="wp-block-paragraph">They&#8217;re in the hours engineers spend maintaining transformation logic that accommodates inconsistent records. They&#8217;re in the spreadsheets analysts build to reconcile numbers that should already agree. They&#8217;re in the meetings where sales and finance debate whose customer count is correct.</p>
+
+
+
+<p class="wp-block-paragraph">And they&#8217;re in the opportunities nobody knows they&#8217;re missing.</p>
+
+
+
+<p class="wp-block-paragraph">We tend to measure data debt by what it costs to maintain or correct. But that leaves out the value we can&#8217;t realize because we don&#8217;t know what we have, can&#8217;t connect it to the rest of the business, or don&#8217;t trust it enough to use it.</p>
+
+
+
+<p class="wp-block-paragraph">Take a contact database inherited through an acquisition. It contains thousands of records, some of which your organization has never engaged. How many are still accurate? How many represent businesses you already work with? How many could support new commercial opportunities? How many should you no longer be retaining?</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;There&#8217;s a cost to carrying bad data, but there&#8217;s also a cost to leaving good data undiscovered.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Until you answer those questions, you don&#8217;t really know what you acquired.</p>
+
+
+
+<p class="wp-block-paragraph">Meanwhile, another department could be purchasing contact data to reach the very same audience.</p>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s a cost to carrying bad data, but there&#8217;s also a cost to leaving good data undiscovered.</p>
+
+
+
+<h2 class="wp-block-heading">AI is bringing dormant data back to life</h2>
+
+
+
+<p class="wp-block-paragraph">For years, organizations could get away with carrying a certain amount of data debt because people knew how to work around it. An experienced analyst knew which records to exclude. A salesperson knew which account hierarchy was wrong. An engineer knew why a particular transformation existed.</p>
+
+
+
+<p class="wp-block-paragraph">Now we&#8217;re <a href="https://thenewstack.io/ai-agent-data-reliability/" data-type="link" data-id="https://thenewstack.io/ai-agent-data-reliability/" class="local-link">connecting AI agents</a> to those same systems, and those agents don&#8217;t have years of organizational experience to fall back on.</p>
+
+
+
+<p class="wp-block-paragraph">Imagine asking an agent to identify cross-selling opportunities across your acquired customer base. It finds duplicate accounts, outdated contact information, and inconsistent customer classifications. Without <a href="https://thenewstack.io/elastic-ai-context-gap/" data-type="link" data-id="https://thenewstack.io/elastic-ai-context-gap/" class="local-link">the right context</a> and controls, it may treat those records as equally reliable.</p>
+
+
+
+<p class="wp-block-paragraph">It could produce a compelling list of opportunities that doesn&#8217;t reflect the actual business. Worse, if the agent has permission to act, those recommendations could turn into real customer communications.</p>
+
+
+
+<p class="wp-block-paragraph">The data hasn&#8217;t changed. What&#8217;s changed is what we&#8217;re asking technology to do with it.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;The data hasn&#8217;t changed. What&#8217;s changed is what we&#8217;re asking technology to do with it.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">That raises the urgency of addressing data debt considerably. Information that sat quietly in a database for years can now influence decisions and trigger actions across the enterprise.</p>
+
+
+
+<h2 class="wp-block-heading">Start with a business question, not a database</h2>
+
+
+
+<p class="wp-block-paragraph">One reason data cleanup initiatives struggle to get funded is that they&#8217;re often framed as technical exercises. We need to improve completeness. We need to standardize fields. We need to remove duplicates.</p>
+
+
+
+<p class="wp-block-paragraph">All worthwhile activities, but what does the business get when you&#8217;re done?</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;d start with a question the business actually cares about. How much of our existing contact data could support new business opportunities? How many customers are we counting twice? Are we buying information we already own?</p>
+
+
+
+<p class="wp-block-paragraph">Pick one question, identify the data you need to answer it, and work backward. A focused effort can prove value, while recognizing that customer, product, contract, and financial data often depend on one another.</p>
+
+
+
+<ul class="wp-block-list">
+<li>Profile the records to understand their completeness, age, and duplication.</li>
+
+
+
+<li>Standardize attributes and match contacts against existing customer and account records.</li>
+
+
+
+<li>Validate information against trusted reference sources to establish whether it&#8217;s still accurate and relevant.</li>
+
+
+
+<li>Determine which records can be used for the intended purpose. Acquiring a dataset doesn&#8217;t automatically grant permission to use every contact for a new sales or marketing activity. Check contractual rights, applicable privacy and consent requirements, and retention limits.</li>
+
+
+
+<li>Make validated records available to the business and measure what they enable.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s an important technical consideration here. Entity resolution is rarely as simple as matching two identical strings. People change employers, companies change names, and subsidiaries operate under different identities. You&#8217;ll need a combination of matching rules, confidence thresholds, and human review where the answer is ambiguous.</p>
+
+
+
+<p class="wp-block-paragraph">Get that wrong, and your cleanup exercise introduces a new set of problems.</p>
+
+
+
+<h2 class="wp-block-heading">Stop paying interest on the same debt</h2>
+
+
+
+<p class="wp-block-paragraph">Cleaning up a dataset is useful. Building the capability to keep it clean is where the long-term value lives.</p>
+
+
+
+<p class="wp-block-paragraph">If every acquisition requires engineers to write new validation rules, build new matching processes, and manually reconcile records, you&#8217;re effectively paying to solve the same problem over and over again.</p>
+
+
+
+<p class="wp-block-paragraph">Instead, make those capabilities reusable. Establish common data standards, embed <a href="https://thenewstack.io/model-context-protocol-roadmap-2026/" data-type="link" data-id="https://thenewstack.io/model-context-protocol-roadmap-2026/" class="local-link">automated quality checks</a> in integration pipelines, monitor schema and data-pattern changes, and assign ownership when something falls outside acceptable thresholds.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Data quality has historically been treated as an event. It needs to become an operating condition.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Track where records came from and how they&#8217;ve been transformed. Six months from now, when someone questions why two accounts were merged, you want an answer that doesn&#8217;t depend on finding the engineer who originally wrote the code.</p>
+
+
+
+<p class="wp-block-paragraph">Data quality has historically been treated as an event. You clean the data, complete the migration, and move on. It needs to become an operating condition.</p>
+
+
+
+<h2 class="wp-block-heading">Give data a seat at the acquisition table</h2>
+
+
+
+<p class="wp-block-paragraph">During due diligence, organizations examine financial liabilities, intellectual property, infrastructure, and software contracts. Data deserves similar scrutiny. Its value depends on whether the acquiring organization can find it, understand its business meaning, trust it, and use it lawfully.</p>
+
+
+
+<p class="wp-block-paragraph">Where access permits, I&#8217;d want to understand a few things before an acquisition closes:</p>
+
+
+
+<ul class="wp-block-list">
+<li>What information assets are we acquiring, and who owns them?</li>
+
+
+
+<li>How much overlap exists with the data we already have?</li>
+
+
+
+<li>What will it take to make that information reliable and usable?</li>
+
+
+
+<li>What restrictions govern how we can use it?</li>
+
+
+
+<li>Where could combining these datasets create new business value?</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Those answers should shape the integration plan, the resources allocated to it, and how success is measured. Business owners need to be involved early. Finance, for example, should help reconcile differences in customer, contract, pricing, and revenue definitions. A completed migration doesn&#8217;t by itself mean the combined business has consistent information.</p>
+
+
+
+<p class="wp-block-paragraph">If your integration dashboard shows that every system has been migrated but nobody can tell you whether the inherited data is trustworthy, you&#8217;ve only measured part of the job.</p>
+
+
+
+<h2 class="wp-block-heading">The bottom line</h2>
+
+
+
+<p class="wp-block-paragraph">Acquisitions are supposed to create value. But when organizations inherit data without understanding its quality, relevance, or potential, they can spend years carrying liabilities and overlooking assets they already paid for.</p>
+
+
+
+<p class="wp-block-paragraph">You don&#8217;t need a multiyear data transformation program to begin. Start with a dataset and a measurable business outcome, then build reusable definitions, ownership, matching controls, and ongoing quality checks. Expand that approach across the related business data as you prove its value.</p>
+
+
+
+<p class="wp-block-paragraph">Before you invest in acquiring more data, find out what you&#8217;ve already bought.</p>
+<p>The post <a href="https://thenewstack.io/acquisition-data-debt-ai/">Your AI agents don&#8217;t know about the hidden data debt of an acquisition</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

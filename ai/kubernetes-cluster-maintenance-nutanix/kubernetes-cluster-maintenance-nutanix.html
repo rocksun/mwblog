@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><title>Deploying durable Kubernetes in the AI era</title>
+<meta name="author" content="Alex Wilhelm"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/396f9085-paul-zerdilas-herrera_-cloud-native-ai-architect-1024x576.png">
+<link rel="canonical" href="https://thenewstack.io/kubernetes-cluster-maintenance-nutanix/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/396f9085-paul-zerdilas-herrera_-cloud-native-ai-architect-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, Paul Zerdilas Herrera of Nutanix discusses the complexities of Kubernetes management, the importance of staying close to upstream Kubernetes and the benefits of running containers and virtual machines (VMs) on shared infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/396f9085-paul-zerdilas-herrera_-cloud-native-ai-architect.png" />
+<p class="wp-block-paragraph">You&rsquo;ve installed Kubernetes. Now comes everything else. On The New Stack&rsquo;s podcast, we sat down with Nutanix&rsquo;s Paul Zerdilas Herrera to dig into why teams struggle to maintain their Kubernetes clusters, the importance of &lsquo;pure upstream,&rsquo; and why your containers and VMs should share infrastructure.</p>
+
+
+
+<h2 id="h-the-kubernetes-add-on-trap" class="wp-block-heading">The Kubernetes add-on trap</h2>
+
+
+
+<p class="wp-block-paragraph">It&rsquo;s easy to get Kubernetes up and running. Over time, however, teams &ldquo;start adding things on top&rdquo; of their Kubernetes cluster, like tools for &ldquo;monitoring, for backups, for certificates, for GitOps, for security policies,&rdquo; Zerdilas Herrera says. </p>
+
+
+<div class="youtube-embed-wrapper"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/R8M43DC11cQ?si=nav9X-q7Tdx-iNB7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+
+<p class="wp-block-paragraph">What&rsquo;s the problem with a few add-ons? Teams can quickly stack dozens of open-source tools on top of Kubernetes, leading to an update nightmare. Kubernetes itself gets refreshed three times each year, making the add-on update saga a recurring affair.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Over time, that previously healthy Kubernetes install starts to degrade. Why do teams fall into such an obvious trap? Because it&rsquo;s trivial to find new tools to append to Kubernetes, Zerdilas Herrera argues.&nbsp;</p>
+
+
+<iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/050ec24f-72a6-454d-9ab9-cfad7aa2409c?dark=true"></iframe>
+
+
+<p class="wp-block-paragraph">The richness of the open-source world is therefore a real driver of companies discovering that they now need to test, validate, ensure compatibility with, and maintain a heterogeneous mix of software products that may not play nicely with one another atop their Kubernetes cluster.</p>
+
+
+
+<h2 id="h-should-you-go-it-alone" class="wp-block-heading">Should you go it alone?</h2>
+
+
+
+<p class="wp-block-paragraph">Does all that mean no one should go it alone with Kubernetes and instead turn to a vendor to handle the complexity?&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Zerdilas Herrera, after admitting he works for a company that offers Kubernetes services (Nutanix Kubernetes Platform), said the answer isn&#8217;t necessarily yes.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;If the platform you are building is the product,&rdquo; he said, &ldquo;and you have a dedicated team [with] a lot of experience,&rdquo; then you might want to roll your own Kubernetes instance. Everyone else might be better served with some help.</p>
+
+
+
+<p class="wp-block-paragraph">How should you choose a vendor if you fall into the latter camp? Pay attention to whether or not you are signing up with a provider that is &lsquo;pure upstream,&rsquo; or not. Sticking close to vanilla helps avoid vendor lock-in, of course, which matters in today&rsquo;s high-velocity technology business.</p>
+
+
+
+<h2 id="h-vms-and-kubernetes-together" class="wp-block-heading">VMs and Kubernetes together</h2>
+
+
+
+<p class="wp-block-paragraph">Finally, virtual machines. The rise of agents has boosted the venerable CPU, and it&#8217;s doing the same for VMs. Zerdilas Herrera reckons that companies should run VMs and Kubernetes on the same infra. Why? So that one team can manage the hardware for both &ndash; and as teams are already running Kubernetes on top of VMs, why separate them?</p>
+
+
+
+<p class="wp-block-paragraph">No matter where you are in your Kubernetes journey, Zerdilas Herrera has ideas for you. Hit play, and let&rsquo;s have some fun!</p>
+<p>The post <a href="https://thenewstack.io/kubernetes-cluster-maintenance-nutanix/">Deploying durable Kubernetes in the AI era</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

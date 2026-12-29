@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><title>Claude and Gemini worked better together — Letta’s agent swarm shows why</title>
+<meta name="author" content="Amanda Caswell"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/0703d08e-getty-images-itaxr436zou-unsplash-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/letta-multi-model-swarm/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0703d08e-getty-images-itaxr436zou-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Swarm of blue, pink, and purple lights" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0703d08e-getty-images-itaxr436zou-unsplash-scaled.jpg" />
+<p class="wp-block-paragraph">In <a href="https://www.letta.com/blog/swarm-harness/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">research published Wednesday</a>, Letta found that an agent swarm combining Anthropic&#8217;s Claude Opus 5.5 and Google&#8217;s Gemini 4 Carbon improved vLLM decoding speed by 11.5% in six hours, compared with 7.7% for an all-Claude swarm, 7.9% for an all-Gemini swarm and 3.7% for a single Opus 5.5 agent.</p>
+
+
+
+<p class="wp-block-paragraph">The memory-focused AI startup is exploring whether distributing context across <a href="https://thenewstack.io/cursor-google-multiplayer-swarm/" class="local-link">concurrent agents</a> can improve performance on long-horizon engineering tasks.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Many people think of agent swarms as a way to brute-force scale compute. We think swarms are better understood as horizontal context scaling.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">&#8220;Many people think of agent swarms as a way to brute-force scale compute. We think swarms are better understood as horizontal context scaling,&#8221; Letta writes <a href="https://x.com/Letta_AI/status/2133302534852993458" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">in a post on X</a>.</p>
+
+
+
+<h2 id="h-beyond-a-single-context-window" class="wp-block-heading">Beyond a single context window</h2>
+
+
+
+<p class="wp-block-paragraph">Letta&#8217;s experimental harness assigns four workers separate context windows and Git branches, with cross-agent messaging and a shared memory repository. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Workers can build on each other&#8217;s discoveries without inheriting the full history of unsuccessful experiments. </p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Workers can build on each other&#8217;s discoveries without inheriting the full history of unsuccessful experiments. The implementation extends Letta&#8217;s <a href="https://www.letta.com/blog/context-repositories/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Context Repositories</a>, introduced in February.</p>
+
+
+
+<h2 id="h-mixing-models-in-one-harness" class="wp-block-heading">Mixing models in one harness</h2>
+
+
+
+<p class="wp-block-paragraph">Each benchmark run used an eight-GPU Nvidia B300 node serving DeepSeek V4.1 Flash. Agents could modify vLLM&#8217;s source code but not model weights or numerical precision.</p>
+
+
+
+<p class="wp-block-paragraph">The best-performing swarm consisted of an Opus 5.5 coordinator, two Opus 5.5 workers and two Gemini 4 Carbon workers. Letta replayed 170 requests from SemiAnalysis&#8217; <a href="https://inferencex.semianalysis.com/infx/agentx" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">AgentX benchmark</a> to measure decoding speed while checking for identical outputs and latency regressions.</p>
+
+
+
+<p class="wp-block-paragraph">In November, vLLM&#8217;s creators reported similar benefits from combining the two models while developing <a href="https://inferact.ai/news/agent-v-connecting-people-and-agents-for-autonomous-inference" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Inferact&#8217;s Agent V 2.0</a>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The company is also exploring whether workers running in different harnesses.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The company is also exploring whether workers running in different harnesses, such as Claude Code and <a href="https://thenewstack.io/google-antigravity-orchestration-terms/" class="local-link">Google Antigravity</a>, could collaborate on the same task.</p>
+
+
+
+<h2 id="h-scaling-memory-with-swarms" class="wp-block-heading">Scaling memory with swarms</h2>
+
+
+
+<p class="wp-block-paragraph">Letta applied the swarm architecture to memory consolidation using its Letta Dream harness, distributing the analysis of historical agent trajectories across multiple workers.</p>
+
+
+
+<p class="wp-block-paragraph">On <a href="https://www.frontiermemory.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">FrontierMemory v1.2</a>, Letta Dream achieved 82.2% with Claude Fable 5.2, 73.3% with Gemini 4 Neon and 66.7% with Opus 5.5. By comparison, Opus 5.5 scored 44.4% using Claude Managed Agents, with both Opus configurations recording the same downstream task cost of $0.49.</p>
+
+
+
+<h2 id="h-the-economics-of-swarms" class="wp-block-heading">The economics of swarms</h2>
+
+
+
+<p class="wp-block-paragraph">With only one six-hour run per configuration and no disclosed token consumption or inference costs, the research has yet to establish whether allocating the same inference budget across concurrent workers would outperform a single agent.</p>
+<p>The post <a href="https://thenewstack.io/letta-multi-model-swarm/">Claude and Gemini worked better together — Letta&#8217;s agent swarm shows why</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

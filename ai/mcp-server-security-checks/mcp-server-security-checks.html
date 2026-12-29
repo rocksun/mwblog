@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><title>Every major cloud now has an MCP server, and each one logs agent actions differently</title>
+<meta name="author" content="Mike Bombard"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/32c3c6dd-jonakoh-abstract-wave-1024x576.jpg">
+<link rel="canonical" href="https://thenewstack.io/mcp-server-security-checks/"></head><body><article><img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/32c3c6dd-jonakoh-abstract-wave-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract blue dotted waves on a dark background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/32c3c6dd-jonakoh-abstract-wave-scaled.jpg" />
+<p class="wp-block-paragraph">At one of our customers, getting a single read-only <a href="https://www.cloudbolt.io/videos/mcp-support-for-cloudbolt-cmp/?utm_source=thenewstack&amp;utm_medium=img&amp;utm_campaign=agent-governance&amp;utm_content=mcp-video" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Model Context Protocol (MCP) server</a> through security review took about six months. The server could only read data, not change anything, and it still took that long. &nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Before an agent touches infrastructure, a security team needs to know whose identity it uses, what it can reach, who approves changes and where the record ends up. Those questions are getting harder to answer now that every major cloud provider ships an MCP server of its own.&nbsp;&nbsp;</p>
+
+
+
+<h2 id="h-how-the-major-clouds-attribute-agent-actions-nbsp" class="wp-block-heading"><strong>How the major clouds attribute agent actions</strong>&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">In the past year, each major provider shipped an MCP server that lets agents work directly against its APIs. Google <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-official-mcp-support-for-google-services?hl=en" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">launched managed MCP servers</a> in December 2025, AWS made the <a href="https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">AWS MCP Server generally available</a> in May 2026, and Microsoft made the <a href="https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-278-update" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Azure DevOps remote MCP Server generally available</a> in August. Each one records agent activity in its own way.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The AWS MCP Server runs on the caller&#8217;s IAM credentials and records API calls in CloudTrail. AWS also adds two IAM context keys, aws:ViaAWSMCPService and aws:CalledViaAWSMCP, so <a href="https://aws.amazon.com/blogs/security/understanding-iam-for-managed-aws-mcp-servers" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">policies can treat calls that came through the MCP server</a> differently from direct ones. That marker covers the request that came in through MCP. If the agent invokes a Lambda function and the function deletes an object under its own execution role, the delete carries the function&#8217;s identity, as <a href="https://dev.to/piiiico/aws-marked-the-agent-traffic-one-lambda-hop-later-the-mark-is-gone-2hp8" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">one analysis</a> walked through.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Google&#8217;s servers follow the MCP authorization spec. <a href="https://docs.cloud.google.com/mcp/overview" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">Agents authenticate</a> with a user&#8217;s Google credentials or with an identity created for the AI application;  access is controlled through IAM, including an MCP Tool User role, and activity shows up in Cloud Audit Logs under whichever identity the agent used.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The Azure DevOps remote MCP Server <a href="https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">signs people in through Microsoft Entra ID</a>, so actions run under the person&#8217;s account. Read-only mode and toolset limits are set in each client&#8217;s configuration, and Microsoft lists agent-specific identity as coming soon.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Each approach fits its own platform. In a hybrid environment, though, one agent session can touch several of these clouds plus VMware or OpenShift on-premises, and each log records a different identity in a different place. Answering who asked for a change means stitching those records together after the fact.&nbsp;</p>
+
+
+
+<h2 id="h-an-ops-agent-and-the-controls-it-needed" class="wp-block-heading">An ops agent and the controls it needed</h2>
+
+
+
+<p class="wp-block-paragraph">The customer behind that review started with a simpler goal. Their operations group was answering the same questions from people across the company, about 10 to 13 questions a week, and they wanted an internal agent to take those off their plate. To build it, they needed a way for the agent to connect to their infrastructure safely, with controls over what it could do. In CloudBolt&rsquo;s <a href="https://www.cloudbolt.io/cloudbolt-cmp/?utm_source=thenewstack&amp;utm_medium=img&amp;utm_campaign=agent-governance&amp;utm_content=cmp-page" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">cloud management platform (CMP),</a> that meant an <a href="https://www.cloudbolt.io/videos/mcp-support-for-cloudbolt-cmp/?utm_source=thenewstack&amp;utm_medium=img&amp;utm_campaign=agent-governance&amp;utm_content=mcp-video" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">MCP server</a> the agent could reach, with OAuth so it acted as whichever person was using it. Today the agent handles hundreds of sessions a month.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The first goal was access. Most people in a big company will never learn a cloud management platform inside and out, and they shouldn&#8217;t need to. They already spend their day in Claude, ChatGPT or Copilot, so the platform should be reachable from there.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">After access came control. When an agent can provision, resize or tear down infrastructure, it needs the same identity, limits, approvals and records you&#8217;d expect from a person doing that work. A resize is the same change to your infrastructure whether a person asked for it or an agent did, so it should go through the same rules.&nbsp;</p>
+
+
+
+<h2 id="h-how-cmp-answers-the-security-team-s-questions-nbsp" class="wp-block-heading"><strong>How CMP answers the security team&rsquo;s questions</strong>&nbsp;</h2>
+
+
+
+<h3 id="h-whose-identity-the-agent-uses-nbsp" class="wp-block-heading"><strong>Whose identity the agent uses</strong>&nbsp;</h3>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full is-resized"><img loading="lazy" decoding="async" width="936" height="526" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image.png" alt="An agent conversation and configuration form in a CloudBolt CMP demo." class="wp-image-22846905" style="aspect-ratio:1.7777777777777777;width:624px;height:auto"/></figure>
+</div>
+
+
+<p class="wp-block-paragraph">In CMP, an agent connects to the MCP server through OAuth and signs in as the user running it, through the same single sign-on as any other app. It picks up that user&#8217;s groups, environments, permissions and limits. The credentials for your clouds and hypervisors stay inside CMP, so the agent never holds them. When I hand a task to an agent, I&#8217;m the one who decided it should happen, so the record points at me. Disable me in the identity provider and every agent session I opened stops working.&nbsp;</p>
+
+
+
+<h3 id="h-what-it-can-reach-nbsp" class="wp-block-heading"><strong>What it can reach</strong>&nbsp;</h3>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full is-resized"><img loading="lazy" decoding="async" width="936" height="526" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image-1.png" alt="An agent conversation and configuration form in a CloudBolt CMP demo." class="wp-image-22846907" style="aspect-ratio:1.7777777777777777;width:624px;height:auto"/></figure>
+</div>
+
+
+<p class="wp-block-paragraph">The agent doesn&#8217;t call cloud APIs directly. It directly orders from the same governed catalog as the portal, so it only sees the blueprints an administrator published for its user&#8217;s group, across VMware, AWS, Azure and OpenShift. In a <a href="https://www.cloudbolt.io/videos/cloudbolt-mcp-demo-self-service-provisioning-through-ai-with-cloudbolt-mcp/?utm_source=thenewstack&amp;utm_medium=img&amp;utm_campaign=agent-governance&amp;utm_content=demo-video" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">recent demo</a>, policy filled in the network, security and cost settings, and the user picked only the operating system, the instance size and a lifetime between one and 14 days. CMP checks each action against the user&#8217;s permissions and policies when it runs, so the result doesn&#8217;t depend on how the prompt was worded or which model sent it. A clever prompt can&#8217;t talk its way into a VPC the user doesn&#8217;t have access to. To test this yourself, ask an agent for something outside its user&#8217;s group. The request should be denied and logged.&nbsp;</p>
+
+
+
+<h2 id="h-where-a-person-steps-in-nbsp" class="wp-block-heading"><strong>Where a person steps in</strong>&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">Each CMP action has its own AI setting. An administrator can open routine actions like restart, snapshot and resize to agents, and keep deleting a server in the portal only, where it never shows up for an agent at all. Approvals, budgets and quotas apply to agent requests too. In the same demo, a $60-a-month order went to ServiceNow, where a workflow auto-approves anything under $25 and routes the rest to a person. The agent&#8217;s request waited for approval like any other request.&nbsp;</p>
+
+
+
+<h2 id="h-tracing-a-session-back-to-a-person-nbsp" class="wp-block-heading"><strong>Tracing a session back to a person</strong>&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">CMP groups agent activity by session. The agent dashboard shows each session, the user it acted for, every MCP tool it called and every order it placed. Agent requests go into the same order history and job records as portal requests, and when a new resource is built, CMP writes it back to the configuration management database (CMDB) against the original request.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">I test my own work this way. My agent pushes changes to my CMP dev instance, deploys the blueprints, pulls the logs when something fails and fixes the problem before I get involved. Afterward, one session shows every step it took on my behalf. &nbsp;</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full is-resized"><img loading="lazy" decoding="async" width="936" height="495" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image-3.png" alt="CloudBolt CMP agent activity dashboard listing sessions in a table." class="wp-image-22846908" style="aspect-ratio:1.8909090909090909;width:624px;height:auto"/></figure>
+</div>
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full is-resized"><img loading="lazy" decoding="async" width="936" height="364" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image-2.png" alt="CloudBolt CMP agent activity detail showing a session timeline and events." class="wp-image-22846906" style="aspect-ratio:2.567901234567901;width:624px;height:auto"/></figure>
+</div>
+
+
+<p class="wp-block-paragraph">That covers work that goes through CMP. Work an agent does directly through the AWS, Google or Microsoft MCP servers still lands in each provider&#8217;s own logs, and CloudBolt is building CMP to bring that work under the same identity and record.&nbsp;</p>
+
+
+
+<h2 id="h-try-it-in-cloudbolt-cmp-nbsp" class="wp-block-heading"><strong>Try it in CloudBolt CMP</strong>&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">You can start with <a href="https://www.cloudbolt.io/cmp-free/?utm_source=thenewstack&amp;utm_medium=img&amp;utm_campaign=agent-governance&amp;utm_content=cmp-free" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">CloudBolt CMP for free</a>, MCP server included, and scale when you&#8217;re ready. Connect the agent you already use, then run it through the questions above. If you&#8217;d like to walk through it with your own environment in mind, <a href="https://www.cloudbolt.io/demo/?utm_source=thenewstack&amp;utm_medium=img&amp;utm_campaign=agent-governance&amp;utm_content=book-demo" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&#039;_blank&#039;;">book a demo</a> with the CloudBolt team.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://thenewstack.io/mcp-server-security-checks/">Every major cloud now has an MCP server, and each one logs agent actions differently</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

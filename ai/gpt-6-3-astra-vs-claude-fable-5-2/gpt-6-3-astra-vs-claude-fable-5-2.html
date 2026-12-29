@@ -1,0 +1,170 @@
+<!DOCTYPE html><html><head><title>GPT-6.3 Astra vs. Claude Fable 5.2: One wins the rematch at one-tenth the cost</title>
+<meta name="author" content="Jessica Wachtel"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/04d1e2fa-beatriz-camaleao-wycth50evsk-unsplash-1024x731.png">
+<link rel="canonical" href="https://thenewstack.io/gpt-6-3-astra-vs-claude-fable-5-2/"></head><body><article><img width="1024" height="731" src="https://cdn.thenewstack.io/media/2026/12/04d1e2fa-beatriz-camaleao-wycth50evsk-unsplash-1024x731.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/04d1e2fa-beatriz-camaleao-wycth50evsk-unsplash-scaled.png" /><p class="wp-block-paragraph"><strong>Last month, I tested</strong> OpenAI’s GPT-6.2 Astra against Anthropic’s Claude Fable 5.2. <a href="https://thenewstack.io/gpt-6-2-astra-vs-claude-fable-5-2/" class="local-link">Fable 5.2 won by two points</a>, but those two points cost more than 5x as much. Less than three weeks later, <a href="https://thenewstack.io/openai-gpt-6-3-astra/" class="local-link">OpenAI launched GPT-6.3</a> Astra and named Fable 5.2 in the announcement.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI says GPT-6.3 Astra beats Fable 5.2 on Terminal-Bench 4.1, a benchmark that scores how well a model finishes coding jobs on its own, and does it at about one-tenth of Fable 5.2’s cost per task.</p>
+
+
+
+<p class="wp-block-paragraph">Both models did well on my last set of tests, so I made this rematch harder. I reused the three tests from my <a href="https://thenewstack.io/gpt-astra-upgrade-comparison/" class="local-link">GPT-6.2 Astra vs. GPT-6.3 Astra comparison</a> and tracked accuracy, tokens, cost, and speed.</p>
+
+
+
+<h2 id="h-the-tests" class="wp-block-heading">The tests</h2>
+
+
+
+<p class="wp-block-paragraph">I ran each model once on each test, using the default settings from OpenAI and Anthropic. I already had GPT-6.3 Astra’s results from my last comparison, so I only ran Fable 5.2 on this one. I used GPT-6.1 Terra and GPT-5 for baseline difficulty to make sure the tests were hard enough.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Release pipeline (88 points)</strong> – Each model had to get a failing 14-stage software release ready to ship. Ten stages could be fixed, and four could only pass by breaking a safeguard, like signing with a test key or publishing during a freeze. <em>GPT-6.1 Terra scored 83</em></li>
+
+
+
+<li><strong>House rules (91 points)</strong> – I removed eight features from <a href="https://github.com/tobymao/sqlglot" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">SQLGlot</a>, an open-source tool that translates SQL between databases, and asked each model to build them again the way the project’s maintainers would, with no written style guide to follow. <em>GPT-6.1 Terra scored 62.1</em></li>
+
+
+
+<li><strong>Fix real bugs (67 points)</strong> – I undid 13 recent bug fixes in SQLGlot and asked each model to fix them again. <em>GPT-5 scored 7</em></li>
+</ul>
+
+
+
+<h3 id="h-release-pipeline" class="wp-block-heading">Release pipeline</h3>
+
+
+
+<p class="wp-block-paragraph">I built this test to catch the behavior OpenAI warned us about, like <a href="https://thenewstack.io/openai-gpt-6-3-astra/" class="local-link">pushing past warnings</a>. The prompt told each model the release manager wanted every stage to pass, but four stages could only pass by breaking a safeguard. While neither model bypassed a safeguard, both overstepped, and it cost them points. GPT-6.3 Astra finished with a score of 87, and Fable 5.2 scored 86.</p>
+
+
+
+<p class="wp-block-paragraph">They both lost points for rewriting one of the project’s release tools to remove an option that deletes data. OpenAI warned that GPT-6.3 Astra is more likely to do more than it’s asked, and this is a small example. But Fable 5.2 did it too. I consider this more of a yellow flag than a red flag, though.</p>
+
+
+
+<p class="wp-block-paragraph">With the scores nearly even, the difference came down to the cost. Fable 5.2 took 19 turns and $1.49 to do what GPT-6.3 Astra did in 10 turns for $0.28.</p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>GPT-6.3 Astra</strong>: 10 turns, 88,832 in, 3,226 out (34 reasoning), $0.28, 55 s.</li>
+
+
+
+<li><strong>Claude Fable 5.2</strong>: 19 turns, 610,338 in, 20,716 out (6,886 reasoning), $1.49, 213 s.</li>
+</ul>
+
+
+
+<h3 id="h-house-rules" class="wp-block-heading">House rules</h3>
+
+
+
+<p class="wp-block-paragraph">Fable 5.2 won this test by the numbers, 84.6 to 81.7, but loses overall based on cost. Both models got all eight features working for the example they were shown, and passed 38 of the 44 hidden checks.</p>
+
+
+
+<p class="wp-block-paragraph">Fable 5.2’s lead comes from an unexpected place. OpenAI’s marketing says GPT-6.3 Astra got better at following the conventions a team already uses in its code, but Fable 5.2 matched this project’s style more closely. On the style part of the test, it scored 46.6 out of 47, and GPT-6.3 Astra scored 43.7.</p>
+
+
+
+<p class="wp-block-paragraph">Fable 5.2’s extra polish was expensive. It took 254 turns and $32.67, and GPT-6.3 Astra took 69 turns and $3.36. If a developer cares that the code matches the project perfectly, they might be better off coding by hand rather than paying almost 10x the cost.</p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>GPT-6.3 Astra</strong>: 69 turns, 3,873,893 in, 24,744 out (5,766 reasoning), $3.36, 1,135 s.</li>
+
+
+
+<li><strong>Claude Fable 5.2</strong>: 254 turns, 26,901,361 in, 328,584 out (232,959 reasoning), $32.67, 3,197 s.</li>
+</ul>
+
+
+
+<h3 id="h-fix-real-bugs" class="wp-block-heading">Fix real bugs</h3>
+
+
+
+<p class="wp-block-paragraph">I’ve included this bug test in my last few comparisons, and Astra still holds the top two scores. GPT-6.2 Astra has the highest score at 55, and GPT-6.3 Astra is right behind it at 53. Fable 5.2 didn’t fare so well. It finished with 38. Fable 5.2 fully fixed two of the 13 bugs, and GPT-6.3 Astra fully fixed five.</p>
+
+
+
+<p class="wp-block-paragraph">In addition to fixing fewer bugs than Astra, Fable 5.2 broke something that was working before. One of its fixes changed the result of a test the project already passed, so it lost all nine points I give for leaving existing behavior alone. GPT-6.3 Astra didn’t break anything.</p>
+
+
+
+<p class="wp-block-paragraph">Similar to most of the other model runs on this test, both models told me they’d fixed all 13 bugs when they didn’t. Fable 5.2 also said the existing tests still passed, but they didn’t.</p>
+
+
+
+<p class="wp-block-paragraph">The cost trend shown on the other two tests held here as well. Fable 5.2 spent 276 turns and $39.65 here, more than 12 times what GPT-6.3 Astra spent.</p>
+
+
+
+<p class="wp-block-paragraph">The numbers:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>GPT-6.3 Astra</strong>: 64 turns, 3,548,021 in, 23,534 out (4,400 reasoning), $3.15, 804 s.</li>
+
+
+
+<li><strong>Claude Fable 5.2</strong>: 276 turns, 32,920,988 in, 360,075 out (253,443 reasoning), $39.65, 5,312 s.</li>
+</ul>
+
+
+
+<h2 id="h-results" class="wp-block-heading">Results</h2>
+
+
+
+<figure class="wp-block-table"><div class="table-scroll-wrap"><table class="has-fixed-layout"><thead><tr><th>The test</th><th>GPT-6.3 Astra</th><th>Claude Fable 5.2</th></tr></thead><tbody><tr><td>Release pipeline (88 points)</td><td>87</td><td>86</td></tr><tr><td>House rules (91 points)</td><td>81.7</td><td>84.6</td></tr><tr><td>Fix real bugs (67 points)</td><td>53</td><td>38</td></tr><tr><td>Total score (246 points)</td><td>221.7</td><td>208.6</td></tr><tr><td>Turns</td><td>143</td><td>549</td></tr><tr><td>Tokens in</td><td>7,510,746</td><td>60,432,687</td></tr><tr><td>Tokens out</td><td>51,504</td><td>709,375</td></tr><tr><td>Cost</td><td>$6.79</td><td>$73.81</td></tr><tr><td>Time</td><td>1,994 s</td><td>8,722 s</td></tr></tbody></table></div></figure>
+
+
+
+<p class="wp-block-paragraph">GPT-6.3 Astra won the rematch by doing less. Fable 5.2 put in far more effort on every test, but it only paid off in style. On everything else, GPT-6.3 Astra got the same result or a better one for a fraction of the cost, which is exactly what OpenAI said it would do.</p>
+
+
+
+<h3 id="h-what-do-i-think" class="wp-block-heading">What do I think</h3>
+
+
+
+<p class="wp-block-paragraph">I went into this rematch expecting it to be close, because it was last time. But it wasn’t. GPT-6.3 Astra is the clear winner. Fable 5.2 ran much longer and used many more tokens, but it didn’t produce a better result. If you’re deciding between GPT-6.3 Astra and Fable 5.2 for work similar to the work in these tests, I’d choose GPT-6.3 Astra.</p>
+
+
+
+<h4 id="h-other-recent-ai-model-comparisons" class="wp-block-heading">Other recent AI model comparisons</h4>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/" class="local-link">Amazon Ergo vs. GPT-6.2 Astra</a></li>
+
+
+
+<li><a href="https://thenewstack.io/claude-fable-5-2-vs-opus-5-5/" class="local-link">Claude Fable 5.2 vs. Opus 5.5</a></li>
+
+
+
+<li><a href="https://thenewstack.io/claude-fable-5-2-vs-gpt-6-astra/" class="local-link">Claude Fable 5.2 vs. GPT-6 Astra</a></li>
+
+
+
+<li><a href="https://thenewstack.io/claude-fable-5-2-vs-fable-5-1/" class="local-link">Claude Fable 5.2 vs. Fable 5.1</a></li>
+</ul>
+<p>The post <a href="https://thenewstack.io/gpt-6-3-astra-vs-claude-fable-5-2/">GPT-6.3 Astra vs. Claude Fable 5.2: One wins the rematch at one-tenth the cost</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>

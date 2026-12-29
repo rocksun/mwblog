@@ -1,0 +1,201 @@
+<!DOCTYPE html><html><head><title>ChatGPT outgrew Markdown, and HTML was too slow. So OpenAI built a compiler for a more intelligent UI</title>
+<meta name="author" content="Paul Sawers"><meta property="og:image" content="https://cdn.thenewstack.io/media/2026/12/768a08a4-dima-solomin-nm3243n4ssy-unsplash-1024x683.jpg">
+<link rel="canonical" href="https://thenewstack.io/chatgpt-intelligent-ui-compiler/"></head><body><article><img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/768a08a4-dima-solomin-nm3243n4ssy-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="ChatGPT logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/768a08a4-dima-solomin-nm3243n4ssy-unsplash.jpg" />
+<p class="wp-block-paragraph">&ldquo;Seeing is believing,&rdquo; &ldquo;a picture is worth a thousand words,&rdquo; &ldquo;actions speak louder than words,&#8221; and a million other sayings that convey the notion that words alone aren&#8217;t always the best way to express information.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s also a principle that extends to how we interact with AI, and helps explain why, back in October, <a href="https://openai.com/index/gpt-6-for-everyone/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">OpenAI debuted a new response system for ChatGPT</a>, designed to give its increasingly capable AI models more freedom in how they communicate with users.</p>
+
+
+
+<p class="wp-block-paragraph">While ChatGPT could already serve up visuals and interactive elements alongside text, these typically relied on prebuilt interfaces or relatively slow-to-generate HTML. With the new Intelligent UI, ChatGPT can compose bespoke, interactive interfaces on the fly, tailored to the question at hand.</p>
+
+
+
+<p class="wp-block-paragraph">For instance, rather than leafing through a chunky instruction manual, you could ask ChatGPT for interactive visual guidance on assembling a bicycle.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="800" height="395" src="https://cdn.thenewstack.io/media/2026/12/21e37c4b-gif4.gif" alt="Interactive visual guidance for bicycle assembly" class="wp-image-22846919"/><figcaption class="wp-element-caption"><em>Interactive visual guidance for bicycle assembly</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Or, it could create interactive charts to explain complex statistical concepts, allowing users to adjust variables and see how they affect the results in real time.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="736" height="428" src="https://cdn.thenewstack.io/media/2026/12/d48c9e5e-gif5.gif" alt="Exploring statistics through an interactive chart" class="wp-image-22846920"/><figcaption class="wp-element-caption"><em>Exploring statistics through an interactive chart</em></figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">While the benefits for consumers are easy to see, the engineering required on OpenAI&rsquo;s side was no mean feat.</p>
+
+
+
+<p class="wp-block-paragraph"><em>The New Stack </em>checked in with <a href="https://www.linkedin.com/in/ethankay/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Ethan Kay</a> and <a href="https://www.linkedin.com/in/andrew-chen-/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Andrew Chen</a>, both members of technical staff at OpenAI, to get the lowdown on how Intelligent UI came to be, and the tradeoffs that shaped its development.</p>
+
+
+
+<h2 id="h-the-limitations-of-markdown-and-html" class="wp-block-heading">The limitations of Markdown and HTML</h2>
+
+
+
+<p class="wp-block-paragraph">ChatGPT has taken the world by storm since its inception <a href="https://thenewstack.io/just-out-of-the-box-chatgpt-causing-waves-of-talk-concern/" class="local-link">some four years ago</a>, serving as a means to plan vacations, learn new skills, or even write a song about candlestick holders in the style of Bob Dylan (if that&#8217;s your jam).</p>
+
+
+
+<p class="wp-block-paragraph">For much of that time, ChatGPT has used Markdown as its default response format, enabling the model to organize its answers into headings, lists, and tables with minimal computational overhead. This relatively simple syntax also made it easy for ChatGPT to display formatted answers as the model generated them.</p>
+
+
+
+<p class="wp-block-paragraph">However, as the models became more capable, Markdown&#8217;s limited support for visual and interactive content became clear.</p>
+
+
+
+<p class="wp-block-paragraph">In a separate <a href="https://openai.com/index/how-we-built-intelligent-ui/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">engineering blog post</a> published on Friday, Chen and Kay detail how OpenAI had experimented with letting ChatGPT generate inline HTML to deliver more elaborate responses. The downside was that the model had to spend a substantial portion of its token budget building the interface itself. There were problems on the client side, too: mobile devices had to accommodate embedded web pages within conversations, and having several of these open simultaneously could cause the app to crash.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI consequently found a place for HTML in more specialized requests, where users could tolerate a longer wait.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;But we could not justify putting it in the path of every response we served &#8212; it was too slow and too awkward,&rdquo; they write.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI also relied on prebuilt UI components for common queries such as weather forecasts and stock prices, though this required its developers to anticipate the kinds of interfaces users might need.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;From the users perspective, it should always feel like any tokens spent are creating value for you.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">With Intelligent UI, the challenge was to give the model greater creative freedom without sacrificing the responsiveness users had come to expect. According to Kay, users shouldn&#8217;t have to wait any longer for ChatGPT to start answering than they did under the previous Markdown-based system. And while more elaborate visualizations can take longer to generate in their entirety, users can start exploring parts of the interface before the model has finished generating the answer.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;So from the users perspective, it should always feel like any tokens spent are creating value for you,&rdquo; Kay tells <em>The New Stack</em>.</p>
+
+
+
+<p class="wp-block-paragraph">OpenAI didn&#8217;t provide specific comparative performance figures, though Kay explains that a model writing HTML can spend much of its time producing code that the user derives little immediate benefit from. The interface&#8217;s controls, for example, may only become operational toward the end of the generation process.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;Intelligent UI is substantially more token efficient than basic HTML, both in terms of tokens needed to generate a comparable answer, and especially in terms of time to a useful answer,&rdquo; Kay continues.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;Intelligent UI is substantially more token efficient than basic HTML.&#8221;</p>
+</blockquote>
+
+
+
+<h2 id="h-building-a-new-response-stack" class="wp-block-heading">Building a new response stack</h2>
+
+
+
+<p class="wp-block-paragraph">For Intelligent UI, OpenAI developed a new response format that combines Markdown, <a href="https://legacy.reactjs.org/docs/introducing-jsx.html" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">JSX</a> and JavaScript, resembling <a href="https://mdxjs.com/" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">MDX</a> but with its own library of UI components. Sticking with established web development conventions meant there was less for the models to learn from scratch, leaving OpenAI to concentrate its training efforts on the decisions involved in designing a good interface.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;We want the model to spend its intelligence and tokens on the parts of the interface that are unique to your question.&rdquo;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Another consideration was the division of labor between the model and the application. Take a carousel, for example: Chen explains that OpenAI ultimately decided to implement the mechanics of scrolling through a series of cards within its component library, freeing the model to focus on the information each card should contain.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;One guiding principle is that we want the model to spend its intelligence and tokens on the parts of the interface that are unique to your question,&rdquo; Chen tells <em>The New Stack</em>. &ldquo;A lot of the work in choosing component granularity was figuring out where to draw that line.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">To support the new response format, OpenAI built its own server-side compiler &#8212; software that translates code from one format into another. In this case, the compiler takes the model&#8217;s output and turns it into a JavaScript program that can run on the user&#8217;s device. OpenAI also built a client-side runtime to execute the code and manage changes to the interface, alongside platform-specific renderers that use native UI elements on mobile.</p>
+
+
+
+<p class="wp-block-paragraph">The compiler also allows interfaces to start appearing before the model has finished generating them. An unfinished piece of JSX markup could ordinarily hold up the display of an interface, so the compiler supplies closing tags as needed. The runtime, meanwhile, has to accommodate two sources of change simultaneously: the model adding to the answer, and the user interacting with what&#8217;s already on screen. It does this by maintaining component identity and state between successive updates.</p>
+
+
+
+<p class="wp-block-paragraph">Of course, having a model generate executable code on demand also raises questions around reliability and security.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;In production we keep metrics on how often an answer has issues,&rdquo; Kay says. &ldquo;In practice, we see that in production, it&rsquo;s extremely rare to see functional errors that prevent an entire response from rendering.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">The component library also provides some leeway for mistakes. Kay points to styling as an example: the application can disregard an erroneous color instruction and use a predefined alternative, salvaging the interface.</p>
+
+
+
+<p class="wp-block-paragraph">Model-generated code is executed in an isolated sandbox, with restricted access to the wider application. As part of its <a href="https://thenewstack.io/gpt-red-prompt-injection-testing/" class="local-link">automated red-teaming</a> efforts, OpenAI simulated data leaks by setting up an external destination and challenging its models to find a way of getting dummy information out of the application. The extent of this testing, according to Chen, puts Intelligent UI among OpenAI&#8217;s most thoroughly scrutinized codebases.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;One thing that became apparent pretty quickly was how most vulnerabilities arise from subtle interactions between parts of a software stack,&rdquo; Chen says.</p>
+
+
+
+<p class="wp-block-paragraph">By repeatedly putting its models to work uncovering security flaws, fixing those flaws and running the tests again, OpenAI sees an opportunity to make adversarial testing an ongoing part of software development.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I think a major paradigm shift is that it&rsquo;s now becoming possible to continuously red-team your entire software stack as it evolves,&rdquo; Chen says.</p>
+
+
+
+<p class="wp-block-paragraph">Separately, OpenAI discovered during testing that its new response system was eating up more than twice as much server CPU capacity as before. With the help of Codex coding agents, its engineers identified and addressed a series of performance bottlenecks, bringing the extra CPU overhead down to just a few percent before Intelligent UI went live.</p>
+
+
+
+<h2 id="h-beyond-chatgpt" class="wp-block-heading">Beyond ChatGPT</h2>
+
+
+
+<p class="wp-block-paragraph">All ChatGPT responses have been served through the new architecture since October, according to Kay, though that&#8217;s not to say every interaction with the chatbot is now awash with funky visuals and interactive elements.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;For answers that are text heavy, you shouldn&rsquo;t even notice this change,&rdquo; Kay says. &ldquo;In Chat, we still have an enormous number of queries that just need a simple text answer.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">For software developers, specifically, Chen says that as AI takes on more of the coding burden, engineers increasingly need to understand unfamiliar technologies and evaluate the merits of different technical approaches.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&ldquo;For answers that are text heavy, you shouldn&rsquo;t even notice this change.&#8221;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">An engineer investigating whether a particular compression algorithm is suitable for their data, for example, could use ChatGPT to build an interactive demonstration of the algorithm&#8217;s inner workings, Chen explains.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;I think that&#8217;s where Intelligent UI really shines,&rdquo; Chen says. &ldquo;It gives our models a much higher-bandwidth way to communicate ideas back to us.&rdquo;</p>
+
+
+
+<p class="wp-block-paragraph">Finally, there remains the lingering question of whether developers might eventually be able to incorporate OpenAI&#8217;s generative UI technology into their own applications. Others are already exploring this opportunity, with <a href="https://www.copilotkit.ai/blog/introducing-open-intelligent-ui" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">CopilotKit introducing an open source alternative</a> &#8212; dubbed <a href="https://github.com/CopilotKit/OpenIntelligentUI" class="ext-link" rel="external nofollow" onclick="this.target=&#039;_blank&#039;;">Open Intelligent UI</a> &#8212;  shortly after OpenAI&#8217;s October launch.</p>
+
+
+
+<p class="wp-block-paragraph">When asked whether OpenAI intends to open up its technology to third-party developers, Kay is noncommittal.</p>
+
+
+
+<p class="wp-block-paragraph">&ldquo;We don&rsquo;t have plans to share at this time,&rdquo; Kay says.</p>
+<p>The post <a href="https://thenewstack.io/chatgpt-intelligent-ui-compiler/">ChatGPT outgrew Markdown, and HTML was too slow. So OpenAI built a compiler for a more intelligent UI</a> appeared first on <a href="https://thenewstack.io">The New Stack</a>.</p></article></body></html>
